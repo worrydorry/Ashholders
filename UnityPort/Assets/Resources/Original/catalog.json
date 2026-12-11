@@ -1,0 +1,4137 @@
+{
+  "regionSize": 9000,
+  "items": [
+    {
+      "id": "wood",
+      "n": "나무"
+    },
+    {
+      "id": "stone",
+      "n": "돌"
+    },
+    {
+      "id": "cu_ore",
+      "n": "구리 광석"
+    },
+    {
+      "id": "fe_ore",
+      "n": "철 광석"
+    },
+    {
+      "id": "coal",
+      "n": "석탄"
+    },
+    {
+      "id": "scrap",
+      "n": "고철"
+    },
+    {
+      "id": "rubber",
+      "n": "고무"
+    },
+    {
+      "id": "cloth",
+      "n": "천"
+    },
+    {
+      "id": "elec",
+      "n": "전자부품"
+    },
+    {
+      "id": "oil",
+      "n": "석유"
+    },
+    {
+      "id": "cu",
+      "n": "구리 주괴"
+    },
+    {
+      "id": "fe",
+      "n": "철 주괴"
+    },
+    {
+      "id": "steel",
+      "n": "강철"
+    },
+    {
+      "id": "plastic",
+      "n": "플라스틱"
+    },
+    {
+      "id": "bandage",
+      "n": "붕대",
+      "use": true
+    },
+    {
+      "id": "portal",
+      "n": "포탈 주문서",
+      "use": true
+    },
+    {
+      "id": "sp_heal",
+      "n": "회복",
+      "sp": true
+    },
+    {
+      "id": "sp_magnet",
+      "n": "자석",
+      "sp": true
+    },
+    {
+      "id": "sp_bomb",
+      "n": "폭탄",
+      "sp": true
+    },
+    {
+      "id": "note",
+      "n": "누군가가 보낸 쪽지",
+      "use": true
+    },
+    {
+      "id": "cr1",
+      "n": "마력 결정체 I",
+      "g": 1
+    },
+    {
+      "id": "wp1",
+      "n": "I등급 웨이포인트",
+      "use": true
+    },
+    {
+      "id": "cr2",
+      "n": "마력 결정체 II",
+      "g": 2
+    },
+    {
+      "id": "wp2",
+      "n": "II등급 웨이포인트",
+      "use": true
+    },
+    {
+      "id": "cr3",
+      "n": "마력 결정체 III",
+      "g": 3
+    },
+    {
+      "id": "wp3",
+      "n": "III등급 웨이포인트",
+      "use": true
+    },
+    {
+      "id": "cr4",
+      "n": "마력 결정체 IV",
+      "g": 4
+    },
+    {
+      "id": "wp4",
+      "n": "IV등급 웨이포인트",
+      "use": true
+    },
+    {
+      "id": "cr5",
+      "n": "마력 결정체 V",
+      "g": 5
+    },
+    {
+      "id": "wp5",
+      "n": "V등급 웨이포인트",
+      "use": true
+    },
+    {
+      "id": "cr6",
+      "n": "마력 결정체 VI",
+      "g": 6
+    },
+    {
+      "id": "wp6",
+      "n": "VI등급 웨이포인트",
+      "use": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "tree",
+      "n": "나무",
+      "r": 58,
+      "hp": 40,
+      "col": "#3f7a3a",
+      "drop": [
+        [
+          "wood",
+          2,
+          3
+        ]
+      ],
+      "home": 1,
+      "loot": [
+        {
+          "id": "wood",
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "art": [
+        {
+          "rect": [
+            0,
+            5,
+            300,
+            290
+          ]
+        },
+        {
+          "rect": [
+            300,
+            1,
+            300,
+            298
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rock",
+      "n": "바위",
+      "r": 50,
+      "hp": 60,
+      "col": "#7b7f86",
+      "drop": [
+        [
+          "stone",
+          2,
+          3
+        ]
+      ],
+      "home": 2,
+      "loot": [
+        {
+          "id": "stone",
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "art": [
+        {
+          "rect": [
+            600,
+            9,
+            300,
+            282
+          ]
+        },
+        {
+          "rect": [
+            900,
+            19,
+            300,
+            262
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copper",
+      "n": "구리 광맥",
+      "r": 50,
+      "hp": 80,
+      "col": "#b8733f",
+      "drop": [
+        [
+          "cu_ore",
+          2,
+          3
+        ],
+        [
+          "stone",
+          0,
+          1
+        ]
+      ],
+      "home": 3,
+      "loot": [
+        {
+          "id": "cu_ore",
+          "min": 2,
+          "max": 3
+        },
+        {
+          "id": "stone",
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "art": [
+        {
+          "rect": [
+            0,
+            313,
+            300,
+            273
+          ]
+        },
+        {
+          "rect": [
+            300,
+            311,
+            300,
+            277
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iron",
+      "n": "철 광맥",
+      "r": 50,
+      "hp": 110,
+      "col": "#8f98a6",
+      "drop": [
+        [
+          "fe_ore",
+          2,
+          3
+        ],
+        [
+          "stone",
+          0,
+          1
+        ]
+      ],
+      "home": 4,
+      "loot": [
+        {
+          "id": "fe_ore",
+          "min": 2,
+          "max": 3
+        },
+        {
+          "id": "stone",
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "art": [
+        {
+          "rect": [
+            600,
+            311,
+            300,
+            277
+          ]
+        },
+        {
+          "rect": [
+            900,
+            311,
+            300,
+            278
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coal",
+      "n": "석탄층",
+      "r": 50,
+      "hp": 90,
+      "col": "#2e2e30",
+      "drop": [
+        [
+          "coal",
+          2,
+          3
+        ]
+      ],
+      "home": 4,
+      "loot": [
+        {
+          "id": "coal",
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "art": [
+        {
+          "rect": [
+            0,
+            604,
+            300,
+            291
+          ]
+        },
+        {
+          "rect": [
+            300,
+            615,
+            300,
+            269
+          ]
+        }
+      ]
+    },
+    {
+      "id": "car",
+      "n": "폐차",
+      "r": 80,
+      "hp": 150,
+      "col": "#8a4b3c",
+      "drop": [
+        [
+          "scrap",
+          2,
+          4
+        ],
+        [
+          "rubber",
+          0,
+          2
+        ]
+      ],
+      "home": 5,
+      "loot": [
+        {
+          "id": "scrap",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "rubber",
+          "min": 0,
+          "max": 2
+        }
+      ],
+      "art": [
+        {
+          "rect": [
+            600,
+            627,
+            300,
+            245
+          ]
+        },
+        {
+          "rect": [
+            900,
+            628,
+            300,
+            243
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruin",
+      "n": "폐건물",
+      "r": 90,
+      "hp": 260,
+      "col": "#5d5a55",
+      "drop": [
+        [
+          "cloth",
+          1,
+          3
+        ],
+        [
+          "elec",
+          0,
+          2
+        ],
+        [
+          "scrap",
+          1,
+          2
+        ]
+      ],
+      "home": 5,
+      "loot": [
+        {
+          "id": "cloth",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "elec",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "id": "scrap",
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "art": [
+        {
+          "rect": [
+            6,
+            900,
+            287,
+            300
+          ]
+        },
+        {
+          "rect": [
+            307,
+            900,
+            285,
+            300
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanker",
+      "n": "유조차",
+      "r": 105,
+      "hp": 220,
+      "col": "#9c8a3a",
+      "drop": [
+        [
+          "oil",
+          1,
+          3
+        ],
+        [
+          "scrap",
+          1,
+          2
+        ]
+      ],
+      "home": 6,
+      "loot": [
+        {
+          "id": "oil",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "scrap",
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "art": [
+        {
+          "rect": [
+            600,
+            911,
+            300,
+            277
+          ]
+        },
+        {
+          "rect": [
+            900,
+            907,
+            300,
+            285
+          ]
+        }
+      ]
+    }
+  ],
+  "enemies": [
+    {
+      "id": "walker",
+      "n": "일반 좀비",
+      "hp": 30,
+      "spd": 70,
+      "dmg": 10,
+      "r": 30,
+      "col": "#6a8f4e",
+      "armor": 0,
+      "art": [
+        0,
+        0,
+        79,
+        195,
+        150
+      ]
+    },
+    {
+      "id": "runner",
+      "n": "달리는 좀비",
+      "hp": 22,
+      "spd": 140,
+      "dmg": 8,
+      "r": 28,
+      "col": "#a3b545",
+      "armor": 0,
+      "art": [
+        83,
+        0,
+        119,
+        185,
+        142
+      ]
+    },
+    {
+      "id": "brute",
+      "n": "덩치 좀비",
+      "hp": 140,
+      "spd": 55,
+      "dmg": 22,
+      "r": 42,
+      "col": "#4f6b3a",
+      "armor": 0,
+      "art": [
+        206,
+        0,
+        191,
+        260,
+        200
+      ]
+    },
+    {
+      "id": "armored",
+      "n": "갑옷 좀비",
+      "hp": 90,
+      "spd": 75,
+      "dmg": 15,
+      "r": 32,
+      "col": "#7a8088",
+      "armor": 0.4,
+      "art": [
+        401,
+        0,
+        115,
+        203,
+        156
+      ]
+    },
+    {
+      "id": "ranged",
+      "n": "원거리 일반 좀비",
+      "hp": 24,
+      "spd": 60,
+      "dmg": 8,
+      "r": 29,
+      "col": "#5f9a95",
+      "armor": 0,
+      "shot": {
+        "range": 400,
+        "every": 2,
+        "r": 8,
+        "speed": 350
+      },
+      "art": [
+        520,
+        0,
+        99,
+        190,
+        146
+      ]
+    },
+    {
+      "id": "rbrute",
+      "n": "원거리 덩치 좀비",
+      "hp": 120,
+      "spd": 45,
+      "dmg": 28,
+      "r": 42,
+      "col": "#3f6f6c",
+      "armor": 0,
+      "shot": {
+        "range": 450,
+        "every": 3.5,
+        "r": 20,
+        "speed": 300
+      },
+      "art": [
+        623,
+        0,
+        205,
+        260,
+        200
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "n": "숲 외곽",
+      "nodes": [
+        {
+          "id": "tree",
+          "count": 1
+        }
+      ],
+      "enemies": [
+        {
+          "id": "walker",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "n": "바위 지대",
+      "nodes": [
+        {
+          "id": "rock",
+          "count": 0.7
+        },
+        {
+          "id": "tree",
+          "count": 0.3
+        }
+      ],
+      "enemies": [
+        {
+          "id": "walker",
+          "count": 0.6
+        },
+        {
+          "id": "runner",
+          "count": 0.4
+        }
+      ]
+    },
+    {
+      "n": "근교",
+      "nodes": [
+        {
+          "id": "copper",
+          "count": 0.7
+        },
+        {
+          "id": "tree",
+          "count": 0.15
+        },
+        {
+          "id": "rock",
+          "count": 0.15
+        }
+      ],
+      "enemies": [
+        {
+          "id": "walker",
+          "count": 0.35
+        },
+        {
+          "id": "runner",
+          "count": 0.25
+        },
+        {
+          "id": "brute",
+          "count": 0.2
+        },
+        {
+          "id": "ranged",
+          "count": 0.2
+        }
+      ]
+    },
+    {
+      "n": "외곽",
+      "nodes": [
+        {
+          "id": "iron",
+          "count": 0.35
+        },
+        {
+          "id": "coal",
+          "count": 0.35
+        },
+        {
+          "id": "tree",
+          "count": 0.09999999999999999
+        },
+        {
+          "id": "rock",
+          "count": 0.09999999999999999
+        },
+        {
+          "id": "copper",
+          "count": 0.09999999999999999
+        }
+      ],
+      "enemies": [
+        {
+          "id": "walker",
+          "count": 0.25
+        },
+        {
+          "id": "runner",
+          "count": 0.2
+        },
+        {
+          "id": "brute",
+          "count": 0.15
+        },
+        {
+          "id": "ranged",
+          "count": 0.15
+        },
+        {
+          "id": "armored",
+          "count": 0.25
+        }
+      ]
+    },
+    {
+      "n": "폐허 시가지",
+      "nodes": [
+        {
+          "id": "car",
+          "count": 0.35
+        },
+        {
+          "id": "ruin",
+          "count": 0.35
+        },
+        {
+          "id": "tree",
+          "count": 0.06
+        },
+        {
+          "id": "rock",
+          "count": 0.06
+        },
+        {
+          "id": "copper",
+          "count": 0.06
+        },
+        {
+          "id": "iron",
+          "count": 0.06
+        },
+        {
+          "id": "coal",
+          "count": 0.06
+        }
+      ],
+      "enemies": [
+        {
+          "id": "walker",
+          "count": 0.2
+        },
+        {
+          "id": "runner",
+          "count": 0.15
+        },
+        {
+          "id": "brute",
+          "count": 0.15
+        },
+        {
+          "id": "ranged",
+          "count": 0.15
+        },
+        {
+          "id": "armored",
+          "count": 0.2
+        },
+        {
+          "id": "rbrute",
+          "count": 0.15
+        }
+      ]
+    },
+    {
+      "n": "산업 폐허",
+      "nodes": [
+        {
+          "id": "tanker",
+          "count": 0.7
+        },
+        {
+          "id": "tree",
+          "count": 0.04285714285714286
+        },
+        {
+          "id": "rock",
+          "count": 0.04285714285714286
+        },
+        {
+          "id": "copper",
+          "count": 0.04285714285714286
+        },
+        {
+          "id": "iron",
+          "count": 0.04285714285714286
+        },
+        {
+          "id": "coal",
+          "count": 0.04285714285714286
+        },
+        {
+          "id": "car",
+          "count": 0.04285714285714286
+        },
+        {
+          "id": "ruin",
+          "count": 0.04285714285714286
+        }
+      ],
+      "enemies": [
+        {
+          "id": "walker",
+          "count": 0.2
+        },
+        {
+          "id": "runner",
+          "count": 0.15
+        },
+        {
+          "id": "brute",
+          "count": 0.15
+        },
+        {
+          "id": "ranged",
+          "count": 0.15
+        },
+        {
+          "id": "armored",
+          "count": 0.2
+        },
+        {
+          "id": "rbrute",
+          "count": 0.15
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "n": "카타나",
+      "wn": "카타나",
+      "col": "#c95050",
+      "hp": 160,
+      "dmg": 30,
+      "int": 1,
+      "range": 188,
+      "melee": true,
+      "frameWidth": 128,
+      "frameHeight": 140,
+      "frames": 8,
+      "fps": 12,
+      "attackInterval": 1,
+      "dialogue": {
+        "meet": [
+          "…거기, 멈춰. 좀비인 줄 알고 벨 뻔했잖아.",
+          "동료? 칼끝을 맡길 상대인지는 직접 봐야겠어. {q}를 베고 와. 그럼 인정할게."
+        ],
+        "join": [
+          "깔끔한 솜씨네. 좋아, 오늘부터 내 칼은 네 편이야. 앞길은 내가 열게."
+        ],
+        "wait": [
+          "아직이야. 지금 {p}. 서두를 것 없어, 기다릴게."
+        ]
+      },
+      "skills": [
+        "회전 베기",
+        "광폭화",
+        "돌진 베기",
+        "검의 폭풍"
+      ],
+      "cooldowns": [
+        6,
+        16,
+        8,
+        0
+      ]
+    },
+    {
+      "n": "리볼버",
+      "wn": "리볼버",
+      "col": "#4f7fc9",
+      "hp": 110,
+      "dmg": 7,
+      "int": 0.15,
+      "range": 450,
+      "melee": false,
+      "mag": 24,
+      "reload": 1,
+      "frameWidth": 130,
+      "frameHeight": 140,
+      "frames": 8,
+      "fps": 12,
+      "attackInterval": 0.15,
+      "dialogue": {
+        "meet": [
+          "어머, 살아 있는 사람이네? 여기까지 혼자 온 거야?",
+          "같이 다니는 건 좋은데… 실력은 보고 정할래. {q}만 처리하고 와. 그럼 생각해 볼게."
+        ],
+        "join": [
+          "진짜 해냈네? 좋아, 합격! 오늘부터 등 뒤는 내가 맡아 줄게."
+        ],
+        "wait": [
+          "아직이네? 지금 {p}이야. 기다리고 있을게."
+        ]
+      },
+      "skills": [
+        "쌍권총 난사",
+        "다이너마이트",
+        "구르기",
+        "죽음의 꽃"
+      ],
+      "cooldowns": [
+        6,
+        8,
+        5,
+        0
+      ]
+    },
+    {
+      "n": "검과 방패",
+      "wn": "검과 방패",
+      "col": "#d48fb0",
+      "hp": 200,
+      "dmg": 20,
+      "int": 0.4666666666666666,
+      "range": 131,
+      "arc": 1.0471975511965976,
+      "melee": true,
+      "shield": true,
+      "frameWidth": 160,
+      "frameHeight": 160,
+      "frames": 8,
+      "fps": 12,
+      "attackInterval": 0.4666666666666666,
+      "dialogue": {
+        "meet": [
+          "멈추세요! …아, 좀비가 아니군요. 실례했습니다.",
+          "이 땅의 백성을 지키는 게 제 의무예요. 함께 싸울 분인지 확인하고 싶어요. {q}를 쓰러뜨리고 돌아와 주세요."
+        ],
+        "join": [
+          "훌륭한 솜씨였어요. 제 검과 방패를 당신께 맡기겠습니다. 함께 가요."
+        ],
+        "wait": [
+          "아직 끝나지 않았어요. 지금 {p}예요."
+        ]
+      },
+      "skills": [
+        "십자베기",
+        "왕녀의 축복",
+        "방패돌진",
+        "강림"
+      ],
+      "cooldowns": [
+        6,
+        20,
+        8,
+        0
+      ]
+    },
+    {
+      "n": "파이프",
+      "wn": "파이프",
+      "col": "#8a9099",
+      "hp": 180,
+      "dmg": 24,
+      "int": 0.8,
+      "range": 290,
+      "melee": true,
+      "thrust": true,
+      "frameWidth": 140,
+      "frameHeight": 165,
+      "frames": 8,
+      "fps": 12,
+      "attackInterval": 0.8,
+      "dialogue": {
+        "meet": [
+          "뭐야, 너. 내 구역에 무슨 볼일인데.",
+          "…같이 다니자고? 웃기지 마. 말로만 하는 놈은 질렸어. {q} 박살 내고 와. 그럼 인정해 줄게."
+        ],
+        "join": [
+          "…흥, 생각보다 하네. 알았어, 따라가 줄게. 대신 날 실망시키지 마."
+        ],
+        "wait": [
+          "아직이잖아. {p}이야."
+        ]
+      },
+      "skills": [
+        "지면 강타",
+        "렌치 회전",
+        "데들리 차지",
+        "렌치 난타"
+      ],
+      "cooldowns": [
+        7,
+        10,
+        8,
+        0
+      ]
+    },
+    {
+      "n": "장궁",
+      "wn": "장궁",
+      "col": "#7a6f8f",
+      "hp": 120,
+      "dmg": 40,
+      "int": 1.1,
+      "range": 650,
+      "melee": false,
+      "bow": true,
+      "crit": 0.15,
+      "frameWidth": 190,
+      "frameHeight": 190,
+      "frames": 8,
+      "fps": 12,
+      "attackInterval": 1.1,
+      "dialogue": {
+        "meet": [
+          "…움직이지 마. 조준하고 있었어.",
+          "적은 아닌 것 같네. 협력 요청이라면 조건이 있어. {q} 제거. 완료하면 다시 접선해."
+        ],
+        "join": [
+          "임무 완료 확인. 지금부터 너와 같은 작전에 합류한다. …잘 부탁해."
+        ],
+        "wait": [
+          "임무 미완료. 현재 {p}."
+        ]
+      },
+      "skills": [
+        "꿰뚫는 화살",
+        "연막 화살",
+        "후퇴 사격",
+        "화살비"
+      ],
+      "cooldowns": [
+        6,
+        12,
+        8,
+        0
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "cat": "건축",
+      "n": "나무 벽",
+      "cost": [
+        {
+          "id": "wood",
+          "count": 5
+        }
+      ],
+      "build": "wall_wood",
+      "note": "내구 200",
+      "outItems": []
+    },
+    {
+      "cat": "건축",
+      "n": "돌 벽",
+      "cost": [
+        {
+          "id": "stone",
+          "count": 6
+        }
+      ],
+      "build": "wall_stone",
+      "note": "내구 500",
+      "outItems": []
+    },
+    {
+      "cat": "건축",
+      "n": "철 방벽",
+      "cost": [
+        {
+          "id": "fe",
+          "count": 3
+        }
+      ],
+      "build": "wall_iron",
+      "note": "내구 1200",
+      "outItems": []
+    },
+    {
+      "cat": "건축",
+      "n": "화로",
+      "cost": [
+        {
+          "id": "stone",
+          "count": 15
+        }
+      ],
+      "build": "furnace",
+      "note": "제련에 필요",
+      "outItems": []
+    },
+    {
+      "cat": "건축",
+      "n": "정제기",
+      "cost": [
+        {
+          "id": "steel",
+          "count": 5
+        },
+        {
+          "id": "elec",
+          "count": 2
+        },
+        {
+          "id": "stone",
+          "count": 20
+        }
+      ],
+      "build": "refinery",
+      "note": "석유 가공에 필요",
+      "outItems": []
+    },
+    {
+      "cat": "건축",
+      "n": "벌목장",
+      "cost": [
+        {
+          "id": "wood",
+          "count": 20
+        },
+        {
+          "id": "stone",
+          "count": 10
+        }
+      ],
+      "build": "lumber",
+      "note": "나무 1개/분 (자리 비운 동안에도)",
+      "outItems": []
+    },
+    {
+      "cat": "건축",
+      "n": "채석장",
+      "cost": [
+        {
+          "id": "wood",
+          "count": 10
+        },
+        {
+          "id": "stone",
+          "count": 20
+        }
+      ],
+      "build": "quarry",
+      "note": "돌 1개/분 (자리 비운 동안에도)",
+      "outItems": []
+    },
+    {
+      "cat": "건축",
+      "n": "자동석궁",
+      "cost": [
+        {
+          "id": "wood",
+          "count": 15
+        }
+      ],
+      "build": "crossbow",
+      "note": "사거리 380, 피해 6 (나무만 필요)",
+      "outItems": []
+    },
+    {
+      "cat": "건축",
+      "n": "자동포탑",
+      "cost": [
+        {
+          "id": "wood",
+          "count": 10
+        },
+        {
+          "id": "stone",
+          "count": 10
+        },
+        {
+          "id": "cu",
+          "count": 4
+        }
+      ],
+      "build": "turret",
+      "note": "사거리 450, 피해 8",
+      "outItems": []
+    },
+    {
+      "cat": "건축",
+      "n": "강철 포탑",
+      "cost": [
+        {
+          "id": "steel",
+          "count": 6
+        },
+        {
+          "id": "elec",
+          "count": 3
+        },
+        {
+          "id": "oil",
+          "count": 2
+        }
+      ],
+      "build": "turret2",
+      "note": "사거리 560, 피해 20",
+      "outItems": []
+    },
+    {
+      "cat": "제련",
+      "n": "구리 주괴",
+      "cost": [
+        {
+          "id": "cu_ore",
+          "count": 2
+        }
+      ],
+      "out": {
+        "cu": 1
+      },
+      "furnace": true,
+      "outItems": [
+        {
+          "id": "cu",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "제련",
+      "n": "철 주괴",
+      "cost": [
+        {
+          "id": "fe_ore",
+          "count": 2
+        },
+        {
+          "id": "coal",
+          "count": 1
+        }
+      ],
+      "out": {
+        "fe": 1
+      },
+      "furnace": true,
+      "outItems": [
+        {
+          "id": "fe",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "제련",
+      "n": "강철",
+      "cost": [
+        {
+          "id": "scrap",
+          "count": 3
+        },
+        {
+          "id": "coal",
+          "count": 1
+        }
+      ],
+      "out": {
+        "steel": 1
+      },
+      "furnace": true,
+      "outItems": [
+        {
+          "id": "steel",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "제련",
+      "n": "플라스틱",
+      "cost": [
+        {
+          "id": "oil",
+          "count": 2
+        }
+      ],
+      "out": {
+        "plastic": 1
+      },
+      "refinery": true,
+      "outItems": [
+        {
+          "id": "plastic",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "소모품",
+      "n": "붕대",
+      "cost": [
+        {
+          "id": "cloth",
+          "count": 2
+        }
+      ],
+      "out": {
+        "bandage": 1
+      },
+      "note": "체력 40% 회복 · ` 키",
+      "outItems": [
+        {
+          "id": "bandage",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "소모품",
+      "n": "포탈 주문서 (I)",
+      "cost": [
+        {
+          "id": "cr1",
+          "count": 3
+        }
+      ],
+      "out": {
+        "portal": 1
+      },
+      "note": "일회용 양방향 포탈, 왕복하면 사라짐 · B 키",
+      "outItems": [
+        {
+          "id": "portal",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "소모품",
+      "n": "포탈 주문서 1개 (II)",
+      "cost": [
+        {
+          "id": "cr2",
+          "count": 1
+        }
+      ],
+      "out": {
+        "portal": 1
+      },
+      "note": "결정체 II 1개로 1개",
+      "outItems": [
+        {
+          "id": "portal",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "소모품",
+      "n": "포탈 주문서 3개 (III)",
+      "cost": [
+        {
+          "id": "cr3",
+          "count": 1
+        }
+      ],
+      "out": {
+        "portal": 3
+      },
+      "note": "결정체 III 1개로 3개",
+      "outItems": [
+        {
+          "id": "portal",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "cat": "소모품",
+      "n": "포탈 주문서 9개 (IV)",
+      "cost": [
+        {
+          "id": "cr4",
+          "count": 1
+        }
+      ],
+      "out": {
+        "portal": 9
+      },
+      "note": "결정체 IV 1개로 9개",
+      "outItems": [
+        {
+          "id": "portal",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "cat": "소모품",
+      "n": "포탈 주문서 27개 (V)",
+      "cost": [
+        {
+          "id": "cr5",
+          "count": 1
+        }
+      ],
+      "out": {
+        "portal": 27
+      },
+      "note": "결정체 V 1개로 27개",
+      "outItems": [
+        {
+          "id": "portal",
+          "count": 27
+        }
+      ]
+    },
+    {
+      "cat": "소모품",
+      "n": "포탈 주문서 81개 (VI)",
+      "cost": [
+        {
+          "id": "cr6",
+          "count": 1
+        }
+      ],
+      "out": {
+        "portal": 81
+      },
+      "note": "결정체 VI 1개로 81개",
+      "outItems": [
+        {
+          "id": "portal",
+          "count": 81
+        }
+      ]
+    },
+    {
+      "cat": "소모품",
+      "n": "I등급 웨이포인트",
+      "cost": [
+        {
+          "id": "cr1",
+          "count": 3
+        },
+        {
+          "id": "stone",
+          "count": 5
+        }
+      ],
+      "out": {
+        "wp1": 1
+      },
+      "note": "1지역까지 설치 가능",
+      "outItems": [
+        {
+          "id": "wp1",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "소모품",
+      "n": "II등급 웨이포인트",
+      "cost": [
+        {
+          "id": "cr2",
+          "count": 3
+        },
+        {
+          "id": "stone",
+          "count": 5
+        }
+      ],
+      "out": {
+        "wp2": 1
+      },
+      "note": "2지역까지 설치 가능",
+      "outItems": [
+        {
+          "id": "wp2",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "소모품",
+      "n": "III등급 웨이포인트",
+      "cost": [
+        {
+          "id": "cr3",
+          "count": 3
+        },
+        {
+          "id": "stone",
+          "count": 5
+        }
+      ],
+      "out": {
+        "wp3": 1
+      },
+      "note": "3지역까지 설치 가능",
+      "outItems": [
+        {
+          "id": "wp3",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "소모품",
+      "n": "IV등급 웨이포인트",
+      "cost": [
+        {
+          "id": "cr4",
+          "count": 3
+        },
+        {
+          "id": "stone",
+          "count": 5
+        }
+      ],
+      "out": {
+        "wp4": 1
+      },
+      "note": "4지역까지 설치 가능",
+      "outItems": [
+        {
+          "id": "wp4",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "소모품",
+      "n": "V등급 웨이포인트",
+      "cost": [
+        {
+          "id": "cr5",
+          "count": 3
+        },
+        {
+          "id": "stone",
+          "count": 5
+        }
+      ],
+      "out": {
+        "wp5": 1
+      },
+      "note": "5지역까지 설치 가능",
+      "outItems": [
+        {
+          "id": "wp5",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "소모품",
+      "n": "VI등급 웨이포인트",
+      "cost": [
+        {
+          "id": "cr6",
+          "count": 3
+        },
+        {
+          "id": "stone",
+          "count": 5
+        }
+      ],
+      "out": {
+        "wp6": 1
+      },
+      "note": "6지역까지 설치 가능",
+      "outItems": [
+        {
+          "id": "wp6",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "결정체",
+      "n": "결정체 합성 I → II",
+      "cost": [
+        {
+          "id": "cr1",
+          "count": 3
+        }
+      ],
+      "out": {
+        "cr2": 1
+      },
+      "g": 2,
+      "outItems": [
+        {
+          "id": "cr2",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "결정체",
+      "n": "결정체 합성 II → III",
+      "cost": [
+        {
+          "id": "cr2",
+          "count": 3
+        }
+      ],
+      "out": {
+        "cr3": 1
+      },
+      "g": 3,
+      "outItems": [
+        {
+          "id": "cr3",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "결정체",
+      "n": "결정체 합성 III → IV",
+      "cost": [
+        {
+          "id": "cr3",
+          "count": 3
+        }
+      ],
+      "out": {
+        "cr4": 1
+      },
+      "g": 4,
+      "outItems": [
+        {
+          "id": "cr4",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "결정체",
+      "n": "결정체 합성 IV → V",
+      "cost": [
+        {
+          "id": "cr4",
+          "count": 3
+        }
+      ],
+      "out": {
+        "cr5": 1
+      },
+      "g": 5,
+      "outItems": [
+        {
+          "id": "cr5",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "cat": "결정체",
+      "n": "결정체 합성 V → VI",
+      "cost": [
+        {
+          "id": "cr5",
+          "count": 3
+        }
+      ],
+      "out": {
+        "cr6": 1
+      },
+      "g": 6,
+      "outItems": [
+        {
+          "id": "cr6",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "id": "wall_wood",
+      "n": "나무 벽",
+      "r": 32,
+      "hp": 200,
+      "sq": true,
+      "col": "#8a6a3e",
+      "wall": true,
+      "art": [
+        0,
+        0,
+        167,
+        170
+      ],
+      "width": 64,
+      "upgrades": []
+    },
+    {
+      "id": "wall_stone",
+      "n": "돌 벽",
+      "r": 32,
+      "hp": 500,
+      "sq": true,
+      "col": "#8c8c8c",
+      "wall": true,
+      "art": [
+        171,
+        0,
+        167,
+        169
+      ],
+      "width": 64,
+      "upgrades": []
+    },
+    {
+      "id": "wall_iron",
+      "n": "철 방벽",
+      "r": 32,
+      "hp": 1200,
+      "sq": true,
+      "col": "#a7b1bd",
+      "wall": true,
+      "art": [
+        342,
+        0,
+        168,
+        169
+      ],
+      "width": 64,
+      "upgrades": []
+    },
+    {
+      "id": "furnace",
+      "n": "화로",
+      "r": 40,
+      "hp": 300,
+      "col": "#b5562f",
+      "art": [
+        710,
+        0,
+        194,
+        230
+      ],
+      "width": 112,
+      "upgrades": []
+    },
+    {
+      "id": "refinery",
+      "n": "정제기",
+      "r": 44,
+      "hp": 400,
+      "col": "#4d6b7a",
+      "art": [
+        908,
+        0,
+        195,
+        218
+      ],
+      "width": 120,
+      "upgrades": []
+    },
+    {
+      "id": "lumber",
+      "n": "벌목장",
+      "r": 46,
+      "hp": 300,
+      "col": "#6b8e3a",
+      "prod": "wood",
+      "art": [
+        1107,
+        0,
+        215,
+        236
+      ],
+      "width": 132,
+      "upgrades": []
+    },
+    {
+      "id": "quarry",
+      "n": "채석장",
+      "r": 46,
+      "hp": 300,
+      "col": "#7d7d7d",
+      "prod": "stone",
+      "art": [
+        1326,
+        0,
+        198,
+        229
+      ],
+      "width": 126,
+      "upgrades": []
+    },
+    {
+      "id": "crossbow",
+      "n": "자동석궁",
+      "r": 28,
+      "hp": 150,
+      "col": "#9b7a4a",
+      "range": 380,
+      "rate": 0.8,
+      "dmg": 6,
+      "art": [
+        1528,
+        0,
+        200,
+        197
+      ],
+      "width": 72,
+      "upgrades": [
+        {
+          "cost": [
+            {
+              "id": "wood",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "cost": [
+            {
+              "id": "wood",
+              "count": 20
+            }
+          ]
+        },
+        {
+          "cost": [
+            {
+              "id": "wood",
+              "count": 30
+            }
+          ]
+        },
+        {
+          "cost": [
+            {
+              "id": "wood",
+              "count": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turret",
+      "n": "자동포탑",
+      "r": 30,
+      "hp": 250,
+      "col": "#c9a33a",
+      "range": 450,
+      "rate": 0.5,
+      "dmg": 8,
+      "art": [
+        1920,
+        0,
+        185,
+        187
+      ],
+      "width": 80,
+      "upgrades": [
+        {
+          "cost": [
+            {
+              "id": "cu",
+              "count": 4
+            },
+            {
+              "id": "stone",
+              "count": 10
+            }
+          ]
+        },
+        {
+          "cost": [
+            {
+              "id": "cu",
+              "count": 8
+            },
+            {
+              "id": "stone",
+              "count": 20
+            }
+          ]
+        },
+        {
+          "cost": [
+            {
+              "id": "fe",
+              "count": 6
+            },
+            {
+              "id": "cu",
+              "count": 6
+            }
+          ]
+        },
+        {
+          "cost": [
+            {
+              "id": "fe",
+              "count": 12
+            },
+            {
+              "id": "cu",
+              "count": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "turret2",
+      "n": "강철 포탑",
+      "r": 34,
+      "hp": 600,
+      "col": "#d0d6dc",
+      "range": 560,
+      "rate": 0.3,
+      "dmg": 20,
+      "art": [
+        2311,
+        0,
+        185,
+        191
+      ],
+      "width": 92,
+      "upgrades": [
+        {
+          "cost": [
+            {
+              "id": "steel",
+              "count": 3
+            },
+            {
+              "id": "elec",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "cost": [
+            {
+              "id": "steel",
+              "count": 6
+            },
+            {
+              "id": "elec",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "cost": [
+            {
+              "id": "steel",
+              "count": 6
+            },
+            {
+              "id": "elec",
+              "count": 3
+            },
+            {
+              "id": "oil",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "cost": [
+            {
+              "id": "steel",
+              "count": 10
+            },
+            {
+              "id": "elec",
+              "count": 4
+            },
+            {
+              "id": "plastic",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "coreArt": [
+    514,
+    0,
+    192,
+    209
+  ],
+  "structureArt": [
+    {
+      "id": "wall_wood",
+      "rect": [
+        0,
+        0,
+        167,
+        170
+      ],
+      "pivot": [
+        139.5,
+        141.5
+      ],
+      "originalWidth": 279,
+      "originalHeight": 283
+    },
+    {
+      "id": "wall_stone",
+      "rect": [
+        171,
+        0,
+        167,
+        169
+      ],
+      "pivot": [
+        139.5,
+        140.5
+      ],
+      "originalWidth": 279,
+      "originalHeight": 281
+    },
+    {
+      "id": "wall_iron",
+      "rect": [
+        342,
+        0,
+        168,
+        169
+      ],
+      "pivot": [
+        140,
+        140.5
+      ],
+      "originalWidth": 280,
+      "originalHeight": 281
+    },
+    {
+      "id": "core",
+      "rect": [
+        514,
+        0,
+        192,
+        209
+      ],
+      "pivot": [
+        160,
+        174
+      ],
+      "originalWidth": 320,
+      "originalHeight": 348
+    },
+    {
+      "id": "furnace",
+      "rect": [
+        710,
+        0,
+        194,
+        230
+      ],
+      "pivot": [
+        161.5,
+        192
+      ],
+      "originalWidth": 323,
+      "originalHeight": 384
+    },
+    {
+      "id": "refinery",
+      "rect": [
+        908,
+        0,
+        195,
+        218
+      ],
+      "pivot": [
+        162.5,
+        182
+      ],
+      "originalWidth": 325,
+      "originalHeight": 364
+    },
+    {
+      "id": "lumber",
+      "rect": [
+        1107,
+        0,
+        215,
+        236
+      ],
+      "pivot": [
+        179,
+        196.5
+      ],
+      "originalWidth": 358,
+      "originalHeight": 393
+    },
+    {
+      "id": "quarry",
+      "rect": [
+        1326,
+        0,
+        198,
+        229
+      ],
+      "pivot": [
+        165,
+        190.5
+      ],
+      "originalWidth": 330,
+      "originalHeight": 381
+    },
+    {
+      "id": "crossbow",
+      "rect": [
+        1528,
+        0,
+        200,
+        197
+      ],
+      "pivot": [
+        167,
+        164.5
+      ],
+      "originalWidth": 334,
+      "originalHeight": 329
+    },
+    {
+      "id": "crossbow_h",
+      "rect": [
+        1732,
+        0,
+        184,
+        215
+      ],
+      "pivot": [
+        110,
+        178
+      ],
+      "originalWidth": 307,
+      "originalHeight": 359
+    },
+    {
+      "id": "turret",
+      "rect": [
+        1920,
+        0,
+        185,
+        187
+      ],
+      "pivot": [
+        154,
+        155.5
+      ],
+      "originalWidth": 308,
+      "originalHeight": 311
+    },
+    {
+      "id": "turret_h",
+      "rect": [
+        2109,
+        0,
+        198,
+        114
+      ],
+      "pivot": [
+        76,
+        94
+      ],
+      "originalWidth": 330,
+      "originalHeight": 190
+    },
+    {
+      "id": "turret2",
+      "rect": [
+        2311,
+        0,
+        185,
+        191
+      ],
+      "pivot": [
+        154.5,
+        159
+      ],
+      "originalWidth": 309,
+      "originalHeight": 318
+    },
+    {
+      "id": "turret2_h",
+      "rect": [
+        2500,
+        0,
+        196,
+        135
+      ],
+      "pivot": [
+        90,
+        97
+      ],
+      "originalWidth": 326,
+      "originalHeight": 225
+    },
+    {
+      "id": "rubble1",
+      "rect": [
+        2700,
+        0,
+        196,
+        187
+      ],
+      "pivot": [
+        163,
+        156
+      ],
+      "originalWidth": 326,
+      "originalHeight": 312
+    },
+    {
+      "id": "rubble2",
+      "rect": [
+        2900,
+        0,
+        199,
+        191
+      ],
+      "pivot": [
+        165.5,
+        159
+      ],
+      "originalWidth": 331,
+      "originalHeight": 318
+    }
+  ],
+  "icons": [
+    {
+      "id": "wood",
+      "rect": [
+        0,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "stone",
+      "rect": [
+        96,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "cu_ore",
+      "rect": [
+        192,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "fe_ore",
+      "rect": [
+        288,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "coal",
+      "rect": [
+        384,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "scrap",
+      "rect": [
+        480,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "rubber",
+      "rect": [
+        576,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "cloth",
+      "rect": [
+        672,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "elec",
+      "rect": [
+        768,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "oil",
+      "rect": [
+        864,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "cu",
+      "rect": [
+        0,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "fe",
+      "rect": [
+        96,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "steel",
+      "rect": [
+        192,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "plastic",
+      "rect": [
+        288,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "bandage",
+      "rect": [
+        384,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "portal",
+      "rect": [
+        480,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "cr1",
+      "rect": [
+        576,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "cr2",
+      "rect": [
+        672,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "cr3",
+      "rect": [
+        768,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "cr4",
+      "rect": [
+        864,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "cr5",
+      "rect": [
+        0,
+        192,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "cr6",
+      "rect": [
+        96,
+        192,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "gem",
+      "rect": [
+        192,
+        192,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "wp1",
+      "rect": [
+        288,
+        192,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "wp2",
+      "rect": [
+        384,
+        192,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "wp3",
+      "rect": [
+        480,
+        192,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "wp4",
+      "rect": [
+        576,
+        192,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "wp5",
+      "rect": [
+        672,
+        192,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "wp6",
+      "rect": [
+        768,
+        192,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "sp_heal",
+      "rect": [
+        864,
+        192,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "sp_magnet",
+      "rect": [
+        0,
+        288,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "sp_bomb",
+      "rect": [
+        96,
+        288,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "a0",
+      "rect": [
+        192,
+        288,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "a1",
+      "rect": [
+        288,
+        288,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "a2",
+      "rect": [
+        384,
+        288,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "a3",
+      "rect": [
+        480,
+        288,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "a4",
+      "rect": [
+        576,
+        288,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "a5",
+      "rect": [
+        672,
+        288,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w0_0",
+      "rect": [
+        768,
+        288,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w0_1",
+      "rect": [
+        864,
+        288,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w0_2",
+      "rect": [
+        0,
+        384,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w0_3",
+      "rect": [
+        96,
+        384,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w0_4",
+      "rect": [
+        192,
+        384,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w0_5",
+      "rect": [
+        288,
+        384,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w1_0",
+      "rect": [
+        384,
+        384,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w1_1",
+      "rect": [
+        480,
+        384,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w1_2",
+      "rect": [
+        576,
+        384,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w1_3",
+      "rect": [
+        672,
+        384,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w1_4",
+      "rect": [
+        768,
+        384,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w1_5",
+      "rect": [
+        864,
+        384,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w2_0",
+      "rect": [
+        0,
+        480,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w2_1",
+      "rect": [
+        96,
+        480,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w2_2",
+      "rect": [
+        192,
+        480,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w2_3",
+      "rect": [
+        288,
+        480,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w2_4",
+      "rect": [
+        384,
+        480,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w2_5",
+      "rect": [
+        480,
+        480,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w3_0",
+      "rect": [
+        576,
+        480,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w3_1",
+      "rect": [
+        672,
+        480,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w3_2",
+      "rect": [
+        768,
+        480,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w3_3",
+      "rect": [
+        864,
+        480,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w3_4",
+      "rect": [
+        0,
+        576,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w3_5",
+      "rect": [
+        96,
+        576,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w4_0",
+      "rect": [
+        192,
+        576,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w4_1",
+      "rect": [
+        288,
+        576,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w4_2",
+      "rect": [
+        384,
+        576,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w4_3",
+      "rect": [
+        480,
+        576,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w4_4",
+      "rect": [
+        576,
+        576,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "w4_5",
+      "rect": [
+        672,
+        576,
+        96,
+        96
+      ]
+    },
+    {
+      "id": "note",
+      "rect": [
+        768,
+        576,
+        96,
+        96
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "shield_slash",
+      "rect": [
+        0,
+        0,
+        214,
+        204,
+        4
+      ]
+    },
+    {
+      "id": "blade_storm",
+      "rect": [
+        0,
+        206,
+        192,
+        192,
+        8
+      ]
+    },
+    {
+      "id": "holy_field",
+      "rect": [
+        0,
+        400,
+        192,
+        192,
+        8
+      ]
+    },
+    {
+      "id": "arrow_rain",
+      "rect": [
+        0,
+        594,
+        192,
+        192,
+        8
+      ]
+    },
+    {
+      "id": "smoke",
+      "rect": [
+        0,
+        788,
+        192,
+        192,
+        8
+      ]
+    },
+    {
+      "id": "katana_slash",
+      "rect": [
+        0,
+        982,
+        172,
+        188,
+        4
+      ]
+    },
+    {
+      "id": "shield_cross",
+      "rect": [
+        690,
+        982,
+        209,
+        176,
+        4
+      ]
+    },
+    {
+      "id": "katana_combo",
+      "rect": [
+        1528,
+        982,
+        119,
+        166,
+        4
+      ]
+    },
+    {
+      "id": "explosion",
+      "rect": [
+        0,
+        1172,
+        154,
+        154,
+        10
+      ]
+    },
+    {
+      "id": "ground_slam",
+      "rect": [
+        0,
+        1328,
+        154,
+        154,
+        6
+      ]
+    },
+    {
+      "id": "landing_ring",
+      "rect": [
+        926,
+        1328,
+        154,
+        154,
+        6
+      ]
+    },
+    {
+      "id": "slam_entry",
+      "rect": [
+        0,
+        1484,
+        154,
+        154,
+        8
+      ]
+    },
+    {
+      "id": "pound_final",
+      "rect": [
+        0,
+        1640,
+        154,
+        154,
+        8
+      ]
+    },
+    {
+      "id": "bless",
+      "rect": [
+        0,
+        1796,
+        154,
+        154,
+        8
+      ]
+    },
+    {
+      "id": "berserk",
+      "rect": [
+        0,
+        1952,
+        154,
+        154,
+        8
+      ]
+    },
+    {
+      "id": "pipe_spin",
+      "rect": [
+        0,
+        2108,
+        154,
+        154,
+        8
+      ]
+    },
+    {
+      "id": "shield_bubble",
+      "rect": [
+        0,
+        2264,
+        154,
+        154,
+        8
+      ]
+    },
+    {
+      "id": "stealth",
+      "rect": [
+        0,
+        2420,
+        154,
+        154,
+        8
+      ]
+    },
+    {
+      "id": "dash_dust",
+      "rect": [
+        0,
+        2576,
+        154,
+        154,
+        6
+      ]
+    },
+    {
+      "id": "wings",
+      "rect": [
+        0,
+        2732,
+        154,
+        154,
+        8
+      ]
+    },
+    {
+      "id": "barrage",
+      "rect": [
+        1234,
+        2732,
+        189,
+        149,
+        4
+      ]
+    },
+    {
+      "id": "crit",
+      "rect": [
+        0,
+        2888,
+        145,
+        145,
+        6
+      ]
+    },
+    {
+      "id": "entry",
+      "rect": [
+        872,
+        2888,
+        88,
+        145,
+        8
+      ]
+    },
+    {
+      "id": "arrow_burst",
+      "rect": [
+        0,
+        3035,
+        139,
+        144,
+        6
+      ]
+    },
+    {
+      "id": "muzzle",
+      "rect": [
+        836,
+        3035,
+        179,
+        140,
+        4
+      ]
+    },
+    {
+      "id": "shield_counter",
+      "rect": [
+        0,
+        3181,
+        131,
+        137,
+        6
+      ]
+    },
+    {
+      "id": "katana_spin",
+      "rect": [
+        788,
+        3181,
+        133,
+        135,
+        6
+      ]
+    },
+    {
+      "id": "arrow_big",
+      "rect": [
+        0,
+        3320,
+        208,
+        135,
+        4
+      ]
+    },
+    {
+      "id": "dynamite",
+      "rect": [
+        834,
+        3320,
+        128,
+        128,
+        4
+      ]
+    },
+    {
+      "id": "knock",
+      "rect": [
+        1348,
+        3320,
+        128,
+        128,
+        4
+      ]
+    },
+    {
+      "id": "thrust",
+      "rect": [
+        0,
+        3457,
+        128,
+        128,
+        4
+      ]
+    },
+    {
+      "id": "bind",
+      "rect": [
+        514,
+        3457,
+        128,
+        128,
+        8
+      ]
+    },
+    {
+      "id": "roll_dust",
+      "rect": [
+        0,
+        3587,
+        128,
+        128,
+        6
+      ]
+    },
+    {
+      "id": "aim",
+      "rect": [
+        770,
+        3587,
+        128,
+        128,
+        8
+      ]
+    },
+    {
+      "id": "levelup",
+      "rect": [
+        0,
+        3717,
+        111,
+        126,
+        8
+      ]
+    },
+    {
+      "id": "kill",
+      "rect": [
+        890,
+        3717,
+        112,
+        116,
+        8
+      ]
+    },
+    {
+      "id": "aura",
+      "rect": [
+        0,
+        3845,
+        100,
+        97,
+        8
+      ]
+    },
+    {
+      "id": "hit",
+      "rect": [
+        802,
+        3845,
+        74,
+        73,
+        6
+      ]
+    },
+    {
+      "id": "bullet",
+      "rect": [
+        1248,
+        3845,
+        271,
+        65,
+        1
+      ]
+    },
+    {
+      "id": "katana_dash",
+      "rect": [
+        0,
+        3944,
+        221,
+        54,
+        4
+      ]
+    },
+    {
+      "id": "arrow",
+      "rect": [
+        886,
+        3944,
+        453,
+        53,
+        1
+      ]
+    },
+    {
+      "id": "arrow_trail",
+      "rect": [
+        0,
+        4000,
+        209,
+        50,
+        4
+      ]
+    }
+  ],
+  "upgrades": [
+    {
+      "k": "pickup",
+      "n": "획득 범위 +10%",
+      "d": "떨어진 결정체와 재료를 더 멀리서 주워요.",
+      "only": -1
+    },
+    {
+      "k": "atk",
+      "n": "공격력 +5%",
+      "d": "이 캐릭터의 모든 공격 피해가 늘어나요.",
+      "only": -1
+    },
+    {
+      "k": "spd",
+      "n": "공격속도 +4%",
+      "d": "평타 간격, 리볼버 재장전 시간과 탄 속도가 빨라져요.",
+      "only": -1
+    },
+    {
+      "k": "hp",
+      "n": "최대 체력 +8%",
+      "d": "이 캐릭터의 최대 체력이 늘고, 늘어난 만큼 회복해요.",
+      "only": -1
+    },
+    {
+      "k": "move",
+      "n": "이동속도 +3%",
+      "d": "더 빨리 움직여요.",
+      "only": -1
+    },
+    {
+      "k": "cdr",
+      "n": "스킬 쿨타임 -4%",
+      "d": "Q·E·Shift 스킬을 더 자주 써요.",
+      "only": -1
+    },
+    {
+      "k": "area",
+      "n": "공격 범위 +6%",
+      "d": "근접 평타 범위, 리볼버 사거리와 탄 굵기, 스킬 범위가 넓어져요.",
+      "only": -1
+    },
+    {
+      "k": "pierce",
+      "n": "원거리 관통 +1",
+      "d": "리볼버 탄환이 좀비를 한 마리 더 뚫어요.",
+      "max": 3,
+      "only": 1
+    },
+    {
+      "k": "combo",
+      "n": "연속 베기 +15%",
+      "d": "평타를 휘두를 때 15% 확률로 0.15초 뒤 한 번 더 베요 (피해 50%).",
+      "max": 3,
+      "only": 0
+    },
+    {
+      "k": "counter",
+      "n": "반격 +15%",
+      "d": "맞을 때 15% 확률로 방패 반격(×1.5, 짧은 넉백)을 하고 최대 체력 1%를 회복해요.",
+      "max": 3,
+      "only": 2
+    },
+    {
+      "k": "amp",
+      "n": "충격 증폭 +15%",
+      "d": "파이프의 넉백 거리와 경직 시간이 15% 늘어나요.",
+      "max": 3,
+      "only": 3
+    },
+    {
+      "k": "snipe",
+      "n": "저격 집중 +15%",
+      "d": "장궁이 300보다 먼 좀비를 맞히면 피해가 15% 늘어나요.",
+      "max": 3,
+      "only": 4
+    },
+    {
+      "k": "crit",
+      "n": "치명타 확률 +3%",
+      "d": "치명타는 피해 2배예요.",
+      "only": -1
+    },
+    {
+      "k": "def",
+      "n": "방어력 +10",
+      "d": "이 캐릭터의 방어력이 올라 받는 피해가 줄어요.",
+      "only": -1
+    }
+  ],
+  "materials": [
+    {
+      "k": "wood1",
+      "n": "나무",
+      "an": "천옷",
+      "g": 1,
+      "base": 0,
+      "step": 0,
+      "m": 1,
+      "def": 10,
+      "cost": [
+        {
+          "id": "wood",
+          "count": 8
+        }
+      ],
+      "acost": [
+        {
+          "id": "wood",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "k": "wood2",
+      "n": "나무",
+      "an": "천옷",
+      "g": 2,
+      "base": 0,
+      "step": 1,
+      "m": 1.2,
+      "def": 21,
+      "cost": [
+        {
+          "id": "wood",
+          "count": 16
+        }
+      ],
+      "acost": [
+        {
+          "id": "wood",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "k": "wood3",
+      "n": "나무",
+      "an": "천옷",
+      "g": 3,
+      "base": 0,
+      "step": 2,
+      "m": 1.44,
+      "def": 33,
+      "cost": [
+        {
+          "id": "wood",
+          "count": 24
+        }
+      ],
+      "acost": [
+        {
+          "id": "wood",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "k": "stone1",
+      "n": "돌",
+      "an": "돌갑옷",
+      "g": 1,
+      "base": 1,
+      "step": 3,
+      "m": 1.73,
+      "def": 46,
+      "cost": [
+        {
+          "id": "stone",
+          "count": 8
+        },
+        {
+          "id": "wood",
+          "count": 4
+        }
+      ],
+      "acost": [
+        {
+          "id": "stone",
+          "count": 10
+        },
+        {
+          "id": "wood",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "k": "stone2",
+      "n": "돌",
+      "an": "돌갑옷",
+      "g": 2,
+      "base": 1,
+      "step": 4,
+      "m": 2.07,
+      "def": 61,
+      "cost": [
+        {
+          "id": "stone",
+          "count": 16
+        },
+        {
+          "id": "wood",
+          "count": 8
+        }
+      ],
+      "acost": [
+        {
+          "id": "stone",
+          "count": 20
+        },
+        {
+          "id": "wood",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "k": "stone3",
+      "n": "돌",
+      "an": "돌갑옷",
+      "g": 3,
+      "base": 1,
+      "step": 5,
+      "m": 2.49,
+      "def": 77,
+      "cost": [
+        {
+          "id": "stone",
+          "count": 24
+        },
+        {
+          "id": "wood",
+          "count": 12
+        }
+      ],
+      "acost": [
+        {
+          "id": "stone",
+          "count": 30
+        },
+        {
+          "id": "wood",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "k": "cu1",
+      "n": "구리",
+      "an": "구리갑옷",
+      "g": 1,
+      "base": 2,
+      "step": 6,
+      "m": 2.99,
+      "def": 95,
+      "cost": [
+        {
+          "id": "cu",
+          "count": 5
+        },
+        {
+          "id": "wood",
+          "count": 3
+        },
+        {
+          "id": "stone",
+          "count": 4
+        }
+      ],
+      "acost": [
+        {
+          "id": "cu",
+          "count": 6
+        },
+        {
+          "id": "stone",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "k": "cu2",
+      "n": "구리",
+      "an": "구리갑옷",
+      "g": 2,
+      "base": 2,
+      "step": 7,
+      "m": 3.58,
+      "def": 114,
+      "cost": [
+        {
+          "id": "cu",
+          "count": 10
+        },
+        {
+          "id": "wood",
+          "count": 6
+        },
+        {
+          "id": "stone",
+          "count": 8
+        }
+      ],
+      "acost": [
+        {
+          "id": "cu",
+          "count": 12
+        },
+        {
+          "id": "stone",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "k": "cu3",
+      "n": "구리",
+      "an": "구리갑옷",
+      "g": 3,
+      "base": 2,
+      "step": 8,
+      "m": 4.3,
+      "def": 136,
+      "cost": [
+        {
+          "id": "cu",
+          "count": 15
+        },
+        {
+          "id": "wood",
+          "count": 9
+        },
+        {
+          "id": "stone",
+          "count": 12
+        }
+      ],
+      "acost": [
+        {
+          "id": "cu",
+          "count": 18
+        },
+        {
+          "id": "stone",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "k": "fe1",
+      "n": "철",
+      "an": "철갑옷",
+      "g": 1,
+      "base": 3,
+      "step": 9,
+      "m": 5.16,
+      "def": 159,
+      "cost": [
+        {
+          "id": "fe",
+          "count": 5
+        },
+        {
+          "id": "coal",
+          "count": 2
+        },
+        {
+          "id": "cu",
+          "count": 2
+        },
+        {
+          "id": "stone",
+          "count": 3
+        }
+      ],
+      "acost": [
+        {
+          "id": "fe",
+          "count": 6
+        },
+        {
+          "id": "cu",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "k": "fe2",
+      "n": "철",
+      "an": "철갑옷",
+      "g": 2,
+      "base": 3,
+      "step": 10,
+      "m": 6.19,
+      "def": 185,
+      "cost": [
+        {
+          "id": "fe",
+          "count": 10
+        },
+        {
+          "id": "coal",
+          "count": 4
+        },
+        {
+          "id": "cu",
+          "count": 4
+        },
+        {
+          "id": "stone",
+          "count": 6
+        }
+      ],
+      "acost": [
+        {
+          "id": "fe",
+          "count": 12
+        },
+        {
+          "id": "cu",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "k": "fe3",
+      "n": "철",
+      "an": "철갑옷",
+      "g": 3,
+      "base": 3,
+      "step": 11,
+      "m": 7.43,
+      "def": 214,
+      "cost": [
+        {
+          "id": "fe",
+          "count": 15
+        },
+        {
+          "id": "coal",
+          "count": 6
+        },
+        {
+          "id": "cu",
+          "count": 6
+        },
+        {
+          "id": "stone",
+          "count": 9
+        }
+      ],
+      "acost": [
+        {
+          "id": "fe",
+          "count": 18
+        },
+        {
+          "id": "cu",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "k": "steel1",
+      "n": "강철",
+      "an": "강철갑옷",
+      "g": 1,
+      "base": 4,
+      "step": 12,
+      "m": 8.92,
+      "def": 245,
+      "cost": [
+        {
+          "id": "steel",
+          "count": 5
+        },
+        {
+          "id": "rubber",
+          "count": 2
+        },
+        {
+          "id": "fe",
+          "count": 2
+        },
+        {
+          "id": "cu",
+          "count": 1
+        }
+      ],
+      "acost": [
+        {
+          "id": "steel",
+          "count": 6
+        },
+        {
+          "id": "rubber",
+          "count": 2
+        },
+        {
+          "id": "fe",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "k": "steel2",
+      "n": "강철",
+      "an": "강철갑옷",
+      "g": 2,
+      "base": 4,
+      "step": 13,
+      "m": 10.7,
+      "def": 280,
+      "cost": [
+        {
+          "id": "steel",
+          "count": 10
+        },
+        {
+          "id": "rubber",
+          "count": 4
+        },
+        {
+          "id": "fe",
+          "count": 4
+        },
+        {
+          "id": "cu",
+          "count": 2
+        }
+      ],
+      "acost": [
+        {
+          "id": "steel",
+          "count": 12
+        },
+        {
+          "id": "rubber",
+          "count": 4
+        },
+        {
+          "id": "fe",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "k": "steel3",
+      "n": "강철",
+      "an": "강철갑옷",
+      "g": 3,
+      "base": 4,
+      "step": 14,
+      "m": 12.84,
+      "def": 318,
+      "cost": [
+        {
+          "id": "steel",
+          "count": 15
+        },
+        {
+          "id": "rubber",
+          "count": 6
+        },
+        {
+          "id": "fe",
+          "count": 6
+        },
+        {
+          "id": "cu",
+          "count": 3
+        }
+      ],
+      "acost": [
+        {
+          "id": "steel",
+          "count": 18
+        },
+        {
+          "id": "rubber",
+          "count": 6
+        },
+        {
+          "id": "fe",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "k": "ht1",
+      "n": "하이테크",
+      "an": "나노갑옷",
+      "g": 1,
+      "base": 5,
+      "step": 15,
+      "m": 15.41,
+      "def": 359,
+      "cost": [
+        {
+          "id": "steel",
+          "count": 4
+        },
+        {
+          "id": "plastic",
+          "count": 3
+        },
+        {
+          "id": "elec",
+          "count": 3
+        },
+        {
+          "id": "fe",
+          "count": 2
+        },
+        {
+          "id": "cu",
+          "count": 2
+        }
+      ],
+      "acost": [
+        {
+          "id": "steel",
+          "count": 4
+        },
+        {
+          "id": "plastic",
+          "count": 4
+        },
+        {
+          "id": "elec",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "k": "ht2",
+      "n": "하이테크",
+      "an": "나노갑옷",
+      "g": 2,
+      "base": 5,
+      "step": 16,
+      "m": 18.49,
+      "def": 405,
+      "cost": [
+        {
+          "id": "steel",
+          "count": 8
+        },
+        {
+          "id": "plastic",
+          "count": 6
+        },
+        {
+          "id": "elec",
+          "count": 6
+        },
+        {
+          "id": "fe",
+          "count": 4
+        },
+        {
+          "id": "cu",
+          "count": 4
+        }
+      ],
+      "acost": [
+        {
+          "id": "steel",
+          "count": 8
+        },
+        {
+          "id": "plastic",
+          "count": 8
+        },
+        {
+          "id": "elec",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "k": "ht3",
+      "n": "하이테크",
+      "an": "나노갑옷",
+      "g": 3,
+      "base": 5,
+      "step": 17,
+      "m": 22.19,
+      "def": 456,
+      "cost": [
+        {
+          "id": "steel",
+          "count": 12
+        },
+        {
+          "id": "plastic",
+          "count": 9
+        },
+        {
+          "id": "elec",
+          "count": 9
+        },
+        {
+          "id": "fe",
+          "count": 6
+        },
+        {
+          "id": "cu",
+          "count": 6
+        }
+      ],
+      "acost": [
+        {
+          "id": "steel",
+          "count": 12
+        },
+        {
+          "id": "plastic",
+          "count": 12
+        },
+        {
+          "id": "elec",
+          "count": 6
+        }
+      ]
+    }
+  ],
+  "bagCosts": [
+    {
+      "cost": [
+        {
+          "id": "wood",
+          "count": 80
+        }
+      ]
+    },
+    {
+      "cost": [
+        {
+          "id": "stone",
+          "count": 80
+        },
+        {
+          "id": "wood",
+          "count": 40
+        }
+      ]
+    },
+    {
+      "cost": [
+        {
+          "id": "cu",
+          "count": 40
+        },
+        {
+          "id": "stone",
+          "count": 40
+        }
+      ]
+    },
+    {
+      "cost": [
+        {
+          "id": "fe",
+          "count": 40
+        },
+        {
+          "id": "coal",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "cost": [
+        {
+          "id": "steel",
+          "count": 30
+        },
+        {
+          "id": "rubber",
+          "count": 20
+        },
+        {
+          "id": "cloth",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "cost": [
+        {
+          "id": "plastic",
+          "count": 30
+        },
+        {
+          "id": "elec",
+          "count": 20
+        }
+      ]
+    }
+  ]
+}
