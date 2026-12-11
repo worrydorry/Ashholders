@@ -295,7 +295,7 @@ function fxDraw(name, f, x, y, ang = 0, sc = 1, a = 1, sy = 1){
 }
 // 폭(월드 px)으로 그리기 / 반복 재생(fps)으로 그리기. sy = 세로 눌림(바닥에 깔리는 오라는 0.4~0.5)
 const fxW = (name, f, x, y, w, ang = 0, a = 1, sy = 1) => { const r = FX_META[name]; if (r) fxDraw(name, f, x, y, ang, w / r[2], a, sy); };
-const fxLoop = (name, x, y, w, fps = 12, ang = 0, a = 1, sy = 1, t0 = 0) => { const r = FX_META[name]; if (r) fxW(name, Math.floor((performance.now() - t0) / 1000 * fps) % r[4], x, y, w, ang, a, sy); };
+const fxLoop = (name, x, y, w, fps = 12, ang = 0, a = 1, sy = 1, t0 = 0, rev = false) => { const r = FX_META[name]; if (!r) return; const i = Math.floor((performance.now() - t0) / 1000 * fps) % r[4]; fxW(name, rev ? r[4] - 1 - i : i, x, y, w, ang, a, sy); };   // rev: 프레임을 거꾸로 재생 (회전 방향 반대)
 const fxH = name => { const r = FX_META[name]; return r ? r[3] / r[2] : 1; };   // 높이/폭 비율
 const hexCol = (h, a) => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255, a];
 // 부드러운 타원(그림자·발밑 오라). col: [r, g, b, a] (0~1)
@@ -378,11 +378,11 @@ const ZT_W = {
 };
 
 const CHAR = [
-  {n:'카타나', wn:'카타나', col:'#c95050', hp:160, dmg:30, int:1.0,  range:188, melee:true},  // 한손검 기준(94)의 2배   // 공격속도 70% (0.7초 → 1.0초)
+  {n:'카타나', wn:'카타나', col:'#c95050', hp:160, dmg:30, int:1.0,  range:180, melee:true},   // 평타 반경 210 (30+180)  // 한손검 기준(94)의 2배   // 공격속도 70% (0.7초 → 1.0초)
   {n:'리볼버', wn:'리볼버', col:'#4f7fc9', hp:110, dmg:7,  int:0.15, range:450, melee:false, mag:24, reload:1.0},
-  {n:'검과 방패', wn:'검과 방패', col:'#d48fb0', hp:200, dmg:20, int:0.7 / 1.5, range:131, arc:Math.PI / 3, melee:true, shield:true},
-  {n:'파이프', wn:'파이프', col:'#8a9099', hp:180, dmg:24, int:0.8, range:290, melee:true, thrust:true},
-  {n:'장궁', wn:'장궁', col:'#7a6f8f', hp:120, dmg:40, int:1.1, range:650, melee:false, bow:true, crit:.15},   // 관통 3마리, 탄창 없음, 기본 치명타 15%   // 찌르기: 폭 70 · 길이 320, 관통, 살짝 밀침 40   // 평타 반경 161 (30+131), 중심각 90° 부채꼴   // 공격속도 양손검의 1.5배   // 범위 양손검의 절반, 공격력 2/3, 무기 자체 방어력
+  {n:'검과 방패', wn:'검과 방패', col:'#d48fb0', hp:200, dmg:20, int:0.4, range:150, arc:Math.PI / 3, melee:true, shield:true},   // 평타 반경 180 (30+150) · 공격 간격 0.4초
+  {n:'파이프', wn:'파이프', col:'#8a9099', hp:180, dmg:25, int:0.6, range:290, arc:Math.PI / 8, melee:true, thrust:true},   // 평타: 반경 320 (30+290) · 중심각 45° 부채꼴 (그림은 찌르기 그대로) · 공격 간격 0.6초
+  {n:'장궁', wn:'장궁', col:'#7a6f8f', hp:120, dmg:50, int:1.1, range:650, melee:false, bow:true, crit:.15},   // 관통 무제한, 탄창 없음, 기본 치명타 15%
 ];
 // 스킬 이름과 쿨타임. dur이 있는 스킬은 지속이 끝난 뒤부터 쿨타임이 돎
 // 키: Q, E(새 스킬, 내부 키 X), Shift(이동기, 내부 키 E), R
@@ -390,7 +390,7 @@ const SKN = [['회전 베기', '돌진 베기', '검의 폭풍'], ['쌍권총 �
 const SKX = ['광폭화', '다이너마이트', '왕녀의 축복', '파이프 회전', '연막탄'];
 const SKD = [
   {Q: {cd: 6}, E: {cd: 8}, X: {cd: 16, dur: 4}},                  // X 광폭화 4초
-  {Q: {cd: 6, dur: 999}, E: {cd: 5, dur: 3.2}, X: {cd: 8}},      // Q 탄창 하나를 다 쏠 때까지, E 구르기 0.2초 + 은신 3초, X 다이너마이트
+  {Q: {cd: 6, dur: 999}, E: {cd: 5, dur: 3.2}, X: {cd: 10}},     // Q 탄창 하나를 다 쏠 때까지, E 구르기 0.2초 + 은신 3초, X 다이너마이트 (쿨 10초)
   {Q: {cd: 6}, E: {cd: 8, dur: 3}, X: {cd: 20, dur: 5}},         // E 무적 3초, X 왕녀의 축복 5초
   {Q: {cd: 7}, E: {cd: 8}, X: {cd: 10, dur: 3}},                  // Q 지면 강타, Shift 데들리 차지, X 파이프 회전 3초 (쿨타임은 끝난 뒤부터)
   {Q: {cd: 6}, E: {cd: 8}, X: {cd: 12}},                           // Q 꿰뚫는 화살, Shift 후퇴 사격, X 연막탄
@@ -411,6 +411,9 @@ const MAT_BASE = [
 // 방어구 방어력 (18단계). 받는 피해 = 100 ÷ (100 + 방어력), 방어력 상한 900 (받는 피해 10%)
 const ARMOR_D = [10, 21, 33, 46, 61, 77, 95, 114, 136, 159, 185, 214, 245, 280, 318, 359, 405, 456];
 const DEF_CAP = 900;
+// 방어구 기본 최대 체력: 재료 단계(0~17)마다 +5% (천옷 I +5% … 최고 단계 +90%). 방어력이 좀비 공격력 증가를 따라잡는 동안, 체력이 늘어 총 체력 대비 피해가 줄어듦
+const aHp = mat => (matOf(mat).step + 1) * .05;
+const aHpTxt = mat => `최대 체력 +${Math.round(aHp(mat) * 100)}%`;
 const EXTRA_SLOT = .1;
 const ROLL_COST = t => 5 * t;   // 옵션 롤 1회 비용: 결정체 I~VI 각각 5·10·15·20·25·30개   // 제작 시 10% 확률로 옵션 칸 +1 (최대 4)
 const MATS = [];
@@ -520,7 +523,7 @@ const UPG = [
   {k:'pickup', n:'획득 범위 +10%', d:'떨어진 결정체와 재료를 더 멀리서 주워요.'},
   {k:'atk', n:'공격력 +5%', d:'이 캐릭터의 모든 공격 피해가 늘어나요.'},
   {k:'spd', n:'공격속도 +4%', d:'평타 간격, 리볼버 재장전 시간과 탄 속도가 빨라져요.'},
-  {k:'hp', n:'최대 체력 +8%', d:'이 캐릭터의 최대 체력이 늘고, 늘어난 만큼 회복해요.'},
+  {k:'hregen', n:'필드 체력 재생 +0.1%', d:'거점 밖에서 매초 최대 체력의 0.1%씩 체력이 회복돼요.'},   // (이전 '최대 체력 +8%' 대체. 최대 체력은 레벨마다 기본 +5%)
   {k:'move', n:'이동속도 +3%', d:'더 빨리 움직여요.'},
   {k:'cdr', n:'스킬 쿨타임 -4%', d:'Q·E·Shift 스킬을 더 자주 써요.'},
   {k:'area', n:'공격 범위 +6%', d:'근접 평타 범위, 리볼버 사거리와 탄 굵기, 스킬 범위가 넓어져요.'},
@@ -528,7 +531,7 @@ const UPG = [
   {k:'combo', n:'연속 베기 +15%', d:'평타를 휘두를 때 15% 확률로 0.15초 뒤 한 번 더 베요 (피해 50%).', max:3, only:0},   // 카타나 전용
   {k:'counter', n:'반격 +15%', d:'맞을 때 15% 확률로 방패 반격(×1.5, 짧은 넉백)을 하고 최대 체력 1%를 회복해요.', max:3, only:2},   // 검과 방패 전용
   {k:'amp', n:'충격 증폭 +15%', d:'파이프의 넉백 거리와 경직 시간이 15% 늘어나요.', max:3, only:3},   // 파이프 전용
-  {k:'snipe', n:'저격 집중 +15%', d:'장궁이 300보다 먼 좀비를 맞히면 피해가 15% 늘어나요.', max:3, only:4},   // 장궁 전용
+  {k:'multi', n:'멀티샷 +1', d:'장궁 평타에 추가 화살이 1발 더 나가요 (메인 화살 양옆 6° 간격, 피해 50%).', max:3, only:4},   // 장궁 전용 (이전 '저격 집중' 대체)
   {k:'crit', n:'치명타 확률 +3%', d:'치명타는 피해 2배예요.'},
   {k:'def', n:'방어력 +10', d:'이 캐릭터의 방어력이 올라 받는 피해가 줄어요.'},
 ];
@@ -647,14 +650,14 @@ function stat(ci){
     range: d.range * rangeMul,
     crit: (d.crit || .05) + up(ci, 'crit') * .03 + ov('crit') + (buff.crit > 0 ? .2 : 0),   // 장궁 기본 15%, 장궁 응원 +20%
     move: 260 * (1 + up(ci, 'move') * .03 + ov('move')) * (isActive && ghost > 0 ? 2 : 1) * (bz ? 1.5 : 1) * (isActive && bless > 0 ? 1.5 : 1) * (ci === 1 && isActive && barrage > 0 ? 1.5 : 1) * (ci === 3 && isActive && spinOn() ? .7 : 1),   // 파이프 회전 중 0.7배   // 광폭화·왕녀의 축복·죽음의 꽃 1.5배   // 쌍권총 출전: 3초 이동속도 2배
-    hpMax: d.hp * (1 + up(ci, 'hp') * .08 + ov('hp')),
+    hpMax: d.hp * (1 + (G.chars[ci].lv - 1) * .05 + (G.chars[ci].armor ? aHp(G.chars[ci].armor.mat) : 0) + ov('hp')),   // 레벨마다 +5% · 방어구 기본 체력(단계마다 +5%) · 옵션
     cdr: Math.max(.4, 1 - up(ci, 'cdr') * .04),
-    pierce: up(ci, 'pierce') + (d.bow ? 2 : 0),   // 장궁 화살은 3마리까지
+    pierce: d.bow ? 9999 : up(ci, 'pierce'),   // 장궁 화살은 관통 무제한
     area: rangeMul,                             // 근접 스킬 범위 배율
     rangeMul,                                   // 원거리 스킬 사거리 배율
     pickup: 100 * (1 + up(ci, 'pickup') * .1 + ov('pickup')),
     def: defOf(ci), taken: 100 / (100 + defOf(ci)),
-    regen: ov('regen'),
+    regen: ov('regen') + up(ci, 'hregen') * .001,   // 장비 옵션 + 레벨업 강화 '필드 체력 재생' (단계당 초당 0.1%)
   };
 }
 const expNeed = ci => { const l = G.chars[ci].lv; return Math.round(15 + 12 * l + l ** 2); };  // 레벨이 오를수록 더 가파르게
@@ -703,12 +706,15 @@ function sfxAdd(n, x, y, w, life, a = 0){ if (sfx.length > 160 || !FX_META[n]) r
 const FOOT = () => 66 * PSCALE;   // 캐릭터 중심 → 발밑
 function fxHit(z, crit){ const t = performance.now(); if (t - (z.hfx || 0) < 90 || sfx.length > 120) return; z.hfx = t; if (crit) sfxAdd('crit', z.x + rand(-8, 8), z.y + rand(-14, 6), 120, .3, rand(0, 6.28)); else sfxAdd('hit', z.x + rand(-10, 10), z.y + rand(-16, 8), 64, .2); }
 function popText(x, y, t, col = '#fff'){ if (fx.length > 140) fx.shift(); fx.push({k:'text', x, y, t, col, life: .9, max: .9}); }
+// 처치 출처: 'basic' 평타 · 'skill' 스킬(Q·E·Shift·출전 등) · 'ult' 궁극기(R) · 't' 포탑. 궁극기 포인트 충전 배율이 달라짐
+let killSrc = 'skill';
+const withSrc = (src, fn) => { const prev = killSrc; killSrc = src; try { return fn(); } finally { killSrc = prev; } };
 function hitZombie(z, base, critC, src){
   if (z.dead) return;
   const crit = Math.random() < critC, amt = base * (crit ? 2 : 1) * (1 - z.armor);
   z.hp -= amt; z.flash = .08; fxHit(z, crit);
   popText(z.x + rand(-10, 10), z.y - z.r - 10, Math.round(amt) + (crit ? '!' : ''), crit ? '#ffd24a' : '#fff');
-  if (z.hp <= 0) killZombie(z, src);
+  if (z.hp <= 0) killZombie(z, src || killSrc);
 }
 function killZombie(z, src){
   z.dead = true; sfxAdd('kill', z.x, z.y + z.r * .4, Math.max(110, z.r * 4.5), .55);
@@ -719,10 +725,12 @@ function killZombie(z, src){
   }
   // 처치한 캐릭터(필드에 나간 캐릭터)만 경험치와 궁극기 포인트를 받음
   const kc = G.chars[G.active], ki = G.active;
-  kc.ult = Math.min(100, Math.round((kc.ult + 2 / 3) * 1e6) / 1e6);   // 궁극기 포인트: 처치당 2/3
+  const ug = src === 'basic' ? 2 : src === 'ult' ? .5 : 1;   // 궁극기 포인트: 처치당 평타 2 · 스킬 1 · 궁극기 0.5
+  kc.ult = Math.min(100, Math.round((kc.ult + ug) * 1e6) / 1e6);
   const rew = z.rew || 1;
   kc.exp += Math.round(2 * rew);
-  while (kc.exp >= expNeed(ki)){ kc.exp -= expNeed(ki); kc.lv++; pendingLv.push(ki); const w = 170; sfxAdd('levelup', G.px, G.py + FOOT() - w * fxH('levelup') * .42, w, .8); }
+  while (kc.exp >= expNeed(ki)){ kc.exp -= expNeed(ki); { const h0 = stat(ki).hpMax; kc.lv++; if (kc.hp > 0) kc.hp += stat(ki).hpMax - h0; } pendingLv.push(ki);   // 레벨업: 최대 체력 +5%, 늘어난 만큼 회복
+    const w = 170; sfxAdd('levelup', G.px, G.py + FOOT() - w * fxH('levelup') * .42, w, .8); }
   // 드랍률: 0.15 × 보상배율, 최대 57% (합성 3:1에 맞춰 이전의 3/5). 드랍되면 결정체 70% · 그 지역 재료 30%
   if (Math.random() < Math.min(.57, .15 * rew)){
     if (Math.random() < .7) dropItem('cr' + z.tier, 1, z.x, z.y);
@@ -781,7 +789,7 @@ function areaHit(x, y, rad, ang, half, dmg, crit, hitObj = true, onHit){
 }
 function shoot(x, y, ang, dmg, crit, pierce, opt = {}){
   const sp = opt.speed || 1000;
-  shots.push({x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: opt.life || .4, dmg, crit, pierce, r: opt.r || 6, hit: new Set(), team: opt.team || 'p', wave: !!opt.wave, blade: !!opt.blade, col: opt.col || '#ffe9a8', ang, basic: !!opt.basic, arrow: !!opt.arrow, drag: !!opt.drag, carry: opt.drag ? [] : null, ox: x, oy: y, snipe: opt.snipe || 0});
+  shots.push({x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: opt.life || .4, dmg, crit, pierce, r: opt.r || 6, hit: new Set(), team: opt.team || 'p', wave: !!opt.wave, blade: !!opt.blade, col: opt.col || '#ffe9a8', ang, basic: !!opt.basic, ult: !!opt.ult, arrow: !!opt.arrow, drag: !!opt.drag, carry: opt.drag ? [] : null, ox: x, oy: y, snipe: opt.snipe || 0});
 }
 function addGauge(v){ const c = G.chars[G.active]; c.gauge = Math.min(100, (c.gauge || 0) + v); }   // 필드에 나간 캐릭터의 교체 게이지
 function nearestZombie(x, y, maxD){
@@ -881,7 +889,8 @@ function muzzle(g){
   const dx = (p[0] - sp.fw / 2) * k * (walkFlip ? -1 : 1), dy = foot - (sp.fh - p[1]) * k;
   return {x: G.px + dx, y: G.py + dy};
 }
-function autoAttack(dt){
+function autoAttack(dt){ withSrc('basic', () => autoAttack0(dt)); }   // 평타로 처치 → 궁극기 포인트 2배
+function autoAttack0(dt){
   const ci = G.active, c = G.chars[ci], st = stat(ci), d = CHAR[ci];
   c.atkCd -= dt;
   if (air) return;   // 공중에서는 평타 없음
@@ -889,7 +898,7 @@ function autoAttack(dt){
   if (c.atkCd > 0) return;
   const reach = d.melee ? (30 + st.range) * (ci === 0 && berserkOn() ? 1.5 : 1) : st.range;   // 광폭화: 평타 범위 1.5배
   // 바라보는 방향 기준 ±60° 안으로 휘두름(쏨). 휘두르기·난사 폭만큼 바깥의 좀비까지 공격 가능
-  const spread = d.melee ? (d.thrust ? .15 : d.arc || Math.PI / 2) : (gunQOn() ? Math.PI / 6 : 0), cone = aimCone(d), maxA = cone + spread;
+  const spread = d.melee ? (d.arc || Math.PI / 2) : (gunQOn() ? Math.PI / 6 : 0), cone = aimCone(d), maxA = cone + spread;
   let t = nearestInCone(zombies.filter(z => !z.dead), zDist, reach, maxA); if (!t) t = nearestInCone(objsNear(G.px, G.py), oDist, reach, maxA);
   if (!t) return;
   const ta = Math.atan2(t.y - G.py, t.x - G.px), off = Math.atan2(Math.sin(ta - faceA), Math.cos(ta - faceA));
@@ -897,8 +906,8 @@ function autoAttack(dt){
   c.atkCd = st.int;
   if (d.melee){
     if (d.thrust){
-      // 파이프 찌르기: 폭 70 · 길이 320 직선, 관통, 맞은 좀비를 찌른 방향으로 40 밀침 (응원 중이면 응원 넉백)
-      const hw = 35 * st.area, n = lineHit(G.px, G.py, ang, reach, hw, st.atk, st.crit, z => { if (buff.kb > 0) cheerKb(z); else pushFrom(z, G.px, G.py, 40 * ampK(), 0, ang); });
+      // 파이프: 반경 320 · 중심각 45° 부채꼴 (그림은 찌르기 잔상 그대로), 맞은 좀비를 친 방향으로 40 밀침 (응원 중이면 응원 넉백)
+      const n = areaHit(G.px, G.py, reach, ang, d.arc + .01, st.atk, st.crit, true, z => { if (buff.kb > 0) cheerKb(z); else pushFrom(z, G.px, G.py, 40 * ampK(), 0, ang); });
       sfxAdd('thrust', G.px + Math.cos(ang) * reach * .5, G.py + Math.sin(ang) * reach * .5, reach * 1.15, .18, ang);
       if (n) addGauge(2);
       return;
@@ -907,11 +916,12 @@ function autoAttack(dt){
     sfxAdd(ci === 0 ? 'katana_slash' : 'shield_slash', G.px, G.py, reach * 2.15, .2, ang);
     if (n) addGauge(2);
     // 카타나 '연속 베기': 확률(강화 15%/단계)로 0.15초 뒤 한 번 더 (피해 50%). 광폭화 중에는 확률 +55%, 피해 100%
-    if (ci === 0 && Math.random() < .15 * up(0, 'combo') + (bz ? .55 : 0)){ const mul = bz ? 1 : .5; delayed.push({t: .15, fn: () => { if (G.active !== 0 || air) return; const s2 = stat(0); areaHit(G.px, G.py, reach, ang, half + .01, s2.atk * mul, s2.crit, true, cheerKb); sfxAdd('katana_combo', G.px, G.py, reach * 2.15, .2, ang); }}); }
+    if (ci === 0 && Math.random() < .15 * up(0, 'combo') + (bz ? .55 : 0)){ const mul = bz ? 1 : .5; delayed.push({t: .15, fn: () => withSrc('basic', () => { if (G.active !== 0 || air) return; const s2 = stat(0); areaHit(G.px, G.py, reach, ang, half + .01, s2.atk * mul, s2.crit, true, cheerKb); sfxAdd('katana_combo', G.px, G.py, reach * 2.15, .2, ang); })}); }
   } else if (d.bow){
-    // 장궁: 관통 화살 한 발 (3마리까지, 탄창 없음). 300보다 먼 좀비에는 '저격 집중' 보너스
-    const o = bowOrigin(ang), sp = st.bulletSpeed * 1.4;
-    shoot(o.x, o.y, ang, st.atk, st.crit, st.pierce, {speed: sp, life: st.range / sp, r: st.bulletR, col: '#efe6cc', arrow: true, basic: true, snipe: snipeK()});
+    // 장궁: 관통 무제한 화살 (탄창 없음). 메인 화살은 항상 겨눈 방향(0°), '멀티샷' 추가 화살은 +6°, −6°, +12° 순으로 번갈아 퍼지고 피해 50%
+    const o = bowOrigin(ang), sp = st.bulletSpeed * 1.4, gap = Math.PI / 30, bo = {speed: sp, life: st.range / sp, r: st.bulletR, col: '#efe6cc', arrow: true, basic: true};
+    shoot(o.x, o.y, ang, st.atk, st.crit, st.pierce, bo);
+    for (let k = 1; k <= up(4, 'multi'); k++) shoot(o.x, o.y, ang + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * gap, st.atk * .5, st.crit, st.pierce, bo);
     addGauge(.6);
   } else {
     const bo = {speed: st.bulletSpeed, life: st.range / st.bulletSpeed, r: st.bulletR};
@@ -1065,13 +1075,15 @@ function landDescent(){
   if (!air || air.landing) return;
   air.landing = .15;
 }
-function descentImpact(){
+function descentImpact(){ withSrc('ult', descentImpact0); }
+function descentImpact0(){
   const st = stat(2), R = 300 * st.rangeMul;
   knockOut(G.px, G.py, R, 0, st.atk, st.crit, null, 'slam_entry');
   fields.push({x: G.px, y: G.py, r: R, t: 3, tick: .5 / st.spdMul, every: .5 / st.spdMul, dmg: st.atk, crit: st.crit});   // 공격속도만큼 타격 간격이 짧아짐
   invuln = Math.max(invuln, .3); air = null;
 }
-function skillR(){
+function skillR(){ withSrc('ult', skillR0); }   // 궁극기로 처치 → 궁극기 포인트 0.5배
+function skillR0(){
   const ci = G.active, st = stat(ci);
   if (air){ if (ci === 2) landDescent(); return; }
   const uc = G.chars[ci];
@@ -1079,7 +1091,7 @@ function skillR(){
   uc.ult -= ULT_COST; showCutin(ci);
   if (ci === 0){ fields.push({follow: 0, x: G.px, y: G.py, r: 300 * st.rangeMul, t: 3, tick: .5 / st.spdMul, every: .5 / st.spdMul, dmg: st.atk, crit: st.crit}); }   // 검의 폭풍: 캐릭터를 따라다니는 3초 지속 피해
   else if (ci === 1){ barrage = 3; barrageT = 0; }
-  else if (ci === 3){ pound = {t: 3, tick: 0}; }   // 쇠파이프 난타 3초
+  else if (ci === 3){ pound = {t: 2.25, tick: 0}; }   // 쇠파이프 난타 2.25초 (이전 3초의 75%)
   else if (ci === 4){
     // 화살 기울기: 밑변 = 캐릭터~화살비 중심 거리의 절반, 높이 = 캐릭터 발밑~화면 위쪽 끝(기기 화면 기준)인 직각삼각형의 위쪽 각도. 화살은 캐릭터 쪽에서 화살비 쪽으로 날아오며 꽂힘
     const p = rainSpot(st), dx = p.x - G.px, dy = p.y - G.py, d = Math.hypot(dx, dy), h = H / 2 / CAM.s + 66 * PSCALE, tilt = Math.atan2(d / 2, h), ga = Math.atan2(dy, dx);
@@ -1121,8 +1133,8 @@ function updatePipe(dt){
     if (spinT <= 0){ spinT += .25 / st.spdMul;   // 공격속도만큼 타격 간격이 짧아짐
       areaHit(G.px, G.py, R, 0, Math.PI, st.atk * .6, st.crit, true, z => pushFrom(z, G.px, G.py, 80 * ampK(), .1 * ampK())); }
   }
-  if (pound && !air){
-    const R = 390 * st.area, half = Math.PI;   // 쇠파이프 난타: 사거리 390(이전 260의 1.5배), 각도 제한 없음(주변 전체)
+  if (pound && !air) withSrc('ult', () => {
+    const R = 292.5 * st.area, half = Math.PI;   // 쇠파이프 난타: 사거리 292.5(390의 75%), 각도 제한 없음(주변 전체)
     pound.t -= dt; pound.tick -= dt;
     if (pound.tick <= 0 && pound.t > 0){ pound.tick += .2 / st.spdMul; areaHit(G.px, G.py, R, faceA, half, st.atk * .9, st.crit, true, cheerKb); { const ra = rand(0, 6.28), rd = R * rand(.25, .75); sfxAdd('crit', G.px + Math.cos(ra) * rd, G.py + Math.sin(ra) * rd, R * .55, .22, rand(0, 6.28)); } }
     if (pound.t <= 0){   // 마지막 일격 ×3 + 큰 넉백
@@ -1130,10 +1142,9 @@ function updatePipe(dt){
       sfxAdd('pound_final', G.px, G.py, R * 2.2, .6); fx.push({k: 'flash', life: .12, max: .12});
       pound = null;
     }
-  }
+  });
 }
 // ----- 장궁 -----
-const snipeK = () => up(4, 'snipe') ? 1 + .15 * up(4, 'snipe') : 0;   // 저격 집중: 300보다 먼 대상 피해 배율
 function bowOrigin(ang){ return {x: G.px + Math.cos(ang) * 26, y: G.py - 18 + Math.sin(ang) * 26}; }
 // 고정 사격 화살: 맞은 좀비를 모두 관통하며 화살 끝까지 끌고 가고, 도착하면 1초 속박(겹침 허용) 뒤 천천히 흩어짐
 function dragArrow(ang, r, dmg, st){
@@ -1748,7 +1759,7 @@ function showLevelUp(){
   openModal('m-level'); lvOpenT = performance.now();
 }
 
-const UPG_STEP = {combo: ['연속 베기 확률', 15, '%'], counter: ['반격 확률·회복', 15, '%'], amp: ['넉백·경직', 15, '%'], snipe: ['먼 거리 피해', 15, '%'], atk: ['공격력', 5, '%'], spd: ['공격속도', 4, '%'], hp: ['최대 체력', 8, '%'], move: ['이동속도', 3, '%'], cdr: ['스킬 쿨타임 감소', 4, '%'], area: ['공격 범위', 6, '%'], pickup: ['획득 범위', 10, '%'], pierce: ['원거리 관통', 1, '마리'], crit: ['치명타 확률', 3, '%p'], def: ['방어력', 10, '']};
+const UPG_STEP = {combo: ['연속 베기 확률', 15, '%'], counter: ['반격 확률·회복', 15, '%'], amp: ['넉백·경직', 15, '%'], multi: ['추가 화살', 1, '발'], atk: ['공격력', 5, '%'], spd: ['공격속도', 4, '%'], hregen: ['필드 체력 재생 (초당)', .1, '%'], move: ['이동속도', 3, '%'], cdr: ['스킬 쿨타임 감소', 4, '%'], area: ['공격 범위', 6, '%'], pickup: ['획득 범위', 10, '%'], pierce: ['원거리 관통', 1, '마리'], crit: ['치명타 확률', 3, '%p'], def: ['방어력', 10, '']};
 function renderPassives(){
   // 가방·제작 창의 강화 탭: 하위 탭에서 고른 캐릭터의 강화
   const ci = passSub, d = CHAR[ci], c = G.chars[ci], list = UPG.filter(u => u.only === undefined || u.only === ci);
@@ -1756,15 +1767,15 @@ function renderPassives(){
   let h = `<div style="display:flex;gap:12px;align-items:center;margin-bottom:6px">${portrait(ci, 60, 70)}<div><b>${d.n}</b> <span style="color:#ffd970">Lv.${c.lv}</span><div class="muted">고른 강화 ${total}회 · 레벨업 강화는 캐릭터마다 따로 쌓여요</div></div></div>`;
   if (!got.length) h += `<div class="muted">아직 고른 강화가 없어요. 이 캐릭터로 좀비를 처치해 레벨업하면 고를 수 있어요.</div>`;
   else h += got.map(u => { const [n, step, unit] = UPG_STEP[u.k], k = up(ci, u.k), sign = u.k === 'cdr' ? '-' : '+';
-    return `<div class="rec"><div><div>${n}${u.only !== undefined ? ' <span style="color:#ffd970">· 전용</span>' : ''}</div><div class="cost">${u.d}</div></div><div style="text-align:right"><div style="color:#ffd970">${sign}${k * step}${unit}</div><div class="muted">${k}회${u.max ? ` (최대 ${u.max})` : ''}</div></div></div>`; }).join('');
+    return `<div class="rec"><div><div>${n}${u.only !== undefined ? ' <span style="color:#ffd970">· 전용</span>' : ''}</div><div class="cost">${u.d}</div></div><div style="text-align:right"><div style="color:#ffd970">${sign}${+(k * step).toFixed(2)}${unit}</div><div class="muted">${k}회${u.max ? ` (최대 ${u.max})` : ''}</div></div></div>`; }).join('');
   const none = list.filter(u => !up(ci, u.k));
   if (none.length) h += `<h3>아직 고르지 않은 강화</h3><div class="muted">${none.map(u => UPG_STEP[u.k][0] + (u.only !== undefined ? '(전용)' : '')).join(' · ')}</div>`;
   $('cr-body').innerHTML = h;
 }
 let crTab = '가방', charView = -1;
 const CR_CATS = ['캐릭터', '강화', '가방', '건축', '제련', '소모품', '결정체', '장비', '메뉴'];
-let passSub = 0;   // 강화 탭 하위 탭(캐릭터)
-let eqSub = 0, crSel = null, lastTabKey = '';   // 장비 하위 탭(캐릭터 무기 … 방어구), 고른 등급 버튼
+let passSub = -1;   // 강화 탭 하위 탭(캐릭터). -1 = 처음 열 때 출전 캐릭터로 맞춤
+let eqSub = -1, crSel = null, lastTabKey = '';   // 장비 하위 탭(캐릭터 무기 … 방어구), 고른 등급 버튼
 // 아이콘·증명사진: 큰 이미지 데이터는 CSS에 한 번만 넣고, 칸마다 위치만 지정
 { const st = document.createElement('style'); st.textContent = `.ico{background-image:url(${ICON_URL})}.port{background-image:url(${PORT2_URL});background-repeat:no-repeat}`; document.head.appendChild(st); }
 const eqIconKey = (e, armor) => armor ? 'a' + matOf(e.mat).base : `w${e.ch}_${matOf(e.mat).base}`;
@@ -1791,7 +1802,8 @@ function slotRows(e, kind, ci, ib){
 function renderCraft(){
   $('cr-tabs').innerHTML = `<span class="muted" style="align-self:center"><kbd>Q</kbd> <kbd>E</kbd> 탭 이동</span>` + CR_CATS.map(c => `<button class="${c === crTab ? 'sel' : ''}" data-c="${c}">${c}</button>`).join('');
   $('cr-tabs').querySelectorAll('button').forEach(b => b.onclick = () => { crTab = b.dataset.c; invPick = -1; renderCraft(); });
-  if (eqSub < CHAR.length && !isJ(eqSub)) eqSub = 0; if (!isJ(passSub)) passSub = 0;   // 영입한 캐릭터만
+  const home = isJ(G.active) ? G.active : (G.start ?? 0);   // 영입한 캐릭터만: 아니면 지금 출전 캐릭터(처음엔 시작 캐릭터)로
+  if (eqSub < CHAR.length && !isJ(eqSub)) eqSub = home; if (!isJ(passSub)) passSub = home;
   $('cr-sub').innerHTML = crTab === '장비' ? [...CHAR.map(c => c.wn), '방어구'].map((n, i) => i < CHAR.length && !isJ(i) ? '' : `<button class="${i === eqSub ? 'sel' : ''}" data-sub="${i}">${n}</button>`).join('')
     : crTab === '강화' ? CHAR.map((c, i) => !isJ(i) ? '' : `<button class="${i === passSub ? 'sel' : ''}" data-ps="${i}">${c.n}</button>`).join('') : '';
   $('cr-sub').querySelectorAll('button[data-sub]').forEach(b => b.onclick = () => { eqSub = +b.dataset.sub; renderCraft(); });
@@ -1810,7 +1822,7 @@ function renderCraft(){
     MAT_BASE.forEach((b, bi) => {
       const tiers = MATS.filter(m => m.base === bi), selM = tiers.find(m => crSel === `${who},${MATS.indexOf(m)}`), m0 = selM || tiers[0];
       const plan0 = craftPlan(who, m0), cost = plan0.cost, ikey = armor ? 'a' + bi : `w${ci}_${bi}`, nm = armor ? b.an : b.n + ' ' + CHAR[ci].wn;
-      const statTxt = armor ? (selM ? `방어력 ${selM.def}` : '방어력 ' + tiers.map(m => m.def).join(' / '))
+      const statTxt = armor ? (selM ? `방어력 ${selM.def} · ${aHpTxt(selM.k)}` : '방어력 ' + tiers.map(m => m.def).join(' / ') + ' · 최대 체력 +' + tiers.map(m => Math.round(aHp(m.k) * 100) + '%').join(' / '))
         : (selM ? `공격력 ${watkOf(ci, selM.k)}${CHAR[ci].shield ? ` · 방패 방어력 +${Math.round(selM.def * .5)}` : ''}` : '공격력 ' + tiers.map(m => watkOf(ci, m.k)).join(' / '));
       h += `<div class="rec"${selM ? ' style="background:#262b34;border-radius:6px"' : ''}><div style="display:flex;align-items:center;gap:10px">${icon(ikey, 44)}<div><div><span style="color:${GCOL[bi + 1]}">${nm}${selM ? ' ' + ROMAN[selM.g] : ''}</span> <span class="muted">${statTxt} · 옵션 ${b.slots}칸${selM ? ' (10% 확률로 1칸 더 ◆)' : ''}</span></div><div class="cost">${selM ? (plan0.dup ? '<span class="muted">이미 보유 중인 무기예요</span>' : (plan0.cand ? `<span style="color:#9fe8a9">${plan0.candName} 사용 (옵션 유지) · </span>` : '') + costHtml(cost)) : 'I 기준 · ' + costHtml(cost)}</div></div></div><div class="row">` +
         tiers.map(m => { const key = `${who},${MATS.indexOf(m)}`, pl = craftPlan(who, m), ok = !pl.dup && canPay(pl.cost); return `<button data-w="${key}" class="${crSel === key ? 'sel' : ''}${ok ? ' can' : ''}"${pl.dup ? ' disabled style="opacity:.45"' : ''}>${ROMAN[m.g]}${pl.dup ? ' 보유 중' : crSel === key ? ' 제작' : pl.cand ? ' ↑' : ''}</button>`; }).join('') + `</div></div>`;
@@ -1892,6 +1904,7 @@ function slotBorder(s){
 function bagFree(){ return G.bag.filter(s => !s).length; }
 // 캐릭터 탭: 장비 줄 (능력치, 교체 목록, 옵션 칸, 결정체 부여, 방어구 벗기)
 let swapOpen = null;   // {ci, kind}
+let gemPick = null;   // 보석 이식: 처음 누른 칸 {inv, kind, ci, si} (한 번 더 누르면 이식)
 function equipCands(ci, kind){
   const ib = inBase(), out = [];
   G.bag.forEach((s, i) => { if (kind === 'w' ? s && s.w && s.w.ch === ci : s && s.a) out.push({src: 'bag', i, e: kind === 'w' ? s.w : s.a}); });
@@ -1912,14 +1925,14 @@ function charEquip(ci){
       const where = src === 'bag' ? '가방' : src === 'free' ? '자유 창고' : `${CHAR[i].n} 착용 중`;
       let st;
       if (kind === 'w'){ st = `공격력 ${watk(e)} ${diff(watk(e), watk(c.weapon))}${CHAR[ci].shield ? ` · 방패 방어력 +${Math.round(matOf(e.mat).def * .5)} ${diff(Math.round(matOf(e.mat).def * .5), Math.round(matOf(c.weapon.mat).def * .5))}` : ''}`; }
-      else { const d0 = c.armor ? matOf(c.armor.mat).def : 0, d1 = matOf(e.mat).def, defNew = Math.min(DEF_CAP, cur.def - d0 + d1); st = `방어력 ${d1} ${diff(d1, d0)} · 받는 피해 ${Math.round(cur.taken * 100)}% → ${Math.round(100 / (100 + defNew) * 100)}%`; }
+      else { const d0 = c.armor ? matOf(c.armor.mat).def : 0, d1 = matOf(e.mat).def, defNew = Math.min(DEF_CAP, cur.def - d0 + d1); const h0 = c.armor ? Math.round(aHp(c.armor.mat) * 100) : 0, h1 = Math.round(aHp(e.mat) * 100); st = `방어력 ${d1} ${diff(d1, d0)} · 받는 피해 ${Math.round(cur.taken * 100)}% → ${Math.round(100 / (100 + defNew) * 100)}% · 최대 체력 +${h1}% ${diff(h1, h0)}`; }
       return `<div class="cand">${icon(eqIconKey(e, kind === 'a'), 32)}<div style="flex:1;min-width:0"><div>${eqHtml(e, kind === 'a')} <span class="muted">· ${where}</span></div><div>${st}</div><div class="muted">옵션 ${e.slots.length}칸: ${optList(e)}</div></div><button data-cand="${kind},${ci},${src},${i}" style="border-color:#ffd24a;color:#ffd24a">장착</button></div>`;
     }).join('');
   };
   const sw = k => swapOpen && swapOpen.ci === ci && swapOpen.kind === k;
   const wDef = CHAR[ci].shield ? ` · 방패 방어력 +${Math.round(matOf(c.weapon.mat).def * .5)}` : '';
   return `<div style="font-size:12px;margin-top:6px;display:flex;align-items:center;gap:6px">${icon(eqIconKey(c.weapon, false), 28)} 무기: ${eqHtml(c.weapon, false)} <span class="muted">공격력 ${watk(c.weapon)}${wDef}</span> <button data-swapl="w,${ci}" class="${sw('w') ? 'sel' : ''}" style="padding:1px 8px;font-size:11px">교체</button></div>${sw('w') ? candHtml('w') : ''}${slotsHtml(c.weapon, 'w')}
-    <div style="font-size:12px;margin-top:4px;display:flex;align-items:center;gap:6px">${c.armor ? icon(eqIconKey(c.armor, true), 28) : ''} 방어구: ${eqHtml(c.armor, true)}${c.armor ? ` <span class="muted">방어력 ${matOf(c.armor.mat).def}</span>` : ''} <button data-swapl="a,${ci}" class="${sw('a') ? 'sel' : ''}" style="padding:1px 8px;font-size:11px">교체</button>${c.armor ? ` <button data-unarm="${ci}" style="padding:1px 6px;font-size:11px">벗기</button>` : ''}</div>${sw('a') ? candHtml('a') : ''}${slotsHtml(c.armor, 'a')}`;
+    <div style="font-size:12px;margin-top:4px;display:flex;align-items:center;gap:6px">${c.armor ? icon(eqIconKey(c.armor, true), 28) : ''} 방어구: ${eqHtml(c.armor, true)}${c.armor ? ` <span class="muted">방어력 ${matOf(c.armor.mat).def} · ${aHpTxt(c.armor.mat)}</span>` : ''} <button data-swapl="a,${ci}" class="${sw('a') ? 'sel' : ''}" style="padding:1px 8px;font-size:11px">교체</button>${c.armor ? ` <button data-unarm="${ci}" style="padding:1px 6px;font-size:11px">벗기</button>` : ''}</div>${sw('a') ? candHtml('a') : ''}${slotsHtml(c.armor, 'a')}`;
 }
 function charDetail(ci){
   const c = G.chars[ci], st = stat(ci), d = CHAR[ci], slot = G.party.indexOf(ci);
@@ -2009,8 +2022,12 @@ function renderBag(){
     if (s.w){ const ci = s.w.ch, cur = G.chars[ci].weapon; L += `<div class="row" style="margin-top:6px"><button data-eq="w,${ci}" style="border-color:#ffd24a;color:#ffd24a">${CHAR[ci].n}에게 장착</button><span class="muted">지금: ${eqHtml(cur, false)} (공격력 ${watk(cur)} → ${watk(s.w)})</span></div>`; }
     if (s.a) L += `<div class="row" style="margin-top:6px">` + CHAR.map((d, ci) => !isJ(ci) ? '' : `<button data-eq="a,${ci}" style="border-color:#ffd24a;color:#ffd24a" title="지금: ${G.chars[ci].armor ? aName(G.chars[ci].armor) : '없음'}">${d.n}에게 장착</button>`).join('') + `</div>`;
     if (s.g){
-      L += `<div class="muted" style="margin:4px 0">이식할 칸을 고르세요 (무기·방어구 모두 가능, 원래 옵션은 덮어써요)</div>`;
-      CHAR.forEach((d, ci) => { if (!isJ(ci)) return; const c = G.chars[ci]; for (const [kind, e] of [['w', c.weapon], ['a', c.armor]]) if (e) L += `<div class="row" style="gap:3px;margin:2px 0"><span style="font-size:12px;width:120px">${d.n} ${kind === 'w' ? '무기' : '방어구'}</span>` + e.slots.map((o, si) => `<button data-gem="${kind},${ci},${si}" style="padding:1px 6px;font-size:11px" title="${optText(o)}">칸 ${si + 1}${o ? '' : ' (빈 칸)'}</button>`).join('') + `</div>`; });
+      L += `<div class="muted" style="margin:4px 0">이식할 칸을 누르면 지금 옵션과 비교해서 보여 줘요. 같은 칸을 한 번 더 누르면 이식해요 (원래 옵션은 덮어써요)</div>`;
+      if (gemPick && gemPick.inv !== invPick) gemPick = null;   // 다른 보석을 고르면 비교 초기화
+      CHAR.forEach((d, ci) => { if (!isJ(ci)) return; const c = G.chars[ci]; for (const [kind, e] of [['w', c.weapon], ['a', c.armor]]) if (e){
+        const pk = gemPick && gemPick.kind === kind && gemPick.ci === ci ? gemPick.si : -1;
+        L += `<div class="row" style="gap:3px;margin:2px 0;flex-wrap:wrap;align-items:center"><span style="font-size:12px;width:120px">${d.n} ${kind === 'w' ? '무기' : '방어구'}</span>` + e.slots.map((o, si) => `<button data-gem="${kind},${ci},${si}" style="padding:1px 6px;font-size:11px${si === pk ? ';border-color:#ffd24a;color:#ffd24a' : ''}" title="${optText(o)}">칸 ${si + 1}${o ? '' : ' (빈 칸)'}${si === pk ? ' · 다시 눌러 이식' : ''}</button>`).join('')
+          + (pk >= 0 ? `<span style="font-size:12px;margin-left:6px;padding:2px 8px;border:1px solid #3a3f48;border-radius:5px;background:#1c2027">지금: ${e.slots[pk] ? optHtml(e.slots[pk]) : '<span class="muted">빈 칸</span>'} <span class="muted">→</span> 새: ${optHtml(s.g.opt)}</span>` : '') + `</div>`; } });
     }
     L += `<div class="row" style="margin-top:6px">`;
     if (s.id && IT[s.id].use) L += `<button id="act-use">사용 (설치)</button>`;
@@ -2051,7 +2068,9 @@ function renderBag(){
     G.bag[invPick] = null; gems.forEach(o => addThing({g: {opt: o, kind}}));
     toast(gems.length ? `분해해서 옵션 보석 ${gems.length}개를 얻었어요` : '옵션이 없어서 보석이 나오지 않았어요'); invPick = -1; renderBag();
   });
-  qa('button[data-gem]', b => b.onclick = () => { const [kind, ci, si] = b.dataset.gem.split(','), e = kind === 'a' ? G.chars[+ci].armor : G.chars[+ci].weapon; e.slots[+si] = s.g.opt; G.bag[invPick] = null; invPick = -1; toast(`${CHAR[+ci].n} ${kind === 'a' ? '방어구' : '무기'} 칸${+si + 1}에 ${optText(e.slots[+si])} 이식`); renderBag(); });
+  qa('button[data-gem]', b => b.onclick = () => { const [kind, ci, si] = b.dataset.gem.split(','), e = kind === 'a' ? G.chars[+ci].armor : G.chars[+ci].weapon;
+    if (!(gemPick && gemPick.inv === invPick && gemPick.kind === kind && gemPick.ci === +ci && gemPick.si === +si)){ gemPick = {inv: invPick, kind, ci: +ci, si: +si}; renderBag(); return; }   // 첫 클릭: 비교만
+    gemPick = null; e.slots[+si] = s.g.opt; G.bag[invPick] = null; invPick = -1; toast(`${CHAR[+ci].n} ${kind === 'a' ? '방어구' : '무기'} 칸${+si + 1}에 ${optText(e.slots[+si])} 이식`); renderBag(); });
   on('act-free', () => { const i = G.free.indexOf(null); if (i < 0){ toast('자유 창고가 가득 찼어요'); return; } G.free[i] = s; G.bag[invPick] = null; invPick = -1; renderBag(); });
   on('act-drop', () => { G.bag[invPick] = null; invPick = -1; renderBag(); });
   on('act-dep', () => { G.bag.forEach((t, i) => { if (t && t.id && !IT[t.id].use){ G.storage[t.id] = (G.storage[t.id] || 0) + t.c; G.bag[i] = null; } }); toast('재료를 창고에 넣었어요'); renderBag(); });
@@ -2082,7 +2101,8 @@ function renderMenuTab(){
   $('mb-exp').onclick = exportSave;
   $('mb-imp').onclick = () => $('file').click();
   $('mb-paste').onclick = importPaste;
-  $('mb-new').onclick = () => { if (confirmNew()){ G = newGame(); G.seenHelp = true; zombies = []; frozen = []; shots = []; bombs = []; bless = 0; air = null; chunks.clear(); save(true); closeModals(); toast('새로 시작했어요'); } };
+  $('mb-new').onclick = () => { if (confirmNew()){ G = newGame(); G.seenHelp = true; eqSub = passSub = charView = -1;   // 메뉴 탭도 새 시작 캐릭터 기준으로
+    zombies = []; frozen = []; shots = []; bombs = []; bless = 0; air = null; chunks.clear(); save(true); closeModals(); toast('새로 시작했어요'); } };
 }
 let newArm = 0;
 function confirmNew(){ if (Date.now() - newArm < 3000) return true; newArm = Date.now(); toast('한 번 더 누르면 지금 진행이 지워지고 새로 시작해요'); return false; }
@@ -2152,7 +2172,7 @@ function askWield(e){
 function askWear(e){
   const back = () => { crTab = '장비'; openModal('m-craft'); renderCraft(); };
   const rows = CHAR.map((d, ci) => !isJ(ci) ? '' : `<button data-wear="${ci}" style="display:flex;align-items:center;gap:10px;width:100%;margin:4px 0;text-align:left">${portrait(ci, 44, 52)}<span><b>${d.n}</b><br><span class="muted">지금: ${G.chars[ci].armor ? aName(G.chars[ci].armor) + ' (방어력 ' + matOf(G.chars[ci].armor.mat).def + ')' : '없음'}</span></span></button>`).join('');
-  showMsg(`${aName(e)} — 누구에게 입힐까요?`, `<div class="muted" style="margin-bottom:6px">새 방어구 방어력 ${matOf(e.mat).def}. 입던 방어구는 가방으로 들어가요.</div>${rows}<button data-wear="-1" style="width:100%;margin-top:8px">가방에 두기</button>`);
+  showMsg(`${aName(e)} — 누구에게 입힐까요?`, `<div class="muted" style="margin-bottom:6px">새 방어구 방어력 ${matOf(e.mat).def} · ${aHpTxt(e.mat)}. 입던 방어구는 가방으로 들어가요.</div>${rows}<button data-wear="-1" style="width:100%;margin-top:8px">가방에 두기</button>`);
   document.querySelectorAll('#msg-body button[data-wear]').forEach(b => b.onclick = () => {
     const ci = +b.dataset.wear;
     if (ci >= 0){
@@ -2337,7 +2357,7 @@ function update(dt){
   G.px = p.x; G.py = p.y;
   if (dash && dash.t <= 0){ const d = dash; dash = null; dashEnd(d); }
   // 강림 장판: 0.5초마다 피해
-  for (const f of fields){ if (f.follow !== undefined){ if (G.active !== f.follow){ f.t = 0; continue; } f.x = G.px; f.y = G.py; } f.t -= dt; f.tick -= dt; if (f.tick <= 0){ f.tick += f.every || .5; areaHit(f.x, f.y, f.r, 0, Math.PI, f.dmg, f.crit, true, f.slow ? (z => { z.slowT = Math.max(z.slowT || 0, .5); }) : undefined); } }
+  for (const f of fields){ if (f.follow !== undefined){ if (G.active !== f.follow){ f.t = 0; continue; } f.x = G.px; f.y = G.py; } f.t -= dt; f.tick -= dt; if (f.tick <= 0){ f.tick += f.every || .5; withSrc('ult', () => areaHit(f.x, f.y, f.r, 0, Math.PI, f.dmg, f.crit, true, f.slow ? (z => { z.slowT = Math.max(z.slowT || 0, .5); }) : undefined)); } }
   for (const m of smokes) m.t -= dt; smokes = smokes.filter(m => m.t > 0);
   fields = fields.filter(f => f.t > 0);
   // 보호막: 닿은 좀비를 가장자리 밖 109만큼 튕겨 내고 0.5초 경직 (같은 좀비는 0.5초마다)
@@ -2373,7 +2393,7 @@ function update(dt){
     }
   }
   // 궁극기: 총알비
-  if (barrage > 0){ barrage -= dt; barrageT -= dt; while (barrageT <= 0){ barrageT += .04 / st.spdMul; const a = performance.now() / 90; const bo = {speed: st.bulletSpeed, life: 625 * st.rangeMul / st.bulletSpeed, r: st.bulletR}; shoot(G.px, G.py, a, st.atk * 1.2, st.crit, st.pierce + 1, bo); shoot(G.px, G.py, a + Math.PI, st.atk * 1.2, st.crit, st.pierce + 1, bo); sfxAdd('barrage', G.px + Math.cos(a) * 60, G.py + Math.sin(a) * 60, 120, .12, a); sfxAdd('barrage', G.px - Math.cos(a) * 60, G.py - Math.sin(a) * 60, 120, .12, a + Math.PI); } }
+  if (barrage > 0){ barrage -= dt; barrageT -= dt; while (barrageT <= 0){ barrageT += .04 / st.spdMul; const a = performance.now() / 90; const bo = {speed: st.bulletSpeed, life: 625 * st.rangeMul / st.bulletSpeed, r: st.bulletR, ult: true}; shoot(G.px, G.py, a, st.atk * 1.2, st.crit, st.pierce + 1, bo); shoot(G.px, G.py, a + Math.PI, st.atk * 1.2, st.crit, st.pierce + 1, bo); sfxAdd('barrage', G.px + Math.cos(a) * 60, G.py + Math.sin(a) * 60, 120, .12, a); sfxAdd('barrage', G.px - Math.cos(a) * 60, G.py - Math.sin(a) * 60, 120, .12, a + Math.PI); } }
   updatePipe(dt);
   autoAttack(dt);
   updateDrops(dt);
@@ -2384,7 +2404,7 @@ function update(dt){
       if (s.tb && !s.tb.debris && Math.hypot(s.x - s.tb.x, s.y - s.tb.y) < s.tb.r + s.r){ s.life = 0; s.tb.hp -= s.dmg; s.tb.flash = .1; if (s.tb.hp <= 0) breakStructure(s.tb); continue; }   // 공격 건물을 노린 탄
       if (Math.hypot(s.x - G.px, s.y - G.py) < PR + s.r && !recruitZoneAt(G.px, G.py)){ s.life = 0; hurtPlayer(s.dmg, false); } continue; }   // 좀비 탄: 캐릭터만 맞음
     if (s.carry) s.carry.forEach((z, i) => { if (!z.dead){ z.x = s.x - s.vx / 1400 * 6 * (i % 4) + ((i * 7) % 11 - 5); z.y = s.y - s.vy / 1400 * 6 * (i % 4) + ((i * 5) % 9 - 4); } });   // 끌려가는 좀비
-    for (const z of zombies){ if (z.dead || s.hit.has(z)) continue; if (zDist(z, s.x, s.y) < s.r){ s.hit.add(z); hitZombie(z, s.dmg * (s.snipe && Math.hypot(z.x - s.ox, z.y - s.oy) > 300 ? s.snipe : 1), s.crit, s.team); if (s.drag && !z.dead && !z.carried){ z.carried = s; z.push = null; s.carry.push(z); } if (s.basic && !z.dead) cheerKb(z); if (s.team === 'p' && !s.wave) addGauge(.3); if (s.pierce-- <= 0){ s.life = 0; break; } } }
+    for (const z of zombies){ if (z.dead || s.hit.has(z)) continue; if (zDist(z, s.x, s.y) < s.r){ s.hit.add(z); hitZombie(z, s.dmg * (s.snipe && Math.hypot(z.x - s.ox, z.y - s.oy) > 300 ? s.snipe : 1), s.crit, s.team === 't' ? 't' : s.basic ? 'basic' : s.ult ? 'ult' : 'skill'); if (s.drag && !z.dead && !z.carried){ z.carried = s; z.push = null; s.carry.push(z); } if (s.basic && !z.dead) cheerKb(z); if (s.team === 'p' && !s.wave) addGauge(.3); if (s.pierce-- <= 0){ s.life = 0; break; } } }
     if (s.life > 0 && (s.team === 'p' || s.team === 't')) for (const o of objsNear(s.x, s.y, 1)){ if (o.dead || s.hit.has(o)) continue; if (oDist(o, s.x, s.y) < s.r){ s.hit.add(o); hitObject(o, s.dmg, s.team); if (!s.wave && !s.blade && !s.drag){ s.life = 0; break; } } }
   }
   for (const s of shots) if (s.life <= 0 && s.carry) releaseCarry(s);
@@ -2597,7 +2617,12 @@ function draw(){
   }
   // 강림 장판
   if (FXOK){   // 장판·연막 그림 (반복 재생, 사라질 때 흐려짐)
-    for (const f of fields){ const a = Math.min(1, f.t * 2); if (f.rain){ drawArrowRain(f, a); continue; } fxLoop(f.follow !== undefined ? 'blade_storm' : 'holy_field', f.x, f.y, f.r * (f.follow !== undefined ? 2.6 : 2.2), 12, 0, a * (f.follow !== undefined ? .9 : .8)); }   // 검의 폭풍: 붉은 고리(그림 폭의 76%)가 피해 반경에 오도록
+    for (const f of fields){ const a = Math.min(1, f.t * 2); if (f.rain){ drawArrowRain(f, a); continue; }
+      if (f.follow === undefined){   // 강림 장판: 프레임마다 그림 중심이 흘러서, 한 장(6번째)만 쓰고 제자리에서 천천히 회전(10초에 한 바퀴)하며 일렁임(밝기 ±25%·크기 ±3%, 1.5초 주기)
+        const t = performance.now() / 1000, ang = t * Math.PI / 5, br = Math.sin(t * Math.PI * 2 / 1.5), r = FX_META.holy_field, w = f.r * 2.2 * (1 + .03 * br), k = w / (r ? r[2] : 1);
+        const cx = 2.6 * k, cy = -2.3 * k, ox = Math.cos(ang) * cx - Math.sin(ang) * cy, oy = Math.sin(ang) * cx + Math.cos(ang) * cy;   // 그림 중심 어긋남(2.6, −2.3px)을 보정해 흔들림 없이 회전
+        fxW('holy_field', 5, f.x - ox, f.y - oy, w, ang, a * .8 * (.75 + .25 * br)); continue; }
+      fxLoop(f.follow !== undefined ? 'blade_storm' : 'holy_field', f.x, f.y, f.r * (f.follow !== undefined ? 2.6 : 2.2), 12, 0, a * (f.follow !== undefined ? .9 : .8), 1, 0, f.follow !== undefined); }   // 검의 폭풍은 거꾸로 재생: 칼날 쪽이 앞서도록 회전   // 검의 폭풍: 붉은 고리(그림 폭의 76%)가 피해 반경에 오도록
     for (const m of smokes){ const a = Math.min(1, m.t, (m.max - m.t) * 4 + .2); fxLoop('smoke', m.x, m.y, m.r * 2.25, 8, 0, a * .85, 1, m.t0 || 0); }
     for (const z of zombies) if (z.bindT > 0 && !z.dead) fxLoop('bind', z.x, z.y + z.r * 1.4, z.r * 5, 12, 0, Math.min(1, z.bindT * 3), .45);
   } else {
