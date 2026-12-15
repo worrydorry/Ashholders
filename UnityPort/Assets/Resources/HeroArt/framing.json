@@ -1,0 +1,78 @@
+{
+  "frames": [
+    {
+      "illustration": "katana",
+      "portrait": {
+        "x": 0.205,
+        "y": 0.015,
+        "width": 0.62,
+        "height": 0.385
+      },
+      "splash": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "illustration": "revolvers",
+      "portrait": {
+        "x": 0.21,
+        "y": 0.014,
+        "width": 0.57,
+        "height": 0.35
+      },
+      "splash": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "portrait": {
+        "x": 0.442,
+        "y": 0.014,
+        "width": 0.124,
+        "height": 0.365
+      },
+      "splash": {
+        "x": 0.4,
+        "y": 0,
+        "width": 0.198,
+        "height": 1
+      }
+    },
+    {
+      "illustration": "pipe",
+      "portrait": {
+        "x": 0.275,
+        "y": 0.012,
+        "width": 0.47,
+        "height": 0.295
+      },
+      "splash": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "illustration": "longbow",
+      "portrait": {
+        "x": 0.225,
+        "y": 0.017,
+        "width": 0.46,
+        "height": 0.32
+      },
+      "splash": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    }
+  ]
+}
