@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashholders 운영툴</title>
+<style>
+  :root{--bg:#14171c;--pane:#1b2027;--line:#2d343e;--ink:#e8ebef;--dim:#98a2b0;--ember:#e8743b;--ember2:#ffb27f;--ok:#6fbf8b;--bad:#ff8a7a}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font:14px/1.55 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;display:grid;grid-template:auto 1fr/208px 1fr;word-break:keep-all}
+  button,select,input{font:inherit;color:inherit}
+  button{background:#262d37;border:1px solid #39424f;border-radius:6px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+  button:hover:not(:disabled){background:#303946} button:disabled{opacity:.4;cursor:default}
+  button.main{background:var(--ember);border-color:var(--ember);color:#1c0f07;font-weight:700} button.main:hover:not(:disabled){background:#f48a54}
+  :focus-visible{outline:2px solid var(--ember2);outline-offset:2px}
+  header{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:var(--pane);border-bottom:1px solid var(--line)}
+  header h1{font-size:16px;margin-right:6px} header .sp{flex:1}
+  #files{color:var(--dim);font-size:13px;max-width:520px} #files b{color:var(--ink);font-weight:600}
+  nav{background:var(--pane);border-right:1px solid var(--line);padding:12px 8px;overflow:auto}
+  nav button{display:flex;justify-content:space-between;width:100%;background:none;border-color:transparent;padding:7px 10px;text-align:left}
+  nav button.on{background:#2a323d;border-color:#3d4755;font-weight:600} nav small{color:var(--dim)} nav small.ch{color:var(--ember2);font-weight:700}
+  nav hr{border:0;border-top:1px solid var(--line);margin:12px 4px} nav label{display:block;color:var(--dim);font-size:12px;padding:0 10px 4px} nav select{width:calc(100% - 16px);margin:0 8px;background:#262d37;border:1px solid #39424f;border-radius:6px;padding:6px}
+  main{overflow:auto;padding:16px}
+  #intro{max-width:640px;margin:6vh auto 0} #intro h2{font-size:22px;margin-bottom:10px} #intro ol{padding-left:20px;margin:14px 0 20px} #intro li{margin:6px 0} #intro p{color:var(--dim)}
+  #hint{color:var(--dim);margin-bottom:12px}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+  .card{background:var(--pane);border:1px solid var(--line);border-radius:8px;overflow:hidden;padding:0;text-align:left;display:flex;flex-direction:column;white-space:normal}
+  .card .pic{height:168px;width:100%;display:flex;align-items:center;justify-content:center;padding:6px}
+  .card img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+  .card .t{padding:8px 10px;border-top:1px solid var(--line);width:100%} .card .t b{display:block;font-weight:600} .card .t span{color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
+  .card.ch{border-color:var(--ember)} .card.ch .t span{color:var(--ember2)} .card.over{outline:3px dashed var(--ember2);outline-offset:-3px}
+  .chk{background:repeating-conic-gradient(#3a414c 0 25%,#2c323b 0 50%) 0 0/18px 18px} .dark{background:#0d0f12} .light{background:#dfe3e8} .slate{background:radial-gradient(circle at 50% 42%,#5e6675,#2a2f38)}
+  dialog{border:1px solid #39424f;border-radius:10px;background:var(--pane);color:inherit;padding:0;margin:auto;width:min(1120px,96vw);max-height:96vh}
+  dialog::backdrop{background:rgba(5,7,10,.72)}
+  .dh{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)} .dh h2{font-size:16px;flex:1}
+  .db{display:grid;grid-template-columns:1fr 1fr 264px;gap:14px;padding:14px 16px;overflow:auto;max-height:calc(96vh - 60px)}
+  .db.wide{grid-template-columns:1fr 264px} .db.wide .stage{height:min(64vh,600px)} .ck[hidden]{display:none}
+  .col h3{font-size:13px;color:var(--dim);font-weight:600;margin-bottom:6px} .col .meta{font-size:12px;color:var(--dim);margin-top:6px;font-variant-numeric:tabular-nums;min-height:20px}
+  .stage{height:min(54vh,520px);border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid var(--line)}
+  .stage img{max-width:100%;max-height:100%} #cv{max-width:100%;max-height:100%;touch-action:none;cursor:grab;box-shadow:0 0 0 1px var(--ember)} #cv:active{cursor:grabbing}
+  #drop{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:#20262f;text-align:center;padding:16px;border:2px dashed #465163;border-radius:8px} #drop.over{border-color:var(--ember2);background:#2b2a2a}
+  .ctl{display:flex;flex-direction:column;gap:12px} .ctl fieldset{border:0;padding:0;min-width:0} .ctl legend,.ctl label.l{font-size:12px;color:var(--dim);margin-bottom:4px;display:block;padding:0}
+  .seg{display:flex} .seg button{flex:1;border-radius:0;padding:5px 6px;margin-left:-1px;font-size:13px} .seg button:first-child{border-radius:6px 0 0 6px;margin-left:0} .seg button:last-child{border-radius:0 6px 6px 0} .seg button.on{background:#46362d;border-color:var(--ember);z-index:1;color:var(--ember2)}
+  .row{display:flex;gap:6px;flex-wrap:wrap} .row button{flex:1;padding:5px 8px;font-size:13px} input[type=range]{width:100%;accent-color:var(--ember)} .ck{display:flex;gap:8px;align-items:flex-start} .ck input{margin-top:4px;accent-color:var(--ember)}
+  .warn{color:var(--ember2);font-size:13px} .warn:empty{display:none}
+  #sv .in{padding:16px;display:flex;flex-direction:column;gap:12px} #sv{width:min(560px,96vw)} #sv ul{padding-left:18px;max-height:30vh;overflow:auto;color:var(--dim)} #sv .row button{flex:0 1 auto}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a323d;border:1px solid #475263;border-radius:8px;padding:10px 16px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9} #toast.on{opacity:1} #toast.bad{border-color:var(--bad);color:var(--bad)} #toast.ok{border-color:var(--ok)}
+  nav h4{font-size:12px;color:var(--dim);font-weight:600;padding:4px 10px 6px}
+  #bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px} #bar input[type=search]{flex:1;min-width:180px;max-width:360px;background:#0f1216;border:1px solid #39424f;border-radius:6px;padding:7px 10px} #bar .ck{align-items:center} #bar .ck input{margin:0}
+  .sec{background:var(--pane);border:1px solid var(--line);border-radius:8px;margin-bottom:14px;overflow:hidden;max-width:860px} .sec h3{font-size:14px;padding:9px 14px;border-bottom:1px solid var(--line);background:#20262f}
+  .nr{display:grid;grid-template-columns:minmax(0,1fr) 176px 150px 72px;gap:10px;align-items:center;padding:5px 14px;border-bottom:1px solid #242a33} .nr:last-child{border-bottom:0}
+  .nr small{display:block;color:var(--dim);font-size:12px} .nr .v{display:flex;align-items:center;gap:6px} .nr .u{color:var(--dim);font-size:13px;width:36px}
+  .num{width:112px;background:#0f1216;border:1px solid #39424f;border-radius:6px;padding:5px 8px;text-align:right;font-variant-numeric:tabular-nums} .nr .o{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums} .nr button{padding:3px 8px;font-size:12px}
+  .nr.ch,td.ch{background:#33281f} .ch .num,td.ch .num{border-color:var(--ember);color:var(--ember2)} .nr.ch .o{color:var(--ember2)} .er .num,td.er .num{border-color:var(--bad);color:var(--bad)} .nr .e{grid-column:1/-1;color:var(--bad);font-size:12px} .nr .e.soft{color:var(--ember2)} .nr .e:empty{display:none}
+  .mix{border-collapse:collapse;width:100%} .mix th,.mix td{padding:6px 8px;border-bottom:1px solid #242a33;text-align:right;font-weight:400;font-variant-numeric:tabular-nums} .mix th{color:var(--dim);font-size:13px} .mix .num{width:64px} .mix td.bad{color:var(--bad);font-weight:700} .none{color:var(--dim);padding:30px 0}
+  #svL li.old{color:var(--ink);list-style:none} #svL label{display:flex;gap:8px} #svL input{accent-color:var(--ember)} #svL em{font-style:normal;color:var(--ember2)}
+  .tr{padding:10px 14px;border-bottom:1px solid #242a33} .tr:last-child{border-bottom:0} .tr.ch{background:#33281f} .th{display:flex;align-items:center;gap:10px;margin-bottom:5px;min-height:26px} .th b{font-weight:600;font-size:13px} .th .c{color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums;flex:1} .th button{padding:2px 8px;font-size:12px}
+  .tr textarea{display:block;width:100%;resize:none;overflow:hidden;background:#0f1216;color:inherit;border:1px solid #39424f;border-radius:6px;padding:8px 11px;font:inherit;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere} .tr.ch textarea{border-color:var(--ember)} .tr.er textarea{border-color:var(--bad)} .tr .e{color:var(--bad);font-size:12px;margin-top:4px} .tr .e.soft{color:var(--ember2)} .tr .e:empty{display:none}
+  .cw{display:flex;flex-direction:column} .cw .card{width:100%;border-radius:8px 8px 0 0} .sr{display:flex;align-items:center;gap:6px;background:var(--pane);border:1px solid var(--line);border-top:0;padding:7px 10px 2px;font-size:13px} .sr span:first-child{flex:1} .sr .num{width:68px} .sr .u,.sa .u{color:var(--dim)}
+  .sm{background:var(--pane);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:0 10px 7px;font-size:12px;color:var(--dim);min-height:25px} .sm .e{color:var(--bad)} .cw.ch .rest{color:var(--ember2)}
+  .gal{max-width:none} .gal h3{display:flex;align-items:center;gap:12px;min-height:40px} .gal h3 em{font-style:normal;font-weight:400;font-size:12px;color:var(--dim)} .gal h3 em.bad{color:var(--bad)} .gal h3 .eq{padding:2px 9px;font-size:12px} .gal.ch{border-color:var(--ember)}
+  .gb{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px;padding:12px 14px} .gb .card{width:100%} .sr2{display:flex;align-items:center;gap:8px;min-height:8px;padding-top:6px} .sr2 label,.sh label{display:flex;align-items:center;gap:6px;font-size:13px} .sr2 label{flex:1} .sr2 .num,.sh .num{width:72px} .sr2 .u,.sh .u{color:var(--dim)} .sr2 .rm{padding:3px 9px;font-size:12px;margin-left:auto}
+  .gb.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,470px),1fr))} .cr{display:grid;grid-template-columns:178px minmax(0,1fr);gap:12px;align-items:start} .say{border:1px solid var(--line);border-radius:8px;overflow:hidden} .say .tr{padding:7px 11px} .say .tr textarea{padding:6px 9px;line-height:1.6;font-size:14px}
+  .plus{min-height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:2px dashed #465163;background:none;border-radius:8px;color:var(--dim);white-space:normal} .plus b{font-size:26px;line-height:1;color:var(--ember2);font-weight:400} .plus span{color:var(--ink)} .plus small{font-size:12px} .plus:hover,.plus.over{border-color:var(--ember2)}
+  .sh{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid #242a33;font-size:13px;flex-wrap:wrap} .sh .rest{color:var(--dim);font-size:12px} .sh .e{color:var(--bad);font-size:12px} .sh.ch{background:#33281f} .sh.ch .num{border-color:var(--ember)} .gone{display:flex;align-items:center;gap:10px;padding:0 14px 12px;color:var(--ember2);font-size:13px} .gone button{padding:2px 9px;font-size:12px}
+  .sa{display:flex;align-items:center;gap:8px;margin-bottom:14px} .sa .num{width:76px}
+  [hidden]{display:none!important}
+  @media (max-width:900px){.db{grid-template-columns:1fr 1fr}.ctl{grid-column:1/-1}.stage{height:38vh}}
+  @media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ashholders 운영툴</h1>
+  <button id="open" class="main">게임 파일 열기</button>
+  <span id="files">아직 연 파일이 없습니다</span>
+  <span class="sp"></span>
+  <button id="save" disabled title="지금 연 게임 파일만 고칩니다">단순 저장</button>
+  <button id="save2" class="main" disabled title="게임 파일과 소스를 함께 고쳐 다음 빌드에도 유지됩니다">소스코드에 저장</button>
+</header>
+<nav id="nav"></nav>
+<main>
+  <div id="intro">
+    <h2>전투 수치, 화면 글, 그림 바꾸기</h2>
+    <p>게임 파일(index.html 등)을 열어 숫자, 글, 그림을 바꾸고 저장합니다. 크롬이나 엣지에서 사용하세요.</p>
+    <ol>
+      <li><b>게임 파일 열기</b>를 눌러 고칠 파일을 고릅니다. 여러 개를 함께 고르면 똑같이 바뀝니다.</li>
+      <li>왼쪽에서 종류를 고르고 숫자와 글을 그 자리에서 고치거나 새 그림을 넣습니다. 전투 수치는 0.36.00, 화면 글은 0.36.02 파일부터 고칠 수 있습니다.</li>
+      <li><b>단순 저장</b>: 지금 연 게임 파일만 바뀝니다. 다음 빌드에는 들어가지 않습니다.</li>
+      <li><b>소스코드에 저장</b>: 게임 파일과 소스가 함께 바뀌어 다음 빌드에도 그대로 유지됩니다. 앞서 단순 저장한 것도 이때 함께 넣을 수 있습니다.</li>
+      <li>게임을 새로 고침하면 바뀐 내용이 나옵니다.</li>
+    </ol>
+  </div>
+  <div id="bar" hidden><input type="search" id="q" placeholder="수치 이름으로 찾기 (예: 회전 베기, 반경)" aria-label="수치 찾기"><label class="ck"><input type="checkbox" id="onlyC">바뀐 것만</label><button id="resetN">이 화면 모두 되돌리기</button></div>
+  <p id="hint" hidden></p>
+  <div id="nums"></div>
+  <div id="grid"></div>
+</main>
+
+<dialog id="ed">
+  <div class="dh"><h2 id="edT"></h2><div class="seg" id="bgs"><button data-b="chk">체크</button><button data-b="slate">게임 배경</button><button data-b="dark">어둡게</button><button data-b="light">밝게</button></div><button id="edX">닫기</button></div>
+  <div class="db">
+    <div class="col"><h3 id="curH">지금 그림</h3><div class="stage" id="curS"><img id="cur" alt="지금 그림"></div><div class="meta" id="curM"></div></div>
+    <div class="col"><h3>새 그림</h3><div class="stage" id="newS"><canvas id="cv" hidden></canvas><div id="drop"><b>새 그림을 여기에 끌어다 놓으세요</b><span style="color:var(--dim)">PNG · JPG · WebP, 붙여넣기(Ctrl+V)도 됩니다</span><button id="pick">그림 고르기</button></div></div><div class="meta" id="newM"></div></div>
+    <div class="ctl" id="ctl">
+      <fieldset><legend>틀 모양</legend><div class="seg" id="frame"><button data-f="same">지금과 같게</button><button data-f="free">새 그림 비율</button></div></fieldset>
+      <fieldset><legend>맞추기</legend><div class="row"><button id="fCover">꽉 채우기</button><button id="fContain">전체 보이기</button><button id="fHome" hidden>처음 자리로</button><button id="fFlip">좌우 뒤집기</button></div></fieldset>
+      <div><label class="l" for="zoom">확대 <span id="zoomV"></span></label><input type="range" id="zoom" min="-100" max="100" value="0"><span style="font-size:12px;color:var(--dim)">그림을 끌어 옮기고 휠로 확대합니다</span></div>
+      <fieldset id="bgF"><legend>배경</legend>
+        <label class="ck"><input type="checkbox" id="key">단색 배경 지우기</label>
+        <div id="keyO" hidden><label class="l" for="tol" style="margin-top:6px">지우는 정도 <span id="tolV"></span></label><input type="range" id="tol" min="5" max="120" value="40"></div>
+        <label class="ck"><input type="checkbox" id="trim">투명한 여백 잘라내기</label></fieldset>
+      <div id="bgN" hidden style="font-size:12px;color:var(--dim)">종이 바깥이 흰색인 그림이면 "단색 배경 지우기"를 켜 주세요. 모닥불 위치는 지금 그림과 같아야 캐릭터가 어긋나지 않습니다.</div>
+      <fieldset id="campF" hidden><legend>캠프에 맞추기</legend>
+        <label class="ck"><input type="checkbox" id="cTone" checked>밤 톤과 불빛 넣기</label>
+        <label class="ck"><input type="checkbox" id="cSh" checked>바닥 그림자 넣기</label>
+        <label class="ck"><input type="checkbox" id="cMark" checked>오른쪽 아래 생성 표시 지우기</label>
+        <label class="ck"><input type="checkbox" id="cGd" checked>안내선 보기</label>
+        <label class="ck"><input type="checkbox" id="cOld">지금 그림과 비교</label>
+        <div style="font-size:12px;color:var(--dim);margin-top:6px">통나무가 점선과 나란하면 모닥불을 바라봅니다. 안내선은 저장되지 않습니다.</div></fieldset>
+      <fieldset><legend>해상도</legend><div class="seg" id="res"><button data-r="1">지금과 같게</button><button data-r="1.5">1.5배</button><button data-r="2">2배</button></div></fieldset>
+      <fieldset><legend>화질과 용량</legend><div class="seg" id="ql"><button data-q="30">용량 우선</button><button data-q="31.5">자동</button><button data-q="36">화질 우선</button></div></fieldset>
+      <label class="ck" id="softF"><input type="checkbox" id="soft" checked>가장자리 부드럽게 (지금 그림들과 같게)</label>
+      <div class="warn" id="warn"></div>
+      <button id="again" hidden>다른 그림 고르기</button>
+      <button id="apply" class="main" disabled>이 그림으로 바꾸기</button>
+      <div class="row"><button id="undo" hidden>바꾸기 취소</button><button id="dl">지금 그림 내려받기</button></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="sv">
+  <div class="dh"><h2 id="svT">저장</h2><button id="svX">닫기</button></div>
+  <div class="in">
+    <div id="svF"></div><ul id="svL"></ul>
+    <label class="ck"><input type="checkbox" id="bk" checked><span>저장하기 전에 원래 게임 파일을 백업으로 내려받기 <small style="color:var(--dim)">(파일마다 처음 저장할 때 한 번)</small></span></label>
+    <div class="row" id="srcR"><button id="srcB">src 폴더 고르기</button><span id="srcN" style="color:var(--dim);align-self:center"></span></div>
+    <div class="warn" id="svW"></div>
+    <button id="svGo" class="main">저장하기</button>
+  </div>
+</dialog>
+<input type="file" id="fi" accept="image/png,image/jpeg,image/webp" hidden><input type="file" id="fg" accept=".html,text/html" multiple hidden>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+// ===================== 전투 수치 이름표 =====================
+// 값은 게임 파일의 <script id="tune"> (소스는 tune.json). 종류: p % · pp 확률 % · s 초 · iv 간격 초(0이 될 수 없음) · px 거리 · d 각도 · x 배 · i 개수(정수) · n 숫자
+const CKEY = ['kaede', 'lucy', 'fiona', 'roxy', 'raven', 'veronica', 'angelica', 'rin', 'akane'];
+const SKNAME = [
+  ['회전 베기', '광폭화', '돌진 베기', '검의 폭풍'], ['다이너마이트', '쌍권총 난사', '구르기', '죽음의 꽃'], ['십자베기', '왕녀의 축복', '방패돌진', '강림'], ['지면 강타', '파이프 회전', '데들리 차지', '쇠파이프 난타'], ['꿰뚫는 화살', '화약 연막탄', '후퇴 사격', '화살비'],
+  ['휘감아 던지기', '고통의 낙인', '채찍 낚아채기', '연쇄 형벌'], ['낙엽쓸기', '사신의 춤', '흡혈돌진', '수확의 시간'], ['백열각', '기합', '질풍소퇴', '천수관음'], ['수리검 던지기', '은신', '분신바꿔치기', '다중 분신술']];
+const SKG = {base: '기본 능력치', basic: '기본공격', Q: 'Q', E: 'E', Shift: 'Shift', R: 'R', entry: '교대 등장'};
+const LG = {hp: ['최대 체력', 'n1'], dmg: ['기본 공격력 (나무 무기 +0)', 'n1'], int: ['공격 간격', 'iv'], range: ['기본공격 사거리', 'px'], mag: ['탄창', 'i'], reload: ['재장전 시간', 's'], crit: ['기본 치명타 확률', 'pp'],
+  half: ['부채꼴 반각 (전체 각도의 절반)', 'd'], cd: ['쿨타임', 'iv'], dur: ['지속시간', 'iv'], every: ['타격 간격', 'iv'], m: ['피해 배율', 'p'], m1: ['1타 피해 배율', 'p'], m2: ['2타 피해 배율', 'p'], R: ['반경', 'px'], w: ['판정 반폭 (전체 폭의 절반)', 'px'], move: ['이동속도 배율', 'x'], stun: ['경직 시간', 's'], push: ['밀어내는 거리', 'px'], stealth: ['은신 시간', 's'], n: ['타수', 'i'], bind: ['속박 시간', 's'], out: ['밀어내는 반경', 'px'], slow: ['감속 시간', 's'], reach: ['대상을 찾는 거리', 'px']};
+const LS = {
+  'kaede.base.range': ['기본공격 사거리', 'px', '실제 반경은 여기에 근접 기본 반경(30)이 더해짐'], 'fiona.base.weaponDef': ['무기 방어력 (같은 단계 방어구의 비율)', 'p'],
+  'kaede.Q.range': ['범위 (기본공격 반경의 배수)', 'x'], 'kaede.E.range': ['기본공격 범위 배율', 'x'], 'kaede.E.comboP': ['연속 베기 확률 추가', 'pp'], 'kaede.E.comboM': ['연속 베기 피해 배율', 'p'],
+  'kaede.Shift.m1': ['돌진 피해 배율', 'p'], 'kaede.Shift.m2': ['검격 피해 배율', 'p'], 'kaede.Shift.w': ['돌진 판정 반폭', 'px'], 'kaede.Shift.w2': ['검격 반폭', 'px'], 'kaede.Shift.len': ['검격 길이', 'px'], 'kaede.Shift.pull': ['도착 후 끌어모으는 반경', 'px'],
+  'lucy.basic.boomR': ['폭발 반경', 'px'], 'lucy.basic.boomM': ['폭발 피해 (탄 피해의 비율)', 'p', '기본공격·난사·궁극기 모두 적용'], 'lucy.basic.ricMin': ['도탄 최소 거리', 'px'], 'lucy.basic.ricMax': ['도탄 최대 거리', 'px'],
+  'lucy.Q.n': ['다이너마이트 개수', 'i'], 'lucy.Q.fly': ['처음 날아가는 거리', 'px'], 'lucy.Q.dist': ['굴러가서 멈추는 거리', 'px'], 'lucy.Q.fuse': ['폭발까지 시간', 's'], 'lucy.Q.R': ['폭발 반경', 'px'], 'lucy.Q.grab': ['몬스터에 붙는 반경', 'px'], 'lucy.Q.stun': ['밀려난 뒤 경직 시간', 's'], 'lucy.E.fan': ['양옆으로 벌어지는 각도', 'd'],
+  'lucy.Shift.cd': ['쿨타임', 'iv', '은신이 끝난 뒤부터'], 'lucy.Shift.smokeT': ['연막 지속시간', 's'], 'lucy.Shift.smokeR': ['연막 반경', 'px'], 'lucy.Shift.stun': ['도착 넉백 경직', 's'], 'lucy.R.range': ['탄 사거리', 'px', '교대 등장 탄에도 적용'], 'lucy.R.every': ['발사 간격 (한 번에 2발)', 'iv'], 'lucy.R.m': ['발당 피해 배율', 'p'], 'lucy.entry.m': ['발당 피해 배율', 'p'], 'lucy.entry.inv': ['무적·통과 시간', 's'],
+  'fiona.Q.len': ['검기 길이', 'px'], 'fiona.Q.w': ['검기 반폭', 'px'], 'fiona.E.heal': ['회복량 (최대 체력 비율)', 'p'], 'fiona.E.taken': ['받는 피해 비율', 'p', '80% = 받는 피해 20% 감소'], 'fiona.Shift.cd': ['쿨타임', 'iv', '무적이 끝난 뒤부터'], 'fiona.Shift.inv': ['무적·보호막 시간', 'iv'], 'fiona.Shift.w': ['돌진 판정 반폭', 'px'], 'fiona.Shift.R': ['도착 넉백 반경', 'px'], 'fiona.Shift.m': ['피해 배율 (돌진·도착)', 'p'],
+  'fiona.R.R': ['착지·장판 반경', 'px'], 'fiona.R.m1': ['착지 피해 배율', 'p'], 'fiona.R.m2': ['장판 한 번 피해 배율', 'p'], 'fiona.R.dur': ['장판 지속시간', 'iv'], 'fiona.R.every': ['장판 타격 간격', 'iv'], 'fiona.R.healN': ['장판 회복 횟수', 'i'], 'fiona.R.heal': ['장판 회복량 (한 번, 최대 체력 비율)', 'p'], 'fiona.R.air': ['공중에 있는 시간', 's'],
+  'roxy.Q.step': ['폭발 사이 거리', 'px'], 'roxy.Q.gap': ['폭발 간격', 'iv'], 'roxy.Q.n': ['폭발 횟수', 'i'], 'roxy.Q.push': ['마지막 폭발이 밀어내는 거리', 'px'], 'roxy.Shift.w': ['돌진 판정 반폭', 'px'], 'roxy.Shift.R': ['착지 반경', 'px'], 'roxy.R.n': ['연타 횟수', 'i'], 'roxy.R.m1': ['연타 피해 배율', 'p'], 'roxy.R.m2': ['마지막 일격 피해 배율', 'p'], 'roxy.R.push': ['마지막 일격이 밀어내는 거리', 'px'],
+  'raven.basic.speed': ['화살 속도 배율', 'x1'], 'raven.Q.range': ['기준 사거리', 'px', '실제 사거리 = 기준 사거리 × 사거리 배율. 후퇴 사격도 같음'], 'raven.Q.rangeMul': ['사거리 배율', 'x1'], 'raven.Q.w': ['화살 반폭', 'px'], 'raven.E.slow': ['연막 안 몬스터 이동속도', 'p'], 'raven.Shift.cd': ['쿨타임', 'iv', '은신이 끝난 뒤부터'], 'raven.Shift.m': ['발당 피해 배율', 'p'], 'raven.Shift.kb': ['도착 넉백 반경', 'px'], 'raven.R.root': ['처음 맞은 몬스터 속박', 's'], 'raven.entry.m': ['발당 피해 배율', 'p'],
+  'veronica.basic.R': ['타격 반경', 'px'], 'veronica.basic.next': ['다음 대상을 찾는 거리', 'px', '연쇄 형벌에도 적용'], 'veronica.Q.R1': ['휘두르는 원의 반경', 'px'], 'veronica.Q.hitR': ['감긴 몬스터 주변 타격 반경', 'px'], 'veronica.Q.m1': ['휘두르기 피해 배율', 'p'], 'veronica.Q.m2': ['떨어진 자리 피해 배율', 'p'], 'veronica.Q.throw': ['던지는 거리', 'px'], 'veronica.Q.R2': ['떨어진 자리 반경', 'px'],
+  'veronica.E.taken': ['낙인 대상이 받는 피해', 'p', '130% = 받는 피해 30% 증가'], 'veronica.E.n': ['처음 찍는 대상 수', 'i'], 'veronica.E.R': ['낙인이 퍼지는 반경', 'px'], 'veronica.E.hops': ['전이 횟수', 'i0'], 'veronica.E.hopR': ['전이 거리', 'px'], 'veronica.E.hopT': ['전이될 때 더해지는 시간', 's'], 'veronica.E.slow': ['낙인 대상의 이동속도', 'p'], 'veronica.E.dur': ['낙인 지속시간', 'iv'],
+  'veronica.Shift.roll': ['대상이 없을 때 구르는 거리', 'px'], 'veronica.Shift.R': ['도착 타격 반경', 'px'], 'veronica.Shift.rollKb': ['구르기 끝 넉백 반경', 'px'], 'veronica.R.reach': ['첫 대상을 찾는 거리', 'px'], 'veronica.R.n': ['한 번에 이어지는 연쇄 수', 'i'], 'veronica.R.R': ['연쇄 타격 반경', 'px'], 'veronica.R.bind': ['끝난 뒤 결박 시간', 's'],
+  'angelica.basic.R2': ['2타 반경', 'px'], 'angelica.Q.pull': ['당기는 반경', 'px'], 'angelica.Q.ring': ['당겨 놓는 원의 반경', 'px'], 'angelica.Q.outer': ['베기 바깥 반경', 'px'], 'angelica.Q.inner': ['베기 안쪽 여유', 'px', '베기 안쪽 반경 = 당겨 놓는 원 − 이 값'], 'angelica.Q.m1': ['당기기 피해 배율', 'p'], 'angelica.Q.m2': ['베기 피해 배율', 'p'], 'angelica.E.spd': ['공격속도 배율', 'x1'],
+  'angelica.Shift.leechT': ['흡혈 시간', 's'], 'angelica.Shift.leechCap': ['흡혈 상한 (최대 체력 비율)', 'p', '수확의 시간에도 적용'], 'angelica.Shift.leech': ['흡혈 비율 (준 피해의)', 'p', '수확의 시간에도 적용'], 'angelica.R.m1': ['지속 피해 배율', 'p'], 'angelica.R.m2': ['마무리 피해 배율', 'p'], 'angelica.R.gather': ['마무리로 모으는 정면 거리', 'px'], 'angelica.R.R2': ['마무리 반경', 'px'],
+  'rin.basic.half': ['몬스터를 찾는 각도 (±)', 'd', '바라보는 방향 기준. 백열각 조준은 공통의 근접 조준 각도를 씀'], 'rin.basic.m': ['1타·2타 피해 배율 (각각)', 'p'], 'rin.basic.R': ['타격 반경', 'px'], 'rin.basic.gap': ['1타와 2타 사이 거리', 'px'], 'rin.Q.R': ['사거리', 'px'], 'rin.R.reach': ['몬스터를 찾는 반경', 'px'], 'rin.R.R': ['타격 반경', 'px'], 'rin.E.R': ['적용 반경', 'px'], 'rin.Shift.R': ['도착 피해 반경', 'px'],
+  'akane.Q.fwd': ['나가는 거리', 'px'], 'akane.Q.back': ['돌아오는 거리', 'px'], 'akane.Q.w': ['톱날 판정 반경', 'px'], 'akane.Q.m': ['피해 배율 (가는 길·오는 길 각각)', 'p'], 'akane.Q.tFwd': ['나가는 시간', 'iv'], 'akane.Q.tBack': ['돌아오는 시간', 'iv'], 'akane.E.n': ['은신 수리검 개수', 'i2', '더미와 분신의 수리검에도 적용'], 'akane.E.fan': ['은신 수리검 부채꼴 각도', 'd'], 'akane.E.range': ['은신 수리검 사거리', 'px', '더미와 분신은 이 값의 2/3'], 'akane.E.m': ['은신 수리검 피해 배율 (개당)', 'p', '더미와 분신의 수리검에도 적용'], 'akane.E.dur': ['은신 시간', 's'], 'akane.Shift.decoyT': ['더미 지속시간', 'iv'], 'akane.Shift.lure': ['더미가 끌어들이는 반경', 'px'], 'akane.R.dur': ['분신 지속시간', 'iv'],
+  'common.crit': ['기본 치명타 확률', 'pp'], 'common.critMul': ['치명타 피해 배율', 'x'], 'common.move': ['기본 이동속도', 'n1'], 'common.pickup': ['획득 반경', 'px'], 'common.hpPerLv': ['레벨마다 최대 체력', 'p'], 'common.cdrMin': ['쿨타임 감소 한도 (남는 비율)', 'p1'], 'common.meleeBase': ['근접 기본 반경 (사거리에 더함)', 'px'], 'common.bulletSpeed': ['탄 속도', 'n1'], 'common.bulletR': ['탄 굵기 (반지름)', 'px'], 'common.aimMelee': ['근접 조준 각도 (±)', 'd'], 'common.aimFar': ['원거리 조준 각도 (±)', 'd'], 'common.slow': ['감속된 몬스터의 이동속도', 'p', '수확의 시간·기합·질풍소퇴·린 교대 등장'], 'common.bandage': ['붕대 회복량 (최대 체력 비율)', 'p'], 'common.hubHeal': ['거점 회복 (초당, 최대 체력 비율)', 'p'],
+  'common.ultCost': ['궁극기 필요 포인트', 'n1'], 'common.shiftDist': ['Shift 이동 거리', 'px'], 'common.shiftKb': ['구르기 도착 넉백 반경', 'px'],
+  'common.cheerT': ['응원 지속시간', 's'], 'common.cheerAtk': ['카에데 응원: 공격력', 'x'], 'common.cheerSpd': ['루시 응원: 공격속도', 'x1'], 'common.cheerDef': ['피오나 응원: 방어력', 'n'], 'common.cheerCrit': ['레이븐·아카네 응원: 치명타 확률 추가', 'pp'], 'common.cheerDrain': ['베로니카 응원: 적중마다 회복', 'p'], 'common.cheerWide': ['안젤리카 응원: 기본공격 범위', 'x'], 'common.cheerMove': ['린 응원: 이동속도', 'x'],
+  'up.atk': ['공격력', 'p'], 'up.spd': ['공격속도', 'p'], 'up.area': ['공격 범위', 'p'], 'up.move': ['이동속도', 'p'], 'up.cdr': ['스킬 쿨타임 감소', 'p'], 'up.crit': ['치명타 확률', 'p'], 'up.def': ['방어력', 'n'], 'up.pickup': ['획득 범위', 'p'], 'up.hregen': ['필드 체력 재생 (초당)', 'p'],
+  'up.comboAtk': ['카에데 연속 베기: 공격력', 'p'], 'up.comboSpd': ['카에데 연속 베기: 공격속도', 'p'], 'up.comboP': ['카에데 연속 베기: 추가 베기 확률', 'pp'], 'up.comboM': ['카에데 연속 베기: 추가 베기 피해', 'p'], 'up.counterBase': ['피오나 반격: 기본 확률', 'pp'], 'up.counter': ['피오나 반격: 단계마다 확률', 'pp'], 'up.counterM': ['피오나 반격: 피해 배율', 'p'], 'up.counterHeal': ['피오나 반격: 단계마다 회복', 'p'], 'up.prange': ['록시 쇠파이프 범위', 'p'], 'up.multiM': ['레이븐 멀티샷: 추가 화살 피해', 'p'], 'up.lashM': ['베로니카 연쇄 타수: 앞 타 대비 피해', 'p'], 'up.lashR': ['베로니카 연쇄 타수: 앞 타 대비 범위', 'p'], 'up.reap': ['안젤리카 끌어모으기: 1타 피해', 'p'], 'up.onetwo': ['린 기본공격 강화: 피해', 'p'], 'up.njevade': ['아카네 회피반격: 단계마다 회피 확률', 'pp'], 'up.njevadeT': ['아카네 회피반격: 은신 시간', 's'],
+  'weapon.matMul': ['재질 공격력 배수', 'x1', '재질이 하나 오를 때마다 이 값의 세제곱을 곱함 (1.2 → 1.728배)'], 'weapon.enhOver': ['+11부터 단계마다 공격력', 'p'], 'weapon.opt.atk': ['옵션 공격력', 'p'], 'weapon.opt.spd': ['옵션 공격속도', 'p'], 'weapon.opt.crit': ['옵션 치명타 확률', 'p'], 'weapon.opt.range': ['옵션 공격 범위', 'p'], 'weapon.opt.move': ['옵션 이동속도', 'p', '방어구에도 적용'], 'weapon.opt.pickup': ['옵션 획득 범위', 'p', '방어구에도 적용'], 'weapon.opt.pen': ['옵션 방어 관통', 'p'],
+  'armor.defCap': ['방어력 상한', 'n1'], 'armor.hpPerStep': ['단계마다 기본 최대 체력', 'p', '재질이 하나 오르면 3단계'], 'armor.enhHp': ['강화 체력 계수', 'n'], 'armor.opt.hp': ['옵션 최대 체력', 'p'],
+  'mob.allHp': ['전체 체력 배율', 'x1'], 'mob.allDmg': ['전체 공격력 배율', 'x'], 'zone.mid': ['스테이지모드의 거리 기준', 'p', '지역 안 어디를 기준으로 셀지 (0% 시작 · 50% 가운데 · 100% 끝)'], 'zone.hpPow': ['지역마다 체력 배수', 'x1'], 'zone.hpDist': ['지역 끝에서 체력 증가', 'p'], 'zone.dmgPow': ['지역마다 공격력 배수', 'x1'], 'zone.dmgDist': ['지역 끝에서 공격력 증가', 'p'], 'zone.rewPow': ['지역마다 보상 배수', 'x1'], 'zone.rewDist': ['지역 끝에서 보상 증가', 'p'],
+  'boss.hp': ['체력 배율', 'x1'], 'boss.dmg': ['공격력 배율', 'x'], 'boss.armor': ['방어 배율', 'x'], 'boss.armorMax': ['방어 상한', 'pp'], 'boss.p': ['기본 등장 확률 (몬스터 하나마다)', 'pp'], 'boss.after': ['확률이 오르기 시작하는 시간', 's'], 'boss.step': ['확률이 오르는 간격', 'iv'],
+  'spawn.cap': ['최대 몬스터 수', 'i'], 'spawn.capHub': ['최대 몬스터 수 (거점 근처)', 'i'], 'spawn.cap1': ['최대 몬스터 수 (1지역)', 'i'], 'spawn.wave': ['한 번에 나오는 수', 'i'], 'spawn.every1': ['나오는 간격 (1지역)', 'iv'], 'spawn.every23': ['나오는 간격 (2·3지역)', 'iv'], 'spawn.every4': ['나오는 간격 (4지역부터)', 'iv'],
+  'bld.upDmg': ['포탑 업그레이드: 단계마다 공격력', 'x1'], 'bld.upSpd': ['포탑 업그레이드: 단계마다 공격속도', 'x1'], 'bld.upHp': ['포탑 업그레이드: 단계마다 내구', 'p'], 'bld.coreHp': ['중앙 거점 안 내구 배율', 'x1'], 'bld.crit': ['포탑 치명타 확률', 'pp'], 'bld.wallBlock': ['방벽이 탄을 막을 확률', 'pp'],
+  'signal.time': ['버티는 시간', 'iv', '대사와 안내의 "1분"은 화면 글에서 따로 고침'], 'signal.mobDmg': ['몬스터 공격력 배율', 'x'], 'signal.waveMul': ['한 번에 나오는 수 배율', 'x1'], 'signal.capMul': ['최대 몬스터 수 배율', 'x1'], 'signal.hpMul': ['발생기 내구 (방벽 기준의 배수)', 'x1'], 'signal.wall1': ['방벽 기준 내구 (1스테이지)', 'n1'], 'signal.wall2': ['방벽 기준 내구 (2스테이지)', 'n1'], 'signal.wall3': ['방벽 기준 내구 (3스테이지)', 'n1'], 'signal.wallPow': ['4스테이지부터 내구 배수', 'x1'],
+};
+const MOBN = {walker: '일반', runner: '달리는', brute: '덩치', armored: '갑옷', ranged: '원거리 일반', rbrute: '원거리 덩치'}, LM = {hp: ['체력', 'n1'], spd: ['이동속도', 'n'], dmg: ['공격력', 'n'], armor: ['방어 (받는 피해 감소)', 'pp'], shotRange: ['탄 사거리', 'px'], shotEvery: ['발사 간격', 'iv'], shotR: ['탄 반지름', 'px'], shotSpeed: ['탄 속도', 'n1']};
+const BLDN = {wall_wood: '나무 벽', wall_stone: '돌 벽', wall_iron: '철 방벽', furnace: '화로', refinery: '정제기', lumber: '벌목장', quarry: '채석장', crossbow: '자동석궁', turret: '자동포탑', turret2: '강철 포탑'}, LB = {hp: ['내구', 'n1'], range: ['사거리', 'px'], rate: ['공격 간격', 'iv'], dmg: ['공격력', 'n']};
+const MATN = ['나무', '돌', '구리', '철', '강철', '하이테크'], SIGM = ['나무', '돌', '구리 주괴', '철 주괴', '고철', '석유', '석유'];
+const NCAT = [{k: 'char', n: '캐릭터·스킬'}, {k: 'common', n: '공통·응원'}, {k: 'upg', n: '레벨업 강화'}, {k: 'gear', n: '무기·방어구'}, {k: 'mob', n: '몬스터·보스'}, {k: 'mix', n: '몬스터 등장 비중'}, {k: 'bld', n: '포탑·건물'}, {k: 'sig', n: '신호 발생기'}];
+const UNIT = {p: '%', pp: '%', p1: '%', s: '초', iv: '초', px: 'px', d: '도', x: '배', x1: '배', i: '', i0: '', i2: '', n: '', n1: ''};
+const get = (o, p) => p.split('.').reduce((a, k) => a == null ? undefined : a[k], o);
+function set(o, p, v){ const ks = p.split('.'), l = ks.pop(); let a = o; for (const k of ks) a = a[k]; a[l] = v; }
+// 경로 하나의 이름표: {cat, sec 묶음 제목, n 이름, t 종류, note, ci 캐릭터}
+function info(p){
+  const k = p.split('.'), g = k[0], ci = CKEY.indexOf(g), L = LS[p]; let r;
+  if (ci >= 0){ const si = ['Q', 'E', 'Shift', 'R'].indexOf(k[1]), sn = SKG[k[1]] + (si >= 0 ? ' ' + SKNAME[ci][si] : ''), l = L || LG[k[2]]; r = {cat: 'char', sec: `${CH[ci]} · ${sn}`, l, ci}; if (!L && k[1] === 'base' && k[2] === 'range' && ![1, 4, 5].includes(ci)) r.l = LS['kaede.base.range']; }
+  else if (g === 'common') r = {cat: 'common', sec: k[1].startsWith('cheer') ? '응원 (교체해 나갈 때)' : /ultCost|shift/.test(k[1]) ? '스킬 공통' : '능력치 공통', l: L};
+  else if (g === 'up') r = {cat: 'upg', sec: ['atk', 'spd', 'area', 'move', 'cdr', 'crit', 'def', 'pickup', 'hregen'].includes(k[1]) ? '일반 강화 (한 번 고를 때마다)' : '캐릭터 전용 강화', l: L};
+  else if (g === 'weapon' || g === 'armor'){ const w = g === 'weapon' ? '무기' : '방어구'; let l = L, sec = w;
+    if (k[1] === 'enh'){ sec = '무기 강화 (기본 공격력 대비 누적)'; l = [`+${k[2]}`, 'p']; if (k[2] === '0') return null; } else if (k[1] === 'optMul'){ sec = '옵션 등급 배수 (무기·방어구)'; l = [`${k[2]}등급`, 'x']; if (k[2] === '0') return null; }
+    else if (g === 'armor' && k[1] === 'def'){ const i = +k[2]; sec = '방어구 방어력'; l = [i % 3 ? `${MATN[i / 3 | 0]} 다음 ${i % 3}단계` : `${MATN[i / 3]}`, 'n', i % 3 === 1 ? '강화 방어력 계산에 쓰임' : i % 3 === 2 && i < 17 ? '지금은 쓰이지 않음' : i === 17 ? '지금은 쓰이지 않음' : '']; } else if (k[1] === 'opt' && k.length === 4){ if (k[3] === '0') return null; sec = k[2] === 'def' ? '방어구 옵션 방어력' : '방어구 옵션 체력 회복 (초당)'; l = [`${k[3]}등급`, k[2] === 'def' ? 'n' : 'p']; }
+    else if (k[1] === 'opt') sec = `${w} 옵션 (1등급 기준)`; r = {cat: 'gear', sec, l}; }
+  else if (g === 'mob') r = {cat: 'mob', sec: k.length > 2 ? `${MOBN[k[1]]} 몬스터` : '전체', l: L || LM[k[2]]};
+  else if (g === 'zone') r = {cat: 'mob', sec: '지역별 강함', l: L}; else if (g === 'boss') r = {cat: 'mob', sec: '보스', l: L}; else if (g === 'spawn') r = {cat: 'mob', sec: '등장', l: L};
+  else if (g === 'clearSolo') r = {cat: 'clear', sec: '클리어 화면', l: [`${CH[CKEY.indexOf(k[1])]} 단독 그림 출현 비율`, 'pp']};
+  else if (g === 'mobMix') r = {cat: 'mix', sec: `${k[1]}스테이지`, l: [MOBN[k[2]] + ' 비중', 'mix']};
+  else if (g === 'bld') r = {cat: 'bld', sec: k.length > 2 ? BLDN[k[1]] : '공통', l: L || LB[k[2]]};
+  else if (g === 'signal'){ const m = /^(cost|cr)(\d)$/.exec(k[1]); r = m ? {cat: 'sig', sec: '설치 재료', l: [`${m[2]}스테이지 ${m[1] === 'cost' ? SIGM[m[2] - 1] : '결정체'}`, 'i']} : {cat: 'sig', sec: '방어', l: L}; }
+  r = r || {cat: 'common', sec: '기타'}; const l = r.l || [p, 'n']; return {cat: r.cat, sec: r.sec, n: l[0], t: l[1], note: l[2] || '', ci: r.ci ?? -1, known: !!r.l};
+}
+const isP = t => t[0] === 'p' && t !== 'px';
+const show = (v, t) => isP(t) ? +(v * 100).toFixed(4) : v, unshow = (v, t) => isP(t) ? +(v / 100).toFixed(8) : v;
+const withU = (v, t) => show(v, t) + (t === 'mix' ? '%' : UNIT[t] === 'px' || UNIT[t] === '초' || UNIT[t] === '도' || UNIT[t] === '배' || UNIT[t] === '%' ? UNIT[t] : '');
+// 게임이 멈추거나 깨지는 값은 막음
+function check(v, t, p){
+  if (typeof v !== 'number' || !isFinite(v)) return '숫자를 넣어 주세요'; if (v < 0) return '0보다 작을 수 없습니다';
+  if (t === 'iv' && v < .02) return '0.02초보다 짧을 수 없습니다'; if ((t[0] === 'i' && t !== 'iv') && !Number.isInteger(v)) return '정수로 넣어 주세요';
+  if (t === 'i' && v < 1) return '1 이상이어야 합니다'; if (t === 'i2' && v < 2) return '2 이상이어야 합니다'; if (t[0] === 'i' && t !== 'iv' && v > (p.startsWith('signal') ? 99999 : 500)) return '너무 큰 수입니다';
+  if (t === 'pp' && v > 1) return '100%를 넘을 수 없습니다'; if ((t === 'x1' || t === 'n1' || t === 'p1') && v <= 0) return '0보다 커야 합니다'; if (t === 'd' && (v > 180 || v <= 0)) return '1~180도 안에서 넣어 주세요'; if (t === 'mix' && v > 100) return '100%를 넘을 수 없습니다';
+  return '';
+}
+const tuneRe = /<script type="application\/json" id="tune">([\s\S]*?)<\/script>/, localRe = /\n<!--ops-local:(\[[^\n]*\])-->\s*$/;
+function tuneOf(text){ const m = tuneRe.exec(text); if (!m) return null; try { return JSON.parse(m[1]); } catch (e){ return null; } }
+function localOf(text){ const m = localRe.exec(text.slice(-60000)); try { return m ? JSON.parse(m[1]) : []; } catch (e){ return []; } }   // 단순 저장만 하고 소스에는 아직 없는 항목 ('n:경로' 수치 · 'i:그림')
+function leaves(o, p = ''){ return Object.entries(o).flatMap(([k, v]) => v && typeof v === 'object' ? leaves(v, p + k + '.') : [p + k]); }
+const pend = () => Object.keys(change).length + Object.keys(tc).length + Object.keys(xc).length + Object.keys(dels).length + Object.keys(rc).length;
+const mixGet = p => get(files[0].tune, p) ?? 0, mixPaths = () => Object.keys(files[0].tune.mobMix).flatMap(s => Object.keys(MOBN).map(m => `mobMix.${s}.${m}`));
+const allPaths = () => [...leaves(files[0].tune).filter(p => !p.startsWith('mobMix.')), ...mixPaths()];
+const o0 = p => p.startsWith('mobMix.') ? mixGet(p) : get(files[0].tune, p), cur = p => p in tc ? tc[p] : o0(p);
+let bad = {};   // 잘못 적은 칸: 경로 → 이유
+const mixBad = () => files.length && files[0].tune ? Object.keys(files[0].tune.mobMix).filter(s => Math.abs(Object.keys(MOBN).reduce((a, m) => a + cur(`mobMix.${s}.${m}`), 0) - 100) > .001) : [];
+function heads(){
+  const n = pend(), l = files.length ? localLeft().length : 0; $('save').disabled = !n; $('save').textContent = n ? `단순 저장 (${n})` : '단순 저장'; $('save2').disabled = !(n + l); $('save2').textContent = n + l ? `소스코드에 저장 (${n + l})` : '소스코드에 저장';
+}
+const localLeft = () => files[0].local.filter(x => x[0] === 'x' ? files[0].texts && !(x.slice(2) in xc) && T0(x.slice(2)) !== undefined : x[0] === 'n' ? files[0].tune && !(x.slice(2) in tc) && o0(x.slice(2)) !== undefined : x[0] === 'd' ? !!files[0].extra : x[0] === 'r' ? files[0].extra && !(x.slice(2) in rc) : !change[x.slice(2)] && !dels[x.slice(2)] && (files[0].pos[x.slice(2)] || exFile().some(q => q.id === x.slice(2))));
+function navNum(nav){
+  nav.insertAdjacentHTML('beforeend', '<h4>전투 수치</h4>'); const no = files.length > 0 && !files[0].tune, cnt = {}; for (const p of Object.keys(tc)){ const i = info(p); cnt[i.cat] = (cnt[i.cat] || 0) + 1; }
+  for (const c of NCAT){ const b = document.createElement('button'); b.dataset.nc = c.k; b.className = c.k === cat ? 'on' : ''; b.innerHTML = `<span>${c.n}</span><small class="ch">${cnt[c.k] || ''}</small>`; b.disabled = no; b.onclick = () => { cat = c.k; $('q').value = ''; render(); document.querySelector('main').scrollTop = 0; }; nav.append(b); }
+}
+function navCnt(){ const cnt = {}; for (const p of Object.keys(tc)){ const i = info(p); cnt[i.cat] = (cnt[i.cat] || 0) + 1; } document.querySelectorAll('[data-nc]').forEach(b => b.querySelector('small').textContent = cnt[b.dataset.nc] || ''); heads(); }
+let view = [];
+// 클리어·엔딩 창: 캐릭터마다 단독 그림이 나올 비율 (나머지는 캠프 화면)
+const soloN = () => Object.keys(tc).filter(p => p.startsWith('clearSolo.')).length;
+function soloHead(ci, d){
+  const p = 'clearSolo.' + CKEY[ci]; if (!files[0].tune || get(files[0].tune, p) === undefined) return; const w = document.createElement('div'); w.className = 'sh'; w.dataset.p = p;
+  w.innerHTML = '<label><span>단독 그림 출현 비율</span><input class="num" type="number" min="0" max="100" step="any"><span class="u">%</span></label><span class="rest"></span><span class="e"></span>'; d.querySelector('h3').after(w);
+  const n = w.querySelector('input'), e = w.querySelector('.e'), go = v => { put(p, v, w, e); navImg('clear'); w.querySelector('.rest').textContent = p in bad ? '' : `캠프 화면 ${+(100 - show(cur(p), 'pp')).toFixed(2)}%${p in tc ? ` · 원래 ${show(o0(p), 'pp')}%` : ''}`; };
+  n.value = show(cur(p), 'pp'); n.setAttribute('aria-label', `${CH[ci]} 단독 그림 출현 비율`); n.onwheel = () => n.blur(); n.oninput = () => go(n.value === '' ? NaN : unshow(+n.value, 'pp')); go(cur(p));
+}
+function soloAll(){
+  const d = document.createElement('div'); d.className = 'sa'; d.innerHTML = '<span>모든 캐릭터의 출현 비율</span><input class="num" type="number" min="0" max="100" step="any" aria-label="모든 캐릭터의 출현 비율"><span class="u">%</span><button>모두 적용</button>'; const n = d.querySelector('input');
+  d.querySelector('button').onclick = () => { const v = n.value === '' ? NaN : unshow(+n.value, 'pp'), e = check(v, 'pp', ''); if (e){ toast(e, 'bad'); return; } for (const k of CKEY){ const p = 'clearSolo.' + k; if (v === o0(p)) delete tc[p]; else tc[p] = v; } render(); }; $('nums').append(d);
+}
+function put(p, v, el, er){   // 칸에 적은 값 반영
+  const i = info(p), e = check(v, i.t, p); if (e) bad[p] = e; else delete bad[p]; if (!e && v === o0(p)) delete tc[p]; else if (!e) tc[p] = v;
+  const old = o0(p), soft = !e && i.cat !== 'clear' && p in tc && old > 0 && v > 0 && (v / old >= 5 || v / old <= .2) ? '원래 값과 5배 이상 차이 납니다. 자릿수를 확인해 주세요.' : ''; el.classList.toggle('ch', p in tc); el.classList.toggle('er', !!e); if (er){ er.textContent = e || soft; er.className = 'e' + (e ? '' : ' soft'); } navCnt();
+}
+function renderNum(){
+  if (isT()){ renderText(); return; } $('q').placeholder = '수치 이름으로 찾기 (예: 회전 베기, 반경)';
+  const w = $('nums'), s = $('q').value.trim().toLowerCase(), only = $('onlyC').checked; w.innerHTML = ''; bad = {}; $('bar').hidden = false; $('hint').hidden = !(cat === 'char' && !s && !only); $('hint').textContent = '무기 +0, 강화 없는 상태의 기본값입니다. 바꾸면 게임 안의 스킬 설명 숫자도 함께 바뀝니다.';
+  if (cat === 'mix' && !s && !only){ renderMix(w); return; }
+  view = allPaths().filter(p => { const i = info(p); if (!i) return false; if (only && !(p in tc)) return false; if (s) return s.split(/\s+/).every(q => `${i.sec} ${i.n} ${i.note}`.toLowerCase().includes(q)); return only || (i.cat === cat && (cat !== 'char' || chr === -2 || i.ci === chr)); });
+  if (!view.length){ w.innerHTML = `<p class="none">${only ? '바꾼 수치가 없습니다.' : '찾는 수치가 없습니다.'}</p>`; return; }
+  const secs = new Map(); for (const p of view){ const i = info(p); if (!secs.has(i.sec)) secs.set(i.sec, []); secs.get(i.sec).push(p); }
+  for (const [sec, ps] of secs){ const d = document.createElement('section'); d.className = 'sec'; const h = document.createElement('h3'); h.textContent = sec; d.append(h);
+    for (const p of ps){ const i = info(p), r = document.createElement('div'); r.className = 'nr'; r.dataset.p = p; r.innerHTML = `<span><span class="nm"></span><small></small></span><span class="v"><input class="num" type="number" step="any" min="0"><span class="u">${i.t === 'mix' ? '%' : UNIT[i.t] || ''}</span></span><span class="o"></span><button>되돌리기</button><span class="e"></span>`;
+      const n = r.querySelector('input'), e = r.querySelector('.e'); r.querySelector('.nm').textContent = i.n; r.querySelector('small').textContent = i.note; n.value = show(cur(p), i.t); n.setAttribute('aria-label', `${sec} ${i.n}`); r.querySelector('.o').textContent = `원래 ${withU(o0(p), i.t)}`;
+      n.oninput = () => put(p, n.value === '' ? NaN : unshow(+n.value, i.t), r, e); r.querySelector('button').onclick = () => { n.value = show(o0(p), i.t); put(p, o0(p), r, e); }; n.onwheel = () => n.blur(); put(p, cur(p), r, e); d.append(r); }
+    w.append(d); }
+}
+function renderMix(w){
+  const st = Object.keys(files[0].tune.mobMix), ms = Object.keys(MOBN); view = mixPaths(); const d = document.createElement('section'); d.className = 'sec'; d.innerHTML = `<h3>스테이지별 등장 비중 (%, 합 100)</h3><table class="mix"><tr><th>스테이지</th>${ms.map(m => `<th>${MOBN[m]}</th>`).join('')}<th>합계</th></tr>${st.map(s => `<tr data-s="${s}"><th>${s === st[st.length - 1] ? s + '·7' : s}</th>${ms.map(m => `<td data-p="mobMix.${s}.${m}"><input class="num" type="number" min="0" max="100" step="any" aria-label="${s}스테이지 ${MOBN[m]} 비중"></td>`).join('')}<td class="sum"></td></tr>`).join('')}</table>`; w.append(d);
+  const sum = s => { const v = ms.reduce((a, m) => a + cur(`mobMix.${s}.${m}`), 0), c = d.querySelector(`tr[data-s="${s}"] .sum`); c.textContent = +v.toFixed(3) + '%'; c.classList.toggle('bad', Math.abs(v - 100) > .001); };
+  d.querySelectorAll('td[data-p]').forEach(c => { const p = c.dataset.p, n = c.firstChild; n.value = cur(p); put(p, cur(p), c); n.onwheel = () => n.blur(); n.oninput = () => { put(p, n.value === '' ? NaN : +n.value, c); sum(p.split('.')[1]); }; }); st.forEach(sum);
+}
+function resetView(){ if (isT()){ if (tView.some(i => i.p in xc) || Object.keys(bad).length){ for (const i of tView) delete xc[i.p]; toast('이 화면의 글을 모두 되돌렸습니다'); } render(); return; } if (view.some(p => p in tc)){ for (const p of view) delete tc[p]; toast('이 화면의 수치를 모두 되돌렸습니다'); } render(); }
+
+
+// ===================== 화면 글 =====================
+// 게임 파일의 <script id="texts"> (소스는 text.json). 종류: s 한 덩어리 글 · l 한 줄 = 대사 한 장(문단 하나) · d 두 사람 대화 "이름: 대사" · m 안내 문구(여러 줄)
+const TCAT = [{k: 'tOpen', n: '오프닝', d: '새로 시작할 때 나오는 오프닝입니다. 한 줄이 문단 하나입니다.'}, {k: 'tMeet', n: '첫 만남·합류', d: '동료를 처음 만날 때와 분실물을 돌려줄 때의 대사입니다. 한 줄이 대화창 한 장입니다.'}, {k: 'tSp', n: '특수 인연 대화', d: '특정 두 사람이 만났을 때 첫 만남 대사 대신 나옵니다. "이름: 대사" 형식으로 한 줄에 한 마디씩 적어 주세요.'},
+  {k: 'tLet', n: '편지', d: '몬스터가 떨어뜨리는 편지입니다. 모든 줄이 대화창 한 장에 함께 나옵니다.'}, {k: 'tSig', n: '신호 발생기 대사', d: '부품을 처음 얻었을 때와 신호 발생기를 설치하기 전의 대사입니다. 한 줄이 대화창 한 장입니다.'}, {k: 'tCamp', n: '클리어 캠프 대사', d: '두 사람 대화와 혼자 하는 말입니다. 대화는 캠프 화면 아래 대화창에, 혼잣말은 대화가 끝난 뒤 캐릭터를 누를 때마다 말풍선으로 차례로 나옵니다.'},
+  {k: 'tSolo', n: '단독 클리어 대사', d: '단독 클리어 그림을 누를 때마다 말풍선으로 차례로 나오는 대사입니다. 한 줄에 하나씩, 3줄을 적어 주세요. 그림을 보면서 고치려면 그림의 클리어·엔딩 메뉴를 쓰세요.'},
+  {k: 'tProf', n: '캐릭터 설정', d: '캐릭터 시트의 배경 설명 화면입니다. 배경은 한 줄이 문단 하나입니다.'}, {k: 'tMsg', n: '안내·결과 문구', d: '시작 안내와 클리어·패배 결과창의 문구입니다. **별표 두 개**로 감싸면 굵게 나오고, {지역}처럼 중괄호로 된 자리는 게임이 채웁니다.'}];
+const textRe = /<script type="application\/json" id="texts">([\s\S]*?)<\/script>/;
+function textsOf(text){ const m = textRe.exec(text); if (!m) return null; try { return JSON.parse(m[1]); } catch (e){ return null; } }
+const MSGN = {introStage: '스테이지모드 시작 안내', introInf: '무한모드 시작 안내', stage: '다음 스테이지 안내', clear: '스테이지 클리어 결과창', lose: '패배: 두 명 모두 쓰러짐', loseSig: '패배: 신호 발생기 파괴', giveUp: '포기하기', end: '최종 클리어'};
+const PROFN = {age: '나이', wp: '무기', per: '성격', bg: '배경', q: '대사 (대표 · 전투 · 내면 순서)'};
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+let xc = {};   // 바꾼 글: 경로 → 값 (저장 전)
+// 글 목록: {p 경로, cat, sec 묶음, n 이름, k 종류, c 관련 캐릭터, min · max 줄 수}
+function tItems(T){
+  const o = [], add = (cat, sec, n, p, k, c, x = {}) => { if (get(T, p) !== undefined) o.push({cat, sec, n, p, k, c, ...x}); };
+  CH.forEach((h, i) => { const c = [i];
+    add('tOpen', h, '제목', `opening.${i}.t`, 's', c); add('tOpen', h, '본문', `opening.${i}.L`, 'l', c); add('tOpen', h, '게임을 시작할 때의 첫 대사', `start.${i}`, 'l', c);
+    add('tMeet', h, '첫 만남 (분실물 부탁)', `meet.${i}.meet`, 'l', c); add('tMeet', h, '아직 못 찾았을 때', `meet.${i}.wait`, 'l', c); add('tMeet', h, '돌려줄 때 (합류)', `meet.${i}.join`, 'l', c);
+    add('tLet', h, '편지 내용', `letter.${i}`, 'l', c); add('tSig', h, '부품 첫 획득 (조작 중일 때)', `part.${i}`, 'l', c); add('tSig', h, '부품 첫 획득 (함께 출전했을 때 맞장구)', `partSub.${i}`, 'l', c); add('tSig', h, '설치 전 경고', `sigWarn.${i}`, 'l', c);
+    for (const q of ['age', 'wp', 'per', 'bg', 'q']) add('tProf', h, PROFN[q], `profile.${i}.${q}`, q === 'bg' || q === 'q' ? 'l' : 's', c, q === 'q' ? {min: 3, max: 3} : {}); });
+  for (const k of Object.keys(T.meetSp || {})){ const [a, b] = k.split('_').map(Number); add('tSp', `${CH[a]}(으)로 ${CH[b]}을(를) 만났을 때`, '대화', 'meetSp.' + k, 'd', [a, b]); }
+  for (const k of Object.keys(T.camp || {})){ const [a, b] = k.split('_').map(Number); add('tCamp', `${CH[a]} × ${CH[b]}`, '대화', 'camp.' + k, 'd', [a, b]); }
+  CH.forEach((h, i) => add('tCamp', `${h} 혼잣말`, '터치할 때마다 차례로', `solo.${i}`, 'l', [i])); for (const k of Object.keys(MSGN)) add('tMsg', MSGN[k], '문구', 'msg.' + k, 'm', []);
+  if (T.clearSay) for (const x of allIt()) if (x.cat.k === 'clear' && x.ci >= 0) for (const q of ['n', 'L']) o.push({cat: 'tSolo', sec: `${itName(x)} 단독 그림`, n: q === 'n' ? '엔딩 이름 (구분용, 게임에는 안 나옴)' : '누를 때마다 나오는 대사 (3줄)', p: `clearSay.${x.id}.${q}`, k: q === 'n' ? 's' : 'l', c: [x.ci], opt: true}); return o;
+}
+const T0 = p => get(files[0].texts, p) ?? (p.startsWith('clearSay.') ? (p.endsWith('.L') ? [] : '') : undefined), tCur = p => p in xc ? xc[p] : T0(p), tList = () => files.length && files[0].texts ? tItems(files[0].texts) : [];
+const toTxt = (v, k) => k === 'd' ? v.map(([c, s]) => `${CH[c]}: ${s}`).join('\n') : k === 'l' ? v.join('\n') : v;
+// 적은 글 → 값. 형식이 틀리면 {e: 이유}
+function fromTxt(s, it){
+  const L = s.split('\n').map(x => x.trim()).filter(Boolean); if (!L.length) return it.opt ? {v: it.k === 'l' ? [] : ''} : {e: '글이 비어 있습니다'};
+  if (it.k === 's') return {v: L.join(' ')}; if (it.k === 'm') return {v: s.trim()};
+  if (it.min && (L.length < it.min || L.length > it.max)) return {e: `${it.min}줄이어야 합니다 (지금 ${L.length}줄)`}; if (it.k === 'l') return {v: L};
+  const v = []; for (const [i, x] of L.entries()){ const m = /^([^:：]+)[:：]\s*(.+)$/.exec(x), c = m ? CH.indexOf(m[1].trim()) : -1; if (!m) return {e: `${i + 1}번째 줄: "이름: 대사" 형식으로 적어 주세요`}; if (!it.c.includes(c)) return {e: `${i + 1}번째 줄: 이름은 ${it.c.map(q => CH[q]).join(', ')} 중 하나여야 합니다`}; v.push([c, m[2]]); } return {v};
+}
+function tWarn(it, v){
+  if (it.k === 'm'){ const h = x => [...new Set(x.match(/\{.+?\}/g) || [])], a = h(T0(it.p)), lost = a.filter(x => !v.includes(x)), odd = h(v).filter(x => !a.includes(x)); if (odd.length) return `게임이 채우지 못하는 자리입니다: ${odd.join(' ')}`; if (lost.length) return `원래 글에 있던 자리가 빠졌습니다: ${lost.join(' ')}`; return ''; }
+  if (['tOpen', 'tProf', 'tLet'].includes(it.cat) && !it.p.startsWith('start')) return ''; const n = (it.k === 'd' ? v.map(x => x[1]) : it.k === 'l' ? v : [v]).findIndex(x => x.length > 160); return n < 0 ? '' : `${n + 1}번째 줄이 길어 대화창을 넘칠 수 있습니다. 두 줄로 나누는 것이 좋습니다.`;
+}
+const tLabel = p => { const i = tList().find(x => x.p === p); return i ? `${TCAT.find(c => c.k === i.cat).n} · ${i.sec} · ${i.n}` : p; };
+const tCnt = k => { const s = new Set(tList().filter(x => x.cat === k).map(x => x.p)); return Object.keys(xc).filter(p => s.has(p)).length; };
+function navText(nav){
+  nav.insertAdjacentHTML('beforeend', '<hr><h4>화면 글</h4>'); const no = files.length > 0 && !files[0].texts;
+  for (const c of TCAT){ const b = document.createElement('button'); b.dataset.tx = c.k; b.className = c.k === cat ? 'on' : ''; b.innerHTML = `<span>${c.n}</span><small class="ch">${tCnt(c.k) || ''}</small>`; b.disabled = no; if (no) b.title = '0.36.02 버전 게임 파일부터 고칠 수 있습니다'; b.onclick = () => { cat = c.k; $('q').value = ''; $('onlyC').checked = false; render(); document.querySelector('main').scrollTop = 0; }; nav.append(b); }
+}
+const isT = () => TCAT.some(c => c.k === cat);
+function putT(it, s, r){
+  const {v, e} = fromTxt(s, it), k = 'x:' + it.p, m = r.querySelector('.e'); if (e) bad[k] = e; else { delete bad[k]; if (same(v, T0(it.p))) delete xc[it.p]; else xc[it.p] = v; }
+  const w = e ? '' : tWarn(it, v); m.textContent = e || w; m.className = 'e' + (e ? '' : ' soft'); const ch = it.p in xc || !!e; r.classList.toggle('ch', ch); r.classList.toggle('er', !!e); r.querySelector('button').hidden = !ch;
+  const L = s.split('\n').filter(x => x.trim()).length; r.querySelector('.c').textContent = `${it.k === 's' ? '' : L + '줄 · '}${s.replace(/\s/g, '').length}자`; document.querySelectorAll('[data-tx]').forEach(b => b.querySelector('small').textContent = tCnt(b.dataset.tx) || ''); if (it.cat === 'tSolo') navImg('clear'); heads();
+}
+const grow = a => { a.style.height = 'auto'; a.style.height = a.scrollHeight + 2 + 'px'; };
+function textRow(it){   // 글 하나를 고치는 칸 (화면 글 메뉴와 클리어 그림에서 함께 씀)
+    const r = document.createElement('div'); r.className = 'tr'; r.dataset.t = it.p; r.innerHTML = '<div class="th"><b></b><span class="c"></span><button hidden>원래대로</button></div><textarea rows="1" spellcheck="false"></textarea><div class="e"></div>'; r.querySelector('b').textContent = it.n;
+    const a = r.querySelector('textarea'); a.value = toTxt(tCur(it.p), it.k); a.setAttribute('aria-label', `${it.sec} ${it.n}`); a.oninput = () => { grow(a); putT(it, a.value, r); }; if (it.k === 's') a.onkeydown = e => { if (e.key === 'Enter') e.preventDefault(); };
+    r.querySelector('button').onclick = () => { a.value = toTxt(T0(it.p), it.k); grow(a); putT(it, a.value, r); };
+    r.init = () => { grow(a); putT(it, a.value, r); }; return r;
+}
+let tView = [];
+function renderText(){
+  const w = $('nums'), s = $('q').value.trim().toLowerCase(), only = $('onlyC').checked; w.innerHTML = ''; bad = {}; $('bar').hidden = false; $('q').placeholder = '모든 화면 글에서 찾기 (예: 모닥불)'; $('hint').hidden = !!s || only; $('hint').textContent = TCAT.find(c => c.k === cat).d;
+  tView = tList().filter(i => only ? i.p in xc : s ? `${i.sec} ${i.n} ${toTxt(tCur(i.p), i.k)}`.toLowerCase().includes(s) : i.cat === cat && (chr === -2 || !i.c.length || i.c.includes(chr)));
+  if (!tView.length){ w.innerHTML = `<p class="none">${only ? '바꾼 글이 없습니다.' : s ? '찾는 글이 없습니다.' : '이 캐릭터의 글이 없습니다. 왼쪽 아래에서 모두 보기를 골라 주세요.'}</p>`; return; }
+  let sec = '', d; for (const it of tView){
+    const h = (s || only ? TCAT.find(c => c.k === it.cat).n + ' · ' : '') + it.sec; if (h !== sec){ sec = h; d = document.createElement('section'); d.className = 'sec'; const t = document.createElement('h3'); t.textContent = h; d.append(t); w.append(d); }
+    const r = textRow(it); d.append(r); r.init(); }
+}
+function applyText(T, m){ const o = JSON.parse(JSON.stringify(T)); for (const [p, v] of Object.entries(m)){ if (p.startsWith('clearSay.')){ const [a, i] = p.split('.'); o[a] = o[a] || {}; o[a][i] = o[a][i] || {n: '', L: []}; } else if (get(o, p) === undefined) throw new Error(`화면 글 표에 없는 항목입니다: ${tLabel(p)}`); set(o, p, v); } return o; }
+addEventListener('resize', () => { if (isT()) document.querySelectorAll('#nums textarea').forEach(grow); });
+const $ = i => document.getElementById(i);
+const CH = ['카에데', '루시', '피오나', '록시', '레이븐', '베로니카', '안젤리카', '린', '아카네'];
+const FN = ['1c', '2c', '3c', '4c', '5c', '6c', '8c', '9c', '7c'];
+const CELL = ['메인 그림 (정면·측면·후면)', '1번 칸 · 표정', '2번 칸 · 표정', '3번 칸 · 상반신', '4번 칸 · 뒷머리', '5번 칸 · 소지품', '6번 칸 · 무기'];
+// 그림 종류: v = 게임 코드 안의 배열 이름, list = 배열 안 순서대로 [이름, 캐릭터 번호(-1 공통), 소스 파일], alpha = 투명 배경 필요, bg = 미리보기 배경
+const one = (d, f) => CH.map((n, i) => [n, i, `assets/${d}/${f(i)}.webp`]);
+const CAT = [
+  {k: 'cutin', n: '궁극기 연출', v: 'CUTIN', alpha: true, bg: 'chk', list: [['카에데 A', 0, 'assets/cutin/1c_R1.webp'], ...CH.slice(1, 8).map((n, i) => [n, i + 1, `assets/cutin/${FN[i + 1]}_R.webp`]), ['아카네 A', 8, 'assets/cutin/7c_R1.webp'], ['아카네 B', 8, 'assets/cutin/7c_R2.webp'], ['카에데 B', 0, 'assets/cutin/1c_R2.webp']]},
+  {k: 'sheet', n: '캐릭터 시트', v: 'SHEET_IMG', alpha: true, bg: 'slate', list: CH.flatMap((n, i) => CELL.map((c, j) => [`${n} · ${c}`, i, `assets/sheet/${i}_${j || 'm'}.webp`]))},
+  {k: 'over', n: '게임오버', v: 'GO_IMG', alpha: true, bg: 'chk', list: one('gameover', i => FN[i])},
+  {k: 'clear', n: '클리어·엔딩', v: 'CLEAR_IMG', list: [...one('clear', i => i), ['최종 엔딩', -1, 'assets/clear/ending.webp']]},
+  {k: 'camp', n: '클리어 캠프', v: 'CAMP_IMG', alpha: true, bg: 'slate', list: [['공통 배경', -1, 'assets/camp/bg.webp'], ...one('camp', i => i)]},
+  {k: 'open', n: '오프닝', v: 'OPENING_IMG', list: one('opening', i => i)},
+  {k: 'prof', n: '캐릭터 설정 배경', v: 'PROFILE_BG', list: one('profilebg', i => i)},
+  {k: 'ground', n: '지역 바닥', v: 'GROUND_IMG', list: ['1지역 숲', '2지역 바위', '3지역 교외', '4지역 광산', '5지역 폐허 도시', '6지역 공업'].map((n, i) => [n, -1, 'assets/ground/' + ['01_forest_edge', '02_rocky_badlands', '03_suburban_outskirts', '04_mining_outskirts', '05_ruined_city', '06_industrial_wasteland'][i] + '.webp'])},
+];
+const ITEMS = CAT.flatMap(c => c.list.map(([n, ci, p], i) => ({id: c.k + i, cat: c, i, n, ci, p})));
+let lastFile = null;   // 마지막으로 연 게임 파일: 다음에 그 폴더에서 창이 열림 (처음에는 다운로드 폴더)
+let tc = {};           // 바꾼 수치: 경로 → 값 (저장 전)
+let files = [];       // {name, handle, text, pos: {id: [시작, 끝]}, backed}
+let change = {};      // id → {b64, w, h, bytes}
+let cat = 'char', chr = 0, srcDir = null, E = null;
+
+let tt; function toast(m, c = ''){ const t = $('toast'); t.textContent = m; t.className = 'on ' + c; clearTimeout(tt); tt = setTimeout(() => t.className = '', c === 'bad' ? 7000 : 3500); }
+const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB';
+const b64len = s => Math.floor(s.length * 3 / 4) - (s.endsWith('==') ? 2 : s.endsWith('=') ? 1 : 0);
+const url = b => 'data:image/webp;base64,' + b;
+
+// ---------- 게임 파일 읽기: 배열 이름을 찾아 그 뒤의 그림 문자열을 순서대로 짚음 ----------
+function locate(text){
+  const pos = {}, miss = [];
+  for (const c of CAT){
+    const m = new RegExp('\\b' + c.v + '\\s*=\\s*\\[').exec(text); if (!m){ miss.push(c.n); continue; }
+    const re = /(["'`])((?:data:image\/webp;base64,)?)(UklGR[A-Za-z0-9+\/=]+)\1/g; re.lastIndex = m.index + m[0].length; let last = re.lastIndex, ok = true; const got = [];
+    for (let i = 0; i < c.list.length; i++){
+      const r = re.exec(text); if (!r || r.index - last > 60 || text.slice(last, r.index).includes('];')){ ok = false; break; }   // 배열이 일찍 끝나거나 다른 코드가 끼어 있으면 형식이 다른 파일
+      const s = r.index + 1 + r[2].length; got.push([s, s + r[3].length]); last = re.lastIndex;
+    }
+    if (ok) got.forEach((g, i) => pos[c.k + i] = g); else miss.push(c.n);
+  }
+  return {pos, miss};
+}
+async function addFiles(list){   // [{file, handle}]
+  const out = [], bad = []; let missing = new Set();
+  for (const {file, handle} of list){ const text = await file.text(), r = locate(text); const tn = tuneOf(text); if (!Object.keys(r.pos).length && !tn){ bad.push(file.name); continue; } r.miss.forEach(x => missing.add(x)); out.push({name: file.name, handle, text, pos: r.pos, tune: tn, texts: textsOf(text), extra: extraOf(text), local: localOf(text), backed: false, mt: file.lastModified, ver: (/\bv\s*:\s*["'](\d+\.\d+\.\d+)["']/.exec(text) || [])[1] || ''}); }
+  if (bad.length) toast(`게임 파일이 아닌 것 같습니다: ${bad.join(', ')}`, 'bad');
+  if (!out.length) return;
+  files = out; $('intro').hidden = true; if (!files[0].tune && NCAT.some(c => c.k === cat) || !files[0].texts && isT()) cat = 'cutin'; if (files[0].texts) for (const k of Object.keys(xc)) if (same(T0(k), xc[k])) delete xc[k]; if (files[0].tune) for (const k of Object.keys(tc)) if (get(files[0].tune, k) === tc[k]) delete tc[k]; render();
+  if (!files[0].tune) toast('이 파일은 35버전 이전 형식이라 그림만 바꿀 수 있습니다. 전투 수치는 36버전부터 됩니다.');
+  if (missing.size) toast(`이 파일에서 찾지 못한 종류는 목록에서 뺐습니다: ${[...missing].join(', ')}`, 'bad');
+}
+async function openGame(){
+  if (pend() && !confirm('저장하지 않은 변경이 있습니다. 새로 여는 파일에 이어서 적용할까요?\n취소를 누르면 파일을 열지 않습니다.')) return;
+  if (!window.showOpenFilePicker){ $('fg').click(); return; }
+  try { const hs = await pickAt(o => showOpenFilePicker(o), {id: 'ashGame', multiple: true, types: [{description: '게임 파일', accept: {'text/html': ['.html', '.htm']}}]}); await addFiles(await Promise.all(hs.map(async h => ({file: await h.getFile(), handle: h})))); keepLast(hs[0]); }
+  catch (e){ if (e.name !== 'AbortError') toast('파일을 열지 못했습니다: ' + e.message, 'bad'); }
+}
+const has = it => files.length && (it.ex || files[0].pos[it.id]);
+const orig = it => { if (it.ex){ const x = exFile().find(q => q.id === it.id); return x ? x.b : orig(gList(gOf(it)).find(q => !q.ex)); } const f = files[0], p = f.pos[it.id]; return f.text.slice(p[0], p[1]); };
+const now = it => change[it.id] ? change[it.id].b64 : orig(it);
+
+// ---------- 목록 ----------
+function render(){
+  $('files').innerHTML = ''; if (files.length){ files.forEach((f, i) => { if (i) $('files').append(', '); const b = document.createElement('b'); b.textContent = f.name; $('files').append(b, f.ver ? ` (${f.ver})` : ''); }); } else $('files').textContent = '아직 연 파일이 없습니다';
+  heads();
+  const nav = $('nav'); nav.innerHTML = ''; navNum(nav); navText(nav); nav.insertAdjacentHTML('beforeend', '<hr><h4>그림</h4>');
+  for (const c of CAT){ const b = document.createElement('button'), its = allIt().filter(x => x.cat === c), ch = its.filter(x => change[x.id] && !x.isNew).length + (isGal(c) ? exN(c.k) : 0) + (c.k === 'clear' ? soloN() + sayN() : 0), all = files.length ? its.filter(has).length : its.length; b.className = c.k === cat ? 'on' : ''; b.innerHTML = `<span>${c.n}</span><small class="${ch ? 'ch' : ''}">${ch ? ch + ' / ' : ''}${all}</small>`; b.dataset.ic = c.k; b.disabled = files.length > 0 && !all; b.onclick = () => { cat = c.k; render(); document.querySelector('main').scrollTop = 0; }; nav.append(b); }
+  nav.insertAdjacentHTML('beforeend', `<hr><label for="who">캐릭터</label><select id="who"><option value="-2">모두 보기</option>${CH.map((x, i) => `<option value="${i}" ${i === chr ? 'selected' : ''}>${x}</option>`).join('')}</select>`);
+  $('who').onchange = e => { chr = +e.target.value; render(); };
+  const g = $('grid'); g.innerHTML = ''; $('nums').innerHTML = ''; $('bar').hidden = true; $('hint').hidden = true; if (!files.length) return; if (NCAT.some(x => x.k === cat) || isT()){ renderNum(); return; }
+  bad = {}; const c = CAT.find(x => x.k === cat), its = ITEMS.filter(x => x.cat === c && has(x) && (chr === -2 || x.ci === chr || x.id === 'camp0' || c.list.every(q => q[1] === -1)));
+  $('hint').hidden = false; $('hint').textContent = (c.alpha ? '투명 배경이 필요한 그림입니다. 배경을 지운 PNG를 넣어 주세요.' : '화면을 꽉 채우는 그림입니다. 틀에 맞춰 잘라서 넣습니다.') + (c.k === 'ground' ? ' 바닥은 이어 붙여 깔리므로 가장자리가 이어지는 그림이어야 합니다.' : '');
+  if (c.k === 'camp') $('hint').textContent = '스테이지 클리어 캠프 화면의 배경과 캐릭터입니다. 캐릭터는 통나무까지 그려진 투명 배경 원본(1344×756, 오른쪽을 보는 자세)을 넣으면 크기, 밤 톤, 그림자를 맞춰 줍니다. 오른쪽 자리는 게임이 좌우로 뒤집어 씁니다. 원본에 모닥불이나 바닥 그림자가 있으면 먼저 지워 주세요.';
+  if (c.k === 'clear'){ const on = files[0].tune && files[0].tune.clearSolo; $('hint').textContent += on ? ' 출현 비율은 스테이지를 클리어했을 때 단독 그림이 나올 확률이고, 나머지는 캠프 화면입니다. 그림을 더하면 단독 그림이 나올 때 그림별 확률에 따라 한 장이 나옵니다. 그림마다 누를 때 나올 대사를 적을 수 있습니다. 두 명이 출전하면 클리어할 때 필드에 있던 캐릭터의 값을 씁니다.' : ' 출현 비율은 0.36.02 버전 게임 파일부터 고칠 수 있습니다.'; if (on) soloAll(); } if (isGal(c)){ if (c.k === 'cutin') $('hint').textContent += files[0].extra ? ' 새 그림을 더하면 궁극기를 쓸 때마다 확률에 따라 한 장이 나옵니다.' : ' 새 그림 더하기는 0.36.02 버전 게임 파일부터 됩니다.'; renderGal(c, g); return; }
+  for (const it of its){
+    const b = document.createElement('button'), ch = change[it.id]; b.className = 'card' + (ch ? ' ch' : '');
+    b.innerHTML = `<span class="pic ${c.bg || 'dark'}"><img alt="" loading="lazy"></span><span class="t"><b></b><span></span></span>`;
+    const im = b.querySelector('img'); im.src = url(now(it)); b.querySelector('b').textContent = it.n; const s = b.querySelector('.t span'); im.onload = () => s.textContent = `${ch ? '바뀜 · ' : ''}${im.naturalWidth}×${im.naturalHeight} · ${kb(b64len(now(it)))}`;
+    b.onclick = () => edit(it); dropOn(b, f => edit(it, f)); g.append(b);
+  }
+}
+function dropOn(el, fn){
+  el.addEventListener('dragover', e => { e.preventDefault(); e.stopPropagation(); el.classList.add('over'); });
+  el.addEventListener('dragleave', () => el.classList.remove('over'));
+  el.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); el.classList.remove('over'); const f = [...e.dataTransfer.files].find(x => x.type.startsWith('image/')); if (f) fn(f); else toast('그림 파일(PNG, JPG, WebP)을 놓아 주세요', 'bad'); });
+}
+
+// ---------- 그림 편집 ----------
+const seg = (id, a, v) => document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle('on', b.dataset[a] === String(v)));
+function setBg(b){ for (const s of ['curS', 'newS']) $(s).className = 'stage ' + b; seg('bgs', 'b', b); }
+async function edit(it, file){
+  const im = new Image(); im.src = url(now(it)); await im.decode();
+  E = {it, cw: im.naturalWidth, ch: im.naturalHeight, src: null, bmp: null, flip: false, res: 1, q: 31.5, frame: it.cat.alpha ? 'free' : 'same', z: 1, x: 0, y: 0, w: im.naturalWidth, h: im.naturalHeight, tok: 0};
+  $('edT').textContent = `${it.cat.n} · ${it.fresh ? `${CH[it.ci]} 새 그림` : itName(it)}`; $('apply').textContent = it.fresh ? '이 그림 더하기' : '이 그림으로 바꾸기'; $('softF').hidden = !(it.cat.k === 'clear' && it.ci >= 0); $('soft').checked = true; $('cur').src = im.src; $('curH').textContent = it.fresh ? '크기 기준 (지금 있는 그림)' : it.isNew ? '더한 그림 (저장 전)' : change[it.id] ? '지금 그림 (바꾼 그림, 저장 전)' : '지금 그림'; $('curM').textContent = `${E.cw}×${E.ch} · ${kb(b64len(now(it)))}`;
+  $('newM').textContent = ''; $('cv').hidden = true; $('drop').hidden = false; $('again').hidden = true; $('apply').disabled = true; $('undo').hidden = !change[it.id]; $('warn').textContent = '';
+  $('bgF').hidden = !it.cat.alpha; $('key').checked = false; $('keyO').hidden = true; $("trim").checked = !!it.cat.alpha && it.cat.k !== "over"; $('tol').value = 40;
+  setBg(it.cat.bg || 'dark'); seg('frame', 'f', E.frame); seg('res', 'r', 1); seg("ql", "q", 31.5); ctlOn(false); await campOpen(it);
+  if (!$('ed').open) $('ed').showModal(); if (file) load(file);
+}
+const ctlOn = v => { for (const e of $('ctl').querySelectorAll('fieldset button,fieldset input,#zoom')) e.disabled = !v; };
+async function load(file){
+  if (!E) return; let b; try { b = await createImageBitmap(file); } catch (e){ toast('열 수 없는 그림 파일입니다', 'bad'); return; }
+  E.bmp = b; E.flip = false; $('drop').hidden = true; $('cv').hidden = false; $('again').hidden = false; ctlOn(true); prep(true);
+}
+// 원본 → (배경 지우기 · 여백 자르기) → E.src 캔버스
+function prep(reset){
+  const b = E.bmp, c = document.createElement('canvas'); let k = Math.min(1, 3000 / Math.max(b.width, b.height)); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k);
+  const x = c.getContext('2d', {willReadFrequently: true}); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, c.width, c.height); let out = c; const W = c.width, H = c.height; let warn = '';
+  if (isCh(E.it) && $('cMark').checked && Math.abs(W / H - 16 / 9) < .02) x.clearRect(W * .856, H * .741, W, H * .198);
+  if (E.it.cat.alpha && !isBg(E.it)|| isBg(E.it) && $('key').checked){
+    const d = x.getImageData(0, 0, W, H), a = d.data; let clear = 0; for (let i = 3; i < a.length; i += 4) if (a[i] < 20) clear++;
+    if ($('key').checked){ keyOut(a, W, H, +$('tol').value); x.putImageData(d, 0, 0); } else if (clear < W * H * .02) warn = '배경이 투명하지 않은 그림입니다. 게임에서 네모난 배경이 그대로 보입니다. 배경을 지운 PNG를 쓰거나 "단색 배경 지우기"를 켜 보세요.';
+    if ($('trim').checked){ let x0 = W, y0 = H, x1 = -1, y1 = -1; for (let q = 0; q < H; q++) for (let p = 0; p < W; p++) if (a[(q * W + p) * 4 + 3] > 16){ if (p < x0) x0 = p; if (p > x1) x1 = p; if (q < y0) y0 = q; if (q > y1) y1 = q; }
+      if (x1 >= x0 && (x0 || y0 || x1 < W - 1 || y1 < H - 1)){ out = document.createElement('canvas'); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1; out.getContext('2d').drawImage(c, -x0, -y0); } }
+  }
+  E.src = out; E.warn = warn; if (reset || E.frame === 'free' && !isCh(E.it)) fit(); else draw();
+}
+// 네 모서리 색을 배경색으로 보고, 가장자리와 이어진 비슷한 색만 지움 (그림 안쪽의 같은 색은 남김)
+function keyOut(a, W, H, tol){
+  const s = [0, W - 1, (H - 1) * W, H * W - 1].map(i => [a[i * 4], a[i * 4 + 1], a[i * 4 + 2]]), md = j => s.map(v => v[j]).sort((p, q) => p - q).slice(1, 3).reduce((p, q) => p + q) / 2, R = md(0), G = md(1), B = md(2);
+  const dist = i => Math.hypot(a[i * 4] - R, a[i * 4 + 1] - G, a[i * 4 + 2] - B), seen = new Uint8Array(W * H), st = new Int32Array(W * H); let n = 0; const T = tol * 1.6;
+  const add = i => { if (!seen[i] && dist(i) < T){ seen[i] = 1; st[n++] = i; } };
+  for (let p = 0; p < W; p++){ add(p); add((H - 1) * W + p); } for (let q = 0; q < H; q++){ add(q * W); add(q * W + W - 1); }
+  while (n){ const i = st[--n], p = i % W; if (dist(i) >= tol) continue; if (p) add(i - 1); if (p < W - 1) add(i + 1); if (i >= W) add(i - W); if (i < W * (H - 1)) add(i + W); }
+  for (let i = 0; i < W * H; i++) if (seen[i]){ const k = Math.min(1, Math.max(0, (dist(i) - tol) / (T - tol))), o = i * 4; if (k > .02){ a[o] = Math.min(255, Math.max(0, (a[o] - R * (1 - k)) / k)); a[o + 1] = Math.min(255, Math.max(0, (a[o + 1] - G * (1 - k)) / k)); a[o + 2] = Math.min(255, Math.max(0, (a[o + 2] - B * (1 - k)) / k)); } a[o + 3] = Math.round(a[o + 3] * k); }
+}
+// 틀 크기: 지금과 같게 = 지금 가로×세로, 새 그림 비율 = 높이만 같게(메인·연출·게임오버) / 칸 그림은 지금 틀 안에 들어가는 크기
+function fit(mode){
+  if (isCh(E.it)){ campHome(); return; }
+  const s = E.src;
+  if (E.frame === 'free'){ const k = E.it.cat.k === 'sheet' && E.it.i % 7 ? Math.min(E.cw / s.width, E.ch / s.height) : Math.min(E.ch / s.height, E.ch * 2 / s.width); E.w = Math.max(8, Math.round(s.width * k)); E.h = Math.max(8, Math.round(s.height * k)); }
+  else { E.w = E.cw; E.h = E.ch; }
+  E.min = mode === 'contain' ? Math.min(E.w / s.width, E.h / s.height) : Math.max(E.w / s.width, E.h / s.height); E.z = E.min; E.x = E.w / 2; E.y = E.h / 2; draw();
+}
+function paint(c, r){ const x = c.getContext('2d', {willReadFrequently: true}); c.width = Math.round(E.w * r); c.height = Math.round(E.h * r); x.imageSmoothingQuality = 'high';
+  let s = E.src, w = s.width * E.z * r, h = s.height * E.z * r;   // 크게 줄일 때는 절반씩 줄여 선명하게
+  while (s.width > w * 2.2 && s.width > 64){ const t = document.createElement('canvas'); t.width = Math.ceil(s.width / 2); t.height = Math.ceil(s.height / 2); const y = t.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(s, 0, 0, t.width, t.height); s = t; }
+  x.save(); x.translate(E.x * r, E.y * r); if (E.flip) x.scale(-1, 1); x.drawImage(s, -w / 2, -h / 2, w, h); x.restore(); return c; }
+let et; function draw(){
+  if (isCh(E.it)) campScene(); else { paint($('cv'), Math.max(1, Math.min(2, 520 / E.h))); if (isBg(E.it)) campOver(); if (softOn(E.it)) soften($('cv')); } $('zoomV').textContent = Math.round(E.z / E.min * 100) + '%'; $('zoom').value = Math.round(Math.log2(E.z / E.min) * 50); $('tolV').textContent = $('tol').value;
+  $('apply').disabled = true; $('newM').textContent = '용량 계산 중…'; let w = E.warn || (E.camp && E.camp.w) || ''; const s = E.src;
+  if (!w && !E.it.cat.alpha){ const hw = s.width * E.z / 2, hh = s.height * E.z / 2; if (E.x - hw > .5 || E.y - hh > .5 || E.x + hw < E.w - .5 || E.y + hh < E.h - .5) w = '틀에 빈 곳이 있습니다. 빈 곳은 검게 나옵니다.'; }
+  if (!w && E.z * E.res > 1.15) w = '새 그림이 틀보다 작아서 늘려 넣습니다. 흐려 보일 수 있습니다.';
+  $('warn').textContent = w; clearTimeout(et); const tok = ++E.tok; et = setTimeout(() => encode(tok), 220);
+}
+const blobOf = (c, q) => new Promise(r => c.toBlob(r, 'image/webp', q));
+// 화질: 50부터 올려 가며 원본과의 차이(PSNR)가 기준보다 작아지는 가장 낮은 화질을 고름
+async function encode(tok){
+  const e = E, c = document.createElement('canvas'); paint(c, e.res); if (isCh(e.it)) campFx(c, e.res); const x = c.getContext('2d', {willReadFrequently: true});
+  if (!e.it.cat.alpha){ x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = 'source-over'; } if (softOn(e.it)) soften(c);
+  const A = x.getImageData(0, 0, c.width, c.height).data, t = document.createElement('canvas'); t.width = c.width; t.height = c.height; const y = t.getContext('2d', {willReadFrequently: true}); let best = null;
+  for (const q of [.5, .6, .68, .76, .84, .9, .95]){
+    const b = await blobOf(c, q); if (tok !== e.tok || E !== e) return; if (!b || b.type !== 'image/webp'){ $('newM').textContent = ''; $('warn').textContent = '이 브라우저는 WebP 저장을 지원하지 않습니다. 크롬이나 엣지에서 열어 주세요.'; return; }
+    const im = await createImageBitmap(b); y.clearRect(0, 0, t.width, t.height); y.drawImage(im, 0, 0); const D = y.getImageData(0, 0, t.width, t.height).data; let s = 0, n = 0;
+    for (let i = 0; i < A.length; i += 4){ if (!A[i + 3] && !D[i + 3]) continue; n++; for (let j = 0; j < 3; j++){ const v = (A[i + j] * A[i + 3] - D[i + j] * D[i + 3]) / 255; s += v * v; } }
+    const psnr = n ? 10 * Math.log10(65025 / Math.max(1e-6, s / (n * 3))) : 99; best = {b, q}; if (psnr >= e.q) break;
+  }
+  if (tok !== e.tok || E !== e) return; e.out = {blob: best.b, w: c.width, h: c.height}; $('newM').textContent = `${isCh(e.it) ? '저장 크기 ' : ''}${c.width}×${c.height} · ${kb(best.b.size)} (화질 ${Math.round(best.q * 100)})`; $('apply').disabled = false;
+}
+const toB64 = b => new Promise((r, j) => { const f = new FileReader(); f.onload = () => r(f.result.split(',')[1]); f.onerror = j; f.readAsDataURL(b); });
+async function apply(){ const e = E, s = await toB64(e.out.blob); if (!s.startsWith('UklGR')){ toast('그림을 변환하지 못했습니다', 'bad'); return; } change[e.it.id] = {b64: s, w: e.out.w, h: e.out.h, blob: e.out.blob}; const nt = e.it.fresh ? addPic(e.it) : ''; $('ed').close(); render(); toast(`${itName(e.it)} 그림을 ${e.it.fresh ? '더했습니다.' + nt : '바꿨습니다.'} 저장 버튼을 눌러야 게임 파일에 들어갑니다.`, 'ok'); }
+function down(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+
+// ---------- 클리어 캠프: 배경 1344×756 위에 캐릭터 칸(780×730px 그림)을 0.75배로 얹음. 게임의 css(#gc-l)와 tools/make_assets_camp.py와 같은 값 ----------
+const CAMP = {W: 780, H: 730, X: 9, Y: 114, K: .75, fx: 669, fy: 606, bg: 'camp0',
+  T: [[.77, 113.6, 61.9], [.8239, 181.7, 69], [.77, -32.6, 30.1], [.77, 199.5, -8.2], [.77, 126.4, 35.6], [.77, 106.9, 47.2], [.77, 127.7, 30.7], [.7238, 3.4, 126.8], [.77, 85.4, 51.6]]};   // 1344×756 원본을 놓는 자리: 배율 · 왼쪽 · 위
+const isCh = it => it.cat.k === 'camp' && it.ci >= 0, isBg = it => it.id === CAMP.bg;
+const mkC = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const imOf = async id => { const m = new Image(); m.src = url(now(ITEMS.find(x => x.id === id))); await m.decode(); return m; };
+async function campOpen(it){   // 편집창을 캠프용으로
+  const c = isCh(it), b = isBg(it); $('ed').querySelector('.db').classList.toggle('wide', c); $('campF').hidden = !c; $('bgN').hidden = !b;
+  for (const k of ['fCover', 'fContain']) $(k).hidden = c; $('fHome').hidden = !c; $('frame').parentNode.hidden = c || b; $('res').parentNode.hidden = c; $('trim').parentNode.hidden = c || b; $('curH').parentNode.hidden = c;
+  if (b) $('trim').checked = false; if (c){ $('trim').checked = false; $('cOld').checked = false; $('cTone').checked = $('cSh').checked = $('cMark').checked = $('cGd').checked = true; }
+  E.camp = c || b ? {im: c ? {bg: await imOf(CAMP.bg), old: await imOf(it.id)} : {a: await imOf('camp1'), b: await imOf('camp3')}} : null;
+}
+// 처음 자리: 같은 규격(16:9)의 원본은 지금 그림을 만든 자리 그대로, 이 툴에서 내려받은 칸 그림은 그대로, 그 밖에는 지금 그림과 발끝·높이를 맞춤
+function campHome(){
+  const s = E.src, sw = s.width, sh = s.height;
+  if (sw === CAMP.W && sh === CAMP.H){ E.z = E.min = 1; E.x = sw / 2; E.y = sh / 2; }
+  else if (Math.abs(sw / sh - 16 / 9) < .02){ const [k, x, y] = CAMP.T[E.it.ci]; E.z = E.min = k * 1344 / sw; E.x = x + sw * E.z / 2; E.y = y + sh * E.z / 2; }
+  else { const A = campBox(E.camp.im.old, CAMP.W, CAMP.H), B = campBox(s, sw, sh); E.z = E.min = (A[3] - A[1]) / Math.max(1, B[3] - B[1]); E.x = (A[0] + A[2]) / 2 + (sw / 2 - (B[0] + B[2]) / 2) * E.z; E.y = A[3] + (sh / 2 - B[3]) * E.z; }
+  E.w = CAMP.W; E.h = CAMP.H; draw();
+}
+function campBox(im, w, h){ const c = mkC(w, h), x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0, w, h); const a = x.getImageData(0, 0, w, h).data; let r = [w, h, 0, 0]; for (let i = 3, n = 0; i < a.length; i += 4, n++) if (a[i] > 200){ const p = n % w, q = n / w | 0; if (p < r[0]) r[0] = p; if (p > r[2]) r[2] = p; if (q < r[1]) r[1] = q; if (q > r[3]) r[3] = q; } return r[2] ? r : [0, 0, w, h]; }
+// 놓은 그림에 밤 톤·불빛과 바닥 그림자를 넣음 → 게임에 들어가는 칸 그림
+function campFx(c, r){
+  const W = c.width, H = c.height, x = c.getContext('2d', {willReadFrequently: true}), d = x.getImageData(0, 0, W, H), a = d.data; let hit = 0, cut = 0; const f = 2 * r, sh = $('cSh').checked, m = sh ? new Uint8ClampedArray(W * H * 4) : null, band = 100 * r;
+  for (let p = 0; p < W; p++){ let bot = -1; for (let q = H - 1; q >= 0; q--){ const i = (q * W + p) * 4; if (a[i + 3] < 60) continue; if (!p || !q || p === W - 1 || q === H - 1) cut++; if (bot < 0) bot = q; if (m && bot - q < band){ m[i + 3] = a[i + 3]; m[i] = 8; m[i + 1] = 6; m[i + 2] = 14; }
+    const ux = p / f + 230 - 670, uy = q / f + 320 - 648; if ((ux / 154) ** 2 + (uy / 57) ** 2 < 1) hit++; } }
+  if ($('cTone').checked) for (let q = 0; q < H; q++) for (let p = 0; p < W; p++){ const i = (q * W + p) * 4; if (!a[i + 3]) continue; const k = Math.max(0, 1 - Math.hypot(p / f + 230 - 670, q / f + 320 - 570) / 430) ** .9; a[i] *= .72 + .56 * k; a[i + 1] *= .74 + .32 * k; a[i + 2] *= .88 - .08 * k; }
+  x.putImageData(d, 0, 0);
+  if (m){ const t = mkC(W, H); t.getContext('2d').putImageData(new ImageData(m, W, H), 0, 0); x.save(); x.globalCompositeOperation = 'destination-over'; x.filter = `blur(${8 * r}px)`; x.globalAlpha = .72; x.drawImage(t, -14 * r, 8 * r); x.restore(); }
+  E.camp.w = hit > 40 * r * r ? '모닥불 돌과 겹칩니다. 바깥쪽으로 옮겨 주세요.' : cut > 4 ? '그림이 칸 밖으로 나가 잘립니다. 안쪽으로 옮기거나 줄여 주세요.' : ''; return c;
+}
+// 미리 보기: 실제 클리어 화면 (왼쪽 + 좌우 반전한 오른쪽)
+function campScene(){
+  const c = $('cv'), x = c.getContext('2d'), I = E.camp.im, lay = $('cOld').checked ? I.old : campFx(paint(mkC(1, 1), 1), 1); c.width = 1344; c.height = 756; x.imageSmoothingQuality = 'high'; x.drawImage(I.bg, 0, 0, 1344, 756);
+  const put = () => x.drawImage(lay, CAMP.X, CAMP.Y, CAMP.W * CAMP.K, CAMP.H * CAMP.K); put(); x.save(); x.translate(CAMP.fx * 2 + 1, 0); x.scale(-1, 1); put(); x.restore();
+  if ($('cGd').checked){ x.save(); x.setLineDash([12, 8]); x.lineWidth = 3; x.shadowColor = '#000'; x.shadowBlur = 4; x.strokeStyle = '#ffe08a'; x.beginPath(); x.rect(0, 0, CAMP.fx, 756); x.clip(); for (const r of [400, 480, 560, 640, 720]){ x.beginPath(); x.ellipse(CAMP.fx, CAMP.fy - 29, r, r * .33, 0, Math.PI, Math.PI * 1.45); x.stroke(); } x.restore(); }
+}
+function campOver(){ const c = $('cv'), x = c.getContext('2d'), k = c.width / 1344, I = E.camp.im, p = m => x.drawImage(m, CAMP.X * k, CAMP.Y * k, CAMP.W * CAMP.K * k, CAMP.H * CAMP.K * k); p(I.a); x.save(); x.translate((CAMP.fx * 2 + 1) * k, 0); x.scale(-1, 1); p(I.b); x.restore(); }
+// 화면 좌표 → 편집 좌표
+const evK = c => E.camp && isCh(E.it) ? 1344 / c.getBoundingClientRect().width / CAMP.K : E.w / c.getBoundingClientRect().width, evO = () => E.camp && isCh(E.it) ? [CAMP.X / CAMP.K, CAMP.Y / CAMP.K] : [0, 0];
+
+// ===================== 그림 더하기와 확률 =====================
+// 궁극기 연출 · 클리어(개인 엔딩): 캐릭터마다 그림을 더할 수 있고, 여러 장이면 확률을 나눔. 더한 그림과 확률은 게임 파일의 <script id="extra"> (소스는 extra.json + assets/extra/)
+// extra = {img: [{id, k 종류, ci, f 파일, b 그림(base64, 게임 파일에만)}], rate: {그림 id: %}}. 묶음에 확률이 하나라도 없으면 똑같이 나눔
+const GAL = ['cutin', 'clear'], isGal = c => GAL.includes(c.k), ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const extraRe = /<script type="application\/json" id="extra">([\s\S]*?)<\/script>/;
+function extraOf(text){ const m = extraRe.exec(text); if (!m) return null; try { const e = JSON.parse(m[1]); return {img: e.img || [], rate: e.rate || {}}; } catch (x){ return null; } }
+const sayN = () => Object.keys(xc).filter(p => p.startsWith('clearSay.')).length;
+let added = [], dels = {}, rc = {};   // 새로 더한 그림 · 뺀 그림(id → 정보) · 바꾼 확률(묶음 → {id: %} 또는 null = 똑같이)
+const exIt = x => ({id: x.id, cat: CAT.find(c => c.k === x.k), ci: x.ci, n: CH[x.ci], p: x.f, ex: true, isNew: !!x.isNew});
+const exFile = () => files.length && files[0].extra ? files[0].extra.img : [], exAll = () => [...exFile().filter(x => !dels[x.id]), ...added].map(exIt);
+const itOf = id => ITEMS.find(x => x.id === id) || exAll().find(x => x.id === id), allIt = () => [...ITEMS, ...exAll()];
+const gOf = it => it.cat.k + ':' + it.ci, gParts = g => { const [k, c] = g.split(':'); return [k, +c]; };
+const gList = g => { const [k, ci] = gParts(g); return allIt().filter(x => x.cat.k === k && x.ci === ci); };
+const itName = it => { if (!isGal(it.cat) || it.ci < 0) return it.n; const l = gList(gOf(it)); return CH[it.ci] + (l.length > 1 ? ' ' + (ABC[l.findIndex(x => x.id === it.id)] || '') : ''); };
+const gLabel = g => { const [k, ci] = gParts(g); return `${CAT.find(c => c.k === k).n} · ${CH[ci]}`; };
+const g0 = g => { const l = gList(g), R = files[0].extra ? files[0].extra.rate : {}; return l.length > 1 && l.every(x => typeof R[x.id] === 'number') ? Object.fromEntries(l.map(x => [x.id, R[x.id]])) : null; };   // 파일에 있는 확률 (없으면 null)
+const gRate = g => g in rc ? rc[g] : g0(g), r2 = v => Math.round(v * 100) / 100;
+const gShow = g => { const l = gList(g), r = gRate(g); return Object.fromEntries(l.map(x => [x.id, r ? r[x.id] : r2(100 / l.length)])); };
+const gSum = g => Object.values(gShow(g)).reduce((a, b) => a + b, 0), gBad = g => { const r = gRate(g); return !!r && (Object.values(r).some(v => !isFinite(v) || v < 0 || v > 100) || Math.abs(gSum(g) - 100) > .06); };
+const rateBad = () => Object.keys(rc).filter(gBad);
+function gSet(g, r){ const l = gList(g), k = l.length ? l[0].cat.k : '', ch = added.some(x => gOf(exIt(x)) === g) || Object.values(dels).some(x => gOf(exIt(x)) === g), R = files[0].extra.rate, had = [...l.map(x => x.id), ...Object.keys(dels)].some(i => i in R); if (same(r, g0(g)) && !(r === null && ch && had)) delete rc[g]; else rc[g] = r; }
+const exN = k => added.filter(x => x.k === k).length + Object.values(dels).filter(x => x.k === k).length + Object.keys(rc).filter(g => gParts(g)[0] === k).length;   // 메뉴에 보일 바뀐 수 (바꾼 그림은 따로 셈)
+const navImg = k => { const c = CAT.find(x => x.k === k), l = allIt().filter(x => x.cat === c), n = l.filter(x => change[x.id] && !x.isNew).length + exN(k) + (k === 'clear' ? soloN() + sayN() : 0), m = document.querySelector(`#nav [data-ic="${k}"] small`); if (m){ m.className = n ? 'ch' : ''; m.textContent = (n ? n + ' / ' : '') + l.filter(has).length; } };
+function newPic(k, ci, f){ const id = `${k}_${ci}_${Date.now().toString(36)}`; edit({...exIt({id, k, ci, f: `assets/extra/${id}.webp`, isNew: true}), fresh: true}, f); }
+function addPic(it){   // 새 그림 편집을 마쳤을 때
+  const g = gOf(it), had = gRate(g); added.push({id: it.id, k: it.cat.k, ci: it.ci, f: it.p, isNew: true}); gSet(g, null); return had ? ' 확률은 똑같이 다시 나눴습니다.' : '';
+}
+function dropPic(it){
+  const g = gOf(it); if (it.isNew) added = added.filter(x => x.id !== it.id); else { const x = exFile().find(q => q.id === it.id); dels[it.id] = {id: x.id, k: x.k, ci: x.ci, f: x.f}; } delete change[it.id]; for (const q of ['n', 'L']) delete xc[`clearSay.${it.id}.${q}`]; gSet(g, null); render(); toast(it.isNew ? '더한 그림을 뺐습니다' : '그림을 뺐습니다. 저장 버튼을 눌러야 게임 파일에서 빠집니다.');
+}
+function renderGal(c, g){
+  const w = $('nums'), on = !!files[0].extra;
+  for (let ci = 0; ci < CH.length; ci++){
+    if (chr !== -2 && chr !== ci) continue; const G = c.k + ':' + ci, l = gList(G).filter(has); if (!l.length) continue;
+    const d = document.createElement('section'); d.className = 'sec gal'; d.dataset.g = G; d.innerHTML = '<h3><span></span><em></em><button class="eq" hidden>똑같이 나누기</button></h3><div class="gb"></div>'; d.querySelector('h3 span').textContent = CH[ci]; if (c.k === 'clear') soloHead(ci, d);
+    const rows = [], box = d.querySelector('.gb'), inp = {}, em = d.querySelector('em'), eq = d.querySelector('.eq');
+    const upd = () => { const v = gShow(G), n = l.length > 1; for (const i in inp){ if (document.activeElement !== inp[i]) inp[i].value = v[i]; } em.hidden = !n; em.textContent = `확률 합 ${r2(gSum(G))}%${gBad(G) ? ' · 합이 100%가 되어야 합니다' : gRate(G) ? '' : ' · 똑같이 나눔'}`; em.className = gBad(G) ? 'bad' : ''; eq.hidden = !n || !gRate(G); d.classList.toggle('ch', G in rc); navImg(c.k); heads(); };
+    for (const it of l){
+      const cw = document.createElement('div'); cw.className = 'cw'; cw.append(card(it, c, itName(it))); const r = document.createElement('div'); r.className = 'sr2'; cw.append(r);
+      if (l.length > 1){ r.innerHTML = '<label><span>확률</span><input class="num" type="number" min="0" max="100" step="any"><span class="u">%</span></label>'; const n = inp[it.id] = r.querySelector('input'); n.dataset.r = it.id; n.setAttribute('aria-label', `${itName(it)} 확률`); n.onwheel = () => n.blur(); n.onblur = upd;
+        n.oninput = () => { const v = gShow(G), x = n.value === '' ? NaN : +n.value; v[it.id] = x; if (l.length === 2 && x >= 0 && x <= 100) v[l.find(q => q.id !== it.id).id] = r2(100 - x); gSet(G, v); upd(); }; }   // 두 장이면 나머지는 저절로 맞춤
+      if (it.ex){ const x = document.createElement('button'); x.className = 'rm'; x.textContent = '빼기'; x.title = '더한 그림을 뺍니다'; x.onclick = () => dropPic(it); r.append(x); }
+      const say = c.k === 'clear' ? tList().filter(q => q.cat === 'tSolo' && q.p.startsWith(`clearSay.${it.id}.`)) : []; if (say.length){ const h = document.createElement('div'), s = document.createElement('div'); h.className = 'cr'; s.className = 'say'; h.append(cw, s); box.append(h); for (const q of say){ const y = textRow(q); s.append(y); rows.push(y); } } else box.append(cw); }
+    if (on){ const a = document.createElement('button'); a.className = 'plus'; a.innerHTML = '<b>+</b><span>새 그림 더하기</span><small>눌러서 고르거나 끌어다 놓기</small>'; a.onclick = () => newPic(c.k, ci); dropOn(a, f => newPic(c.k, ci, f)); box.append(a); }
+    const gone = Object.values(dels).filter(x => x.k === c.k && x.ci === ci); if (gone.length){ const u = document.createElement('div'); u.className = 'gone'; u.innerHTML = `<span>뺀 그림 ${gone.length}장 (저장 전)</span><button>다시 넣기</button>`; u.querySelector('button').onclick = () => { for (const x of gone) delete dels[x.id]; delete rc[G]; render(); }; d.append(u); }
+    eq.onclick = () => { gSet(G, null); upd(); }; w.append(d); upd(); if (rows.length) box.classList.add('wide'); rows.forEach(y => y.init());
+  }
+  const end = ITEMS.filter(x => x.cat === c && x.ci < 0 && has(x)); if (end.length && chr === -2){ const d = document.createElement('section'); d.className = 'sec gal'; d.innerHTML = '<h3><span>최종 엔딩</span></h3><div class="gb"></div>'; for (const it of end) d.querySelector('.gb').append(card(it, c, it.n)); w.append(d); }
+}
+function card(it, c, name){
+  const b = document.createElement('button'), ch = change[it.id]; b.className = 'card' + (ch ? ' ch' : ''); b.innerHTML = `<span class="pic ${c.bg || 'dark'}"><img alt="" loading="lazy"></span><span class="t"><b></b><span></span></span>`;
+  const im = b.querySelector('img'), s = b.querySelector('.t span'); im.src = url(now(it)); b.querySelector('b').textContent = name; im.onload = () => s.textContent = `${it.isNew ? '새 그림 · ' : ch ? '바뀜 · ' : ''}${im.naturalWidth}×${im.naturalHeight} · ${kb(b64len(now(it)))}`; b.onclick = () => edit(it); dropOn(b, f => edit(it, f)); return b;
+}
+// 클리어 그림 가장자리: 지금 그림들처럼 귀퉁이를 둥글게, 가장자리를 서서히 투명하게 (tools/make_assets_clear.py와 같은 값)
+const softOn = it => it.cat.k === 'clear' && it.ci >= 0 && $('soft').checked;
+function soften(c){ const w = c.width, h = c.height, s = Math.min(w, h) / 640, m = mkC(w, h), y = m.getContext('2d'), x = c.getContext('2d'); y.filter = `blur(${11 * s}px)`; y.fillStyle = '#fff'; y.beginPath(); y.roundRect(22 * s, 22 * s, w - 44 * s, h - 44 * s, 56 * s); y.fill(); x.save(); x.globalCompositeOperation = 'destination-in'; x.drawImage(m, 0, 0); x.restore(); return c; }
+// 저장: 게임 파일의 extra 내용을 새로 만듦
+function newExtra(X){
+  const o = {img: X.img.filter(x => !dels[x.id]).map(x => change[x.id] ? {...x, b: change[x.id].b64} : x), rate: {...X.rate}}; for (const x of added) o.img.push({id: x.id, k: x.k, ci: x.ci, f: x.f, b: change[x.id].b64}); applyRate(o.rate); return o;
+}
+const applyRate = R => { for (const i in dels) delete R[i]; for (const [g, r] of Object.entries(rc)){ for (const x of gList(g)) delete R[x.id]; if (r) Object.assign(R, r); } };
+const exDirty = () => added.length || Object.keys(dels).length || Object.keys(rc).length || Object.keys(change).some(i => !ITEMS.some(x => x.id === i));
+
+// ---------- 저장 ----------
+// 단순 저장: 연 게임 파일만. 소스코드에 저장: src(tune.json · assets)를 먼저 고치고 게임 파일도 고침
+let toSrc = false;
+const nLabel = p => { if (p.startsWith('x:')) return tLabel(p.slice(2)); const i = info(p); return `${i.sec} · ${i.n}`; };
+function openSave(src){
+  const bk = Object.keys(bad), mb = mixBad(); if (bk.length){ toast(`잘못 적은 칸이 있습니다: ${nLabel(bk[0])} (${bad[bk[0]]})`, 'bad'); return; } if (mb.length){ toast(`등장 비중의 합이 100%가 아닌 스테이지가 있습니다: ${mb.join(', ')}스테이지`, 'bad'); return; }
+  if (cur0('lucy.basic.ricMin') > cur0('lucy.basic.ricMax')){ toast('루시 도탄 최소 거리가 최대 거리보다 큽니다', 'bad'); return; }
+  { const rb = rateBad(); if (rb.length){ toast(`그림 확률의 합이 100%가 아닙니다: ${rb.map(gLabel).join(', ')}`, 'bad'); return; } }
+  toSrc = src; const ids = allIt().filter(i => change[i.id]), ns = Object.keys(tc), nm = files.map(f => f.name).join(', '), L = $('svL'); L.innerHTML = '';
+  $('svT').textContent = src ? '소스코드에 저장' : '단순 저장'; $('svF').textContent = src ? `${nm}과 소스를 함께 고칩니다. 다음 빌드에도 그대로 유지됩니다.` : `${nm}만 고칩니다. 소스는 그대로라 다음 빌드에는 들어가지 않습니다.`;
+  const li = (txt, a, b) => { const l = document.createElement('li'); l.textContent = txt; if (a !== undefined){ const e = document.createElement('em'); e.textContent = ` ${a} → ${b}`; l.append(e); } L.append(l); return l; };
+  for (const p of ns){ const t = info(p).t; li(nLabel(p), withU(o0(p), t), withU(tc[p], t)); } for (const p of Object.keys(xc)) li(`글: ${tLabel(p)}`); ids.forEach(i => li(`${i.isNew ? '새 그림' : '그림'}: ${i.cat.n} · ${itName(i)}`)); for (const x of Object.values(dels)) li(`그림 빼기: ${gLabel(x.k + ':' + x.ci)}`); for (const g of Object.keys(rc)) li(`확률: ${gLabel(g)}`, '', rc[g] ? gList(g).map(x => `${itName(x).split(' ').pop()} ${rc[g][x.id]}%`).join(', ') : '똑같이 나눔');
+  if (src) for (const x of localLeft()){ const l = document.createElement('li'), lb = document.createElement('label'), c = document.createElement('input'), k = x.slice(2); c.type = 'checkbox'; c.checked = true; c.dataset.x = x; const it = itOf(k); lb.append(c, `앞서 단순 저장함: ${x[0] === 'x' ? `글 ${tLabel(k)}` : x[0] === 'n' ? `${nLabel(k)} ${withU(o0(k), info(k).t)}` : x[0] === 'd' ? '그림 빼기' : x[0] === 'r' ? `확률 ${gLabel(k)}` : `그림 ${it.cat.n} · ${itName(it)}`}`); l.className = 'old'; l.append(lb); L.append(l); }
+  const w = []; if (files.some(f => !f.handle)) w.push('이 브라우저에서는 파일을 바로 고칠 수 없어, 바뀐 게임 파일을 새로 내려받습니다.');
+  for (const f of files){ const m = ids.filter(i => i.ex ? !f.extra : !f.pos[i.id]); if (m.length) w.push(`${f.name}에는 없는 그림이라 건너뜁니다: ${m.map(i => itName(i)).join(', ')}`); if (ns.length && !f.tune) w.push(`${f.name}은 전투 수치 표가 없는 이전 버전이라 수치는 건너뜁니다.`); if (Object.keys(xc).length && !f.texts) w.push(`${f.name}은 화면 글 표가 없는 이전 버전이라 글은 건너뜁니다.`); }
+  if (src && !window.showDirectoryPicker) w.push('이 브라우저에서는 소스에 저장할 수 없습니다. 크롬이나 엣지에서 열어 주세요.');
+  $('svW').textContent = w.join(' '); $('srcR').hidden = !src; $('svGo').disabled = src && !window.showDirectoryPicker; $('svGo').textContent = src ? '소스코드에 저장' : '단순 저장'; srcUi(); $('sv').showModal();
+}
+const cur0 = p => files[0].tune ? cur(p) : 0;
+function srcUi(){ $('srcB').textContent = srcDir ? 'src 폴더 다시 고르기' : 'src 폴더 고르기'; $('srcN').textContent = srcDir ? `선택됨: ${srcDir.name}` : '2drpg 안의 src 폴더를 골라 주세요'; }
+// 고른 src 폴더는 이 브라우저에 기억해 다음에 다시 고르지 않게 함
+const idb = f => new Promise((r, j) => { const q = indexedDB.open('ops', 1); q.onupgradeneeded = () => q.result.createObjectStore('h'); q.onerror = j; q.onsuccess = () => { try { const s = q.result.transaction('h', 'readwrite').objectStore('h'), x = f(s); x.onsuccess = () => r(x.result); x.onerror = j; } catch (e){ j(e); } }; });
+async function loadSrc(){ try { const d = await idb(s => s.get('src')); if (d && !srcDir) srcDir = d; } catch (e){} try { lastFile = lastFile || await idb(s => s.get('last')) || null; } catch (e){} }
+async function keepLast(h){ lastFile = h; try { await idb(s => s.put(h, 'last')); } catch (e){} }
+// 브라우저는 툴 자신의 폴더를 알 수 없어, 마지막으로 연 파일의 폴더 → 없으면 다운로드 폴더에서 창을 엶
+async function pickAt(fn, o){ if (lastFile) try { return await fn({...o, startIn: lastFile}); } catch (e){ if (e.name === 'AbortError') throw e; lastFile = null; } return fn({...o, startIn: 'downloads'}); }
+async function pickSrc(){ try { let d = await pickAt(o => showDirectoryPicker(o), {id: 'ashSrc', mode: 'readwrite'}); try { await d.getFileHandle('build.py'); } catch (e){ try { d = await d.getDirectoryHandle('src'); await d.getFileHandle('build.py'); } catch (e2){ toast('게임 소스 폴더가 아닙니다. 2drpg 안의 src 폴더를 골라 주세요.', 'bad'); return; } } srcDir = d; try { await idb(s => s.put(d, 'src')); } catch (e){} srcUi(); } catch (e){ if (e.name !== 'AbortError') toast('폴더를 열지 못했습니다: ' + e.message, 'bad'); } }
+async function write(h, data){ const w = await h.createWritable(); try { await w.write(data); await w.close(); } catch (e){ try { await w.abort(); } catch (_){} throw e; } }
+function applyNum(tn, m){ const o = JSON.parse(JSON.stringify(tn)); for (const [p, v] of Object.entries(m)) if (p.startsWith('mobMix.') && !v){ const k = p.split('.'); if (k[2] in o.mobMix[k[1]]) o.mobMix[k[1]][k[2]] = 0; } else { if (!p.startsWith('mobMix.') && get(o, p) === undefined) throw new Error(`수치 표에 없는 항목입니다: ${nLabel(p)}`); set(o, p, v); } return o; }
+function patched(f, local){   // 그림은 뒤에서부터 바꿔야 앞쪽 위치가 밀리지 않음
+  let out = [], end = f.text.length; for (const [id, p] of Object.entries(f.pos).filter(([id]) => change[id]).sort((a, b) => b[1][0] - a[1][0])){ out.unshift(change[id].b64, f.text.slice(p[1], end)); end = p[0]; } let t = f.text.slice(0, end) + out.join('');
+  if (f.tune && Object.keys(tc).length){ const m = tuneRe.exec(t), s = m.index + m[0].indexOf('>') + 1; t = t.slice(0, s) + '\n' + JSON.stringify(applyNum(f.tune, tc), null, 1) + '\n' + t.slice(s + m[1].length); }
+  if (f.texts && Object.keys(xc).length){ const m = textRe.exec(t), s = m.index + m[0].indexOf('>') + 1; t = t.slice(0, s) + '\n' + JSON.stringify(applyText(f.texts, xc), null, 1).replace(/</g, '\\u003c') + '\n' + t.slice(s + m[1].length); }
+  if (f.extra && exDirty()){ const m = extraRe.exec(t), s = m.index + m[0].indexOf('>') + 1; t = t.slice(0, s) + '\n' + JSON.stringify(newExtra(f.extra)) + '\n' + t.slice(s + m[1].length); }
+  const lm = localRe.exec(t.slice(-60000)); if (lm) t = t.slice(0, t.length - lm[0].length); return local.length ? t + '\n<!--ops-local:' + JSON.stringify(local) + '-->' : t;
+}
+async function save(){
+  const src = toSrc; if (src && !srcDir){ await pickSrc(); if (!srcDir) return; }
+  $('svGo').disabled = true; const lab = $('svGo').textContent; $('svGo').textContent = '저장 중…'; const ids = Object.keys(change), ns = Object.keys(tc), olds = src ? [...document.querySelectorAll('#svL input:checked')].map(c => c.dataset.x) : [];
+  const keys = [...ids.map(i => 'i:' + i), ...ns.map(p => 'n:' + p), ...Object.keys(xc).map(p => 'x:' + p), ...Object.keys(dels).map(i => 'd:' + i), ...Object.keys(rc).map(g => 'r:' + g)]; let srcDone = false;
+  try {
+    const st = new Date(), pd = n => String(n).padStart(2, '0'), stamp = `${st.getFullYear()}${pd(st.getMonth() + 1)}${pd(st.getDate())}_${pd(st.getHours())}${pd(st.getMinutes())}`;
+    if (src && srcDir.requestPermission && await srcDir.requestPermission({mode: 'readwrite'}) !== 'granted') throw new Error('src 폴더에 쓸 수 있는 권한이 없습니다');
+    for (const f of files){ if (!f.handle) continue; if (f.handle.requestPermission && await f.handle.requestPermission({mode: 'readwrite'}) !== 'granted') throw new Error(`${f.name}에 쓸 수 있는 권한이 없습니다`);
+      const c = await f.handle.getFile(); if (c.lastModified !== f.mt) throw new Error(`${f.name}이 여는 동안 다른 곳에서 바뀌었습니다. 게임 파일 열기로 다시 연 뒤 저장해 주세요 (바꾼 내용은 남아 있습니다)`); }
+    // 1) 게임 파일 내용을 미리 만들어 확인
+    const plan = files.map(f => {
+      const has = x => x[0] === 'x' ? f.texts : x[0] === 'd' || x[0] === 'r' ? f.extra : x[0] === 'i' ? f.pos[x.slice(2)] || f.extra && !ITEMS.some(q => q.id === x.slice(2)) : f.tune, local = src ? f.local.filter(x => !keys.includes(x) && !olds.includes(x) && !(x[0] === 'i' && dels[x.slice(2)])) : [...new Set([...f.local.filter(x => !(x[0] === 'i' && dels[x.slice(2)])), ...keys.filter(has)])], t = patched(f, local), r = locate(t), tn = tuneOf(t), xt = textsOf(t), et = extraOf(t);
+      if (ids.some(id => f.pos[id] && (!r.pos[id] || t.slice(...r.pos[id]) !== change[id].b64)) || Object.keys(r.pos).length !== Object.keys(f.pos).length || (f.tune && ns.some(p => (get(tn, p) ?? 0) !== tc[p])) || (f.tune && !tn) || (f.texts && (!xt || Object.keys(xc).some(p => !same(get(xt, p), xc[p]))))) throw new Error(`${f.name}: 바꾼 결과가 올바르지 않아 저장하지 않았습니다`); if (f.extra && (!et || !same(et, exDirty() ? newExtra(f.extra) : f.extra))) throw new Error(`${f.name}: 더한 그림을 넣은 결과가 올바르지 않아 저장하지 않았습니다`); return {f, t, r, tn, xt, et, local}; });
+    // 2) 소스: 바꾼 항목만 고침 (소스의 다른 값은 그대로)
+    if (src){
+      const nums = {...Object.fromEntries(olds.filter(x => x[0] === 'n').map(x => [x.slice(2), o0(x.slice(2))])), ...tc}, imgs = [...olds.filter(x => x[0] === 'i').map(x => x.slice(2)), ...ids], log = {time: st.toISOString(), images: [], tune: []}, txs = {...Object.fromEntries(olds.filter(x => x[0] === 'x').map(x => [x.slice(2), T0(x.slice(2))])), ...xc};
+      if (Object.keys(txs).length){ let h, s; try { h = await srcDir.getFileHandle('text.json'); s = JSON.parse(await (await h.getFile()).text()); } catch (e){ throw new Error('src 폴더의 text.json을 읽지 못했습니다'); } log.text = Object.entries(txs).map(([p, v]) => ({path: p, name: tLabel(p), from: get(s, p), to: v})); const txt = JSON.stringify(applyText(s, txs), null, 2); await write(h, txt); if (await (await h.getFile()).text() !== txt) throw new Error('text.json에 저장한 내용이 다릅니다'); }
+      if (Object.keys(nums).length){ let h, s; try { h = await srcDir.getFileHandle('tune.json'); s = JSON.parse(await (await h.getFile()).text()); } catch (e){ throw new Error('src 폴더의 tune.json을 읽지 못했습니다'); } for (const [p, v] of Object.entries(nums)) log.tune.push({path: p, name: nLabel(p), from: get(s, p) ?? 0, to: v}); const o = applyNum(s, nums), txt = JSON.stringify(o, null, 2); await write(h, txt); if (await (await h.getFile()).text() !== txt) throw new Error('tune.json에 저장한 내용이 다릅니다'); }
+      for (const id of imgs){ const it = itOf(id), ps = it.p.split('/'); let d = srcDir; for (const p of ps.slice(0, -1)) d = await d.getDirectoryHandle(p, {create: true}); await write(await d.getFileHandle(ps[ps.length - 1], {create: true}), change[id] ? change[id].blob : await (await fetch(url(orig(it)))).blob()); log.images.push(it.p); }
+      const od = olds.filter(x => x[0] === 'd').map(x => x.slice(2)), rg = [...new Set([...olds.filter(x => x[0] === 'r').map(x => x.slice(2)), ...Object.keys(rc)])], exI = imgs.map(itOf).filter(x => x.ex);
+      if (exI.length || od.length || rg.length || Object.keys(dels).length){ let s = {img: [], rate: {}}; try { s = JSON.parse(await (await (await srcDir.getFileHandle('extra.json')).getFile()).text()); } catch (e){ if (e.name !== 'NotFoundError') throw new Error('src 폴더의 extra.json을 읽지 못했습니다'); }
+        const gone = [...od, ...Object.keys(dels)]; for (const it of exI) if (!s.img.some(x => x.id === it.id)) s.img.push({id: it.id, k: it.cat.k, ci: it.ci, f: it.p});
+        for (const id of gone){ const x = s.img.find(q => q.id === id); s.img = s.img.filter(q => q.id !== id); delete s.rate[id]; if (x) try { const ps = x.f.split('/'); let d = srcDir; for (const p of ps.slice(0, -1)) d = await d.getDirectoryHandle(p); await d.removeEntry(ps[ps.length - 1]); } catch (e){} }
+        for (const g of rg){ const r = gRate(g); for (const x of gList(g)) delete s.rate[x.id]; if (r) Object.assign(s.rate, r); } log.extra = {remove: gone, rate: rg}; const txt = JSON.stringify(s, null, 2), h = await srcDir.getFileHandle('extra.json', {create: true}); await write(h, txt); if (await (await h.getFile()).text() !== txt) throw new Error('extra.json에 저장한 내용이 다릅니다'); }
+      let old = []; try { old = JSON.parse(await (await (await srcDir.getFileHandle('ops_changes.json')).getFile()).text()); } catch (e){} old.push(log); await write(await srcDir.getFileHandle('ops_changes.json', {create: true}), JSON.stringify(old, null, 1)); srcDone = true;
+    }
+    // 3) 게임 파일
+    for (const {f, t, r, tn, xt, et, local} of plan){
+      if ($('bk').checked && !f.backed && f.handle){ down(new Blob([f.text], {type: 'text/html'}), f.name.replace(/\.html?$/i, '') + `_백업_${stamp}.html`); f.backed = true; }
+      if (f.handle){ await write(f.handle, t); const g = await f.handle.getFile(); if (await g.text() !== t) throw new Error(`${f.name}: 저장한 내용이 다릅니다. 백업 파일로 되돌려 주세요`); f.mt = g.lastModified; } else down(new Blob([t], {type: 'text/html'}), f.name);
+      f.text = t; f.pos = r.pos; f.tune = tn; f.texts = xt; f.extra = et; f.local = local;
+    }
+    change = {}; tc = {}; xc = {}; added = []; dels = {}; rc = {}; $('sv').close(); render(); const N = keys.length + olds.length; toast(src ? `${N}개를 게임 파일과 소스에 저장했습니다. 다음 빌드에도 유지됩니다.` : `${N}개를 게임 파일에 저장했습니다. 게임을 새로 고침하면 보입니다.`, 'ok');
+  } catch (e){ toast(e.name === 'AbortError' ? '저장을 취소했습니다' : (srcDone ? '소스에는 저장했지만 게임 파일은 저장하지 못했습니다: ' : '저장하지 못했습니다: ') + e.message, 'bad'); }
+  $('svGo').disabled = false; $('svGo').textContent = lab;
+}
+
+// ---------- 연결 ----------
+$('open').onclick = openGame; $('fg').onchange = e => { const l = [...e.target.files].map(file => ({file, handle: null})); e.target.value = ''; if (l.length) addFiles(l); };
+$('save').onclick = () => openSave(false); $('save2').onclick = () => openSave(true); $('q').oninput = renderNum; $('onlyC').onchange = renderNum; $('resetN').onclick = resetView; $('svX').onclick = () => $('sv').close(); $('svGo').onclick = save; $('srcB').onclick = pickSrc;
+$('edX').onclick = () => $('ed').close(); $('ed').addEventListener('close', () => { clearTimeout(et); E = null; });
+$('pick').onclick = $('again').onclick = () => $('fi').click(); $('fi').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) load(f); };
+dropOn($('drop'), load); dropOn($('newS'), load);
+document.querySelectorAll('#bgs button').forEach(b => b.onclick = () => setBg(b.dataset.b));
+document.querySelectorAll('#frame button').forEach(b => b.onclick = () => { E.frame = b.dataset.f; seg('frame', 'f', E.frame); fit(); });
+document.querySelectorAll('#res button').forEach(b => b.onclick = () => { E.res = +b.dataset.r; seg('res', 'r', b.dataset.r); draw(); });
+document.querySelectorAll('#ql button').forEach(b => b.onclick = () => { E.q = +b.dataset.q; seg('ql', 'q', b.dataset.q); draw(); });
+$('fCover').onclick = () => fit('cover'); $('fContain').onclick = () => fit('contain'); $('fFlip').onclick = () => { E.flip = !E.flip; draw(); };
+$('soft').onchange = () => E && E.src && draw(); $('fHome').onclick = () => fit(); $('cMark').onchange = () => prep(false); for (const q of ['cTone', 'cSh', 'cGd', 'cOld']) $(q).onchange = () => draw();
+$('zoom').oninput = e => { E.z = E.min * 2 ** (e.target.value / 50); draw(); };
+$('key').onchange = () => { $('keyO').hidden = !$('key').checked; prep(true); }; $('trim').onchange = () => prep(true); $('tol').oninput = () => { $('tolV').textContent = $('tol').value; clearTimeout($('tol').t); $('tol').t = setTimeout(() => E && prep(false), 120); };
+$('apply').onclick = apply; $('undo').onclick = () => { if (E.it.isNew){ const it = E.it; $('ed').close(); dropPic(it); return; } delete change[E.it.id]; $('ed').close(); render(); toast('바꾸기를 취소했습니다'); };
+$('dl').onclick = async () => down(await (await fetch(url(now(E.it)))).blob(), E.it.p.split('/').slice(1).join('_'));
+{ const c = $('cv'); let p = null; const k = () => evK(c);
+  c.onpointerdown = e => { p = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); }; c.onpointermove = e => { if (!p) return; E.x += (e.clientX - p[0]) * k(); E.y += (e.clientY - p[1]) * k(); p = [e.clientX, e.clientY]; draw(); }; c.onpointerup = c.onpointercancel = () => p = null;
+  c.addEventListener('wheel', e => { e.preventDefault(); const r = c.getBoundingClientRect(), o = evO(), mx = (e.clientX - r.left) * k() - o[0], my = (e.clientY - r.top) * k() - o[1], z = Math.min(E.min * 4, Math.max(E.min / 4, E.z * (e.deltaY < 0 ? 1.06 : 1 / 1.06))), q = z / E.z; E.x = mx + (E.x - mx) * q; E.y = my + (E.y - my) * q; E.z = z; draw(); }, {passive: false}); }
+addEventListener('paste', e => { if (!E) return; const f = [...e.clipboardData.files].find(x => x.type.startsWith('image/')); if (f){ e.preventDefault(); load(f); } });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', async e => { e.preventDefault(); const it = [...e.dataTransfer.items].filter(x => x.kind === 'file'); const l = await Promise.all(it.map(async x => { const file = x.getAsFile(), handle = x.getAsFileSystemHandle ? await x.getAsFileSystemHandle() : null; return {file, handle}; })); const g = l.filter(x => /\.html?$/i.test(x.file.name)); if (g.length){ addFiles(g); if (g[0].handle) keepLast(g[0].handle); } else if (l.length) toast(files.length ? '바꿀 그림 카드 위에 놓아 주세요' : '게임 파일을 먼저 열어 주세요', 'bad'); });
+addEventListener('beforeunload', e => { if (pend()) e.preventDefault(); });
+loadSrc(); render();
+</script>
+</body>
+</html>
