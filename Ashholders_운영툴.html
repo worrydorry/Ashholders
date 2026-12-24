@@ -46,6 +46,7 @@
   .warn{color:var(--ember2);font-size:13px} .warn:empty{display:none}
   #sv .in{padding:16px;display:flex;flex-direction:column;gap:12px} #sv{width:min(560px,96vw)} #sv ul{padding-left:18px;max-height:30vh;overflow:auto;color:var(--dim)} #sv .row button{flex:0 1 auto}
   #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a323d;border:1px solid #475263;border-radius:8px;padding:10px 16px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9} #toast.on{opacity:1} #toast.bad{border-color:var(--bad);color:var(--bad)} #toast.ok{border-color:var(--ok)}
+  #whoB{position:sticky;top:-12px;z-index:1;background:var(--pane);margin:-12px -8px 10px;padding:12px 8px 12px;border-bottom:1px solid var(--line)}
   nav h4{font-size:12px;color:var(--dim);font-weight:600;padding:4px 10px 6px}
   #bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px} #bar input[type=search]{flex:1;min-width:180px;max-width:360px;background:#0f1216;border:1px solid #39424f;border-radius:6px;padding:7px 10px} #bar .ck{align-items:center} #bar .ck input{margin:0}
   .sec{background:var(--pane);border:1px solid var(--line);border-radius:8px;margin-bottom:14px;overflow:hidden;max-width:860px} .sec h3{font-size:14px;padding:9px 14px;border-bottom:1px solid var(--line);background:#20262f}
@@ -62,6 +63,7 @@
   .gal{max-width:none} .gal h3{display:flex;align-items:center;gap:12px;min-height:40px} .gal h3 em{font-style:normal;font-weight:400;font-size:12px;color:var(--dim)} .gal h3 em.bad{color:var(--bad)} .gal h3 .eq{padding:2px 9px;font-size:12px} .gal.ch{border-color:var(--ember)}
   .gb{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px;padding:12px 14px} .gb .card{width:100%} .sr2{display:flex;align-items:center;gap:8px;min-height:8px;padding-top:6px} .sr2 label,.sh label{display:flex;align-items:center;gap:6px;font-size:13px} .sr2 label{flex:1} .sr2 .num,.sh .num{width:72px} .sr2 .u,.sh .u{color:var(--dim)} .sr2 .rm{padding:3px 9px;font-size:12px;margin-left:auto}
   .gb.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,470px),1fr))} .cr{display:grid;grid-template-columns:178px minmax(0,1fr);gap:12px;align-items:start} .say{border:1px solid var(--line);border-radius:8px;overflow:hidden} .say .tr{padding:7px 11px} .say .tr textarea{padding:6px 9px;line-height:1.6;font-size:14px}
+  .skh{display:flex;align-items:center;gap:9px;flex-wrap:wrap} .skh input{background:#0f1216;border:1px solid #39424f;border-radius:6px;padding:4px 10px;font:inherit;color:inherit;width:220px;max-width:100%} .skh.ch input{border-color:var(--ember)} .skh.er input{border-color:var(--bad)} .skh button{padding:2px 9px;font-size:12px} .skh em{font-style:normal;font-weight:400;font-size:12px;color:var(--ember2)} .skh em.bad{color:var(--bad)}
   .plus{min-height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:2px dashed #465163;background:none;border-radius:8px;color:var(--dim);white-space:normal} .plus b{font-size:26px;line-height:1;color:var(--ember2);font-weight:400} .plus span{color:var(--ink)} .plus small{font-size:12px} .plus:hover,.plus.over{border-color:var(--ember2)}
   .sh{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid #242a33;font-size:13px;flex-wrap:wrap} .sh .rest{color:var(--dim);font-size:12px} .sh .e{color:var(--bad);font-size:12px} .sh.ch{background:#33281f} .sh.ch .num{border-color:var(--ember)} .gone{display:flex;align-items:center;gap:10px;padding:0 14px 12px;color:var(--ember2);font-size:13px} .gone button{padding:2px 9px;font-size:12px}
   .sa{display:flex;align-items:center;gap:8px;margin-bottom:14px} .sa .num{width:76px}
@@ -110,7 +112,8 @@
       <fieldset id="bgF"><legend>배경</legend>
         <label class="ck"><input type="checkbox" id="key">단색 배경 지우기</label>
         <div id="keyO" hidden><label class="l" for="tol" style="margin-top:6px">지우는 정도 <span id="tolV"></span></label><input type="range" id="tol" min="5" max="120" value="40"></div>
-        <label class="ck"><input type="checkbox" id="trim">투명한 여백 잘라내기</label></fieldset>
+        <label class="ck"><input type="checkbox" id="trim">투명한 여백 잘라내기</label>
+        <label class="ck"><input type="checkbox" id="mark" checked>오른쪽 아래 생성 표시 지우기</label><div id="markV" style="font-size:12px;color:var(--dim)"></div></fieldset>
       <div id="bgN" hidden style="font-size:12px;color:var(--dim)">종이 바깥이 흰색인 그림이면 "단색 배경 지우기"를 켜 주세요. 모닥불 위치는 지금 그림과 같아야 캐릭터가 어긋나지 않습니다.</div>
       <fieldset id="campF" hidden><legend>캠프에 맞추기</legend>
         <label class="ck"><input type="checkbox" id="cTone" checked>밤 톤과 불빛 넣기</label>
@@ -149,7 +152,10 @@
 const CKEY = ['kaede', 'lucy', 'fiona', 'roxy', 'raven', 'veronica', 'angelica', 'rin', 'akane'];
 const SKNAME = [
   ['회전 베기', '광폭화', '돌진 베기', '검의 폭풍'], ['다이너마이트', '쌍권총 난사', '구르기', '죽음의 꽃'], ['십자베기', '왕녀의 축복', '방패돌진', '강림'], ['지면 강타', '파이프 회전', '데들리 차지', '쇠파이프 난타'], ['꿰뚫는 화살', '화약 연막탄', '후퇴 사격', '화살비'],
-  ['휘감아 던지기', '고통의 낙인', '채찍 낚아채기', '연쇄 형벌'], ['낙엽쓸기', '사신의 춤', '흡혈돌진', '수확의 시간'], ['백열각', '기합', '질풍소퇴', '천수관음'], ['수리검 던지기', '은신', '분신바꿔치기', '다중 분신술']];
+  ['휘감아 던지기', '고통의 낙인', '채찍 낚아채기', '연쇄 형벌'], ['낙엽쓸기', '사신의 춤', '흡혈돌진', '수확의 시간'], ['백열각', '기합', '질풍소퇴', '천수관음'], ['회전수리검', '은신', '분신술', '다중분신']];
+// 지금 기술 이름: 게임 파일의 화면 글(skill)에 있으면 그것, 이전 파일이면 위 이름표
+const skP = (ci, k) => `skill.${CKEY[ci]}.${k}`, hasSk = () => files.length && files[0].texts && files[0].texts.skill;
+const skNow = (ci, k) => hasSk() ? tCur(skP(ci, k)) : SKNAME[ci][['Q', 'E', 'Shift', 'R'].indexOf(k)];
 const SKG = {base: '기본 능력치', basic: '기본공격', Q: 'Q', E: 'E', Shift: 'Shift', R: 'R', entry: '교대 등장'};
 const LG = {hp: ['최대 체력', 'n1'], dmg: ['기본 공격력 (나무 무기 +0)', 'n1'], int: ['공격 간격', 'iv'], range: ['기본공격 사거리', 'px'], mag: ['탄창', 'i'], reload: ['재장전 시간', 's'], crit: ['기본 치명타 확률', 'pp'],
   half: ['부채꼴 반각 (전체 각도의 절반)', 'd'], cd: ['쿨타임', 'iv'], dur: ['지속시간', 'iv'], every: ['타격 간격', 'iv'], m: ['피해 배율', 'p'], m1: ['1타 피해 배율', 'p'], m2: ['2타 피해 배율', 'p'], R: ['반경', 'px'], w: ['판정 반폭 (전체 폭의 절반)', 'px'], move: ['이동속도 배율', 'x'], stun: ['경직 시간', 's'], push: ['밀어내는 거리', 'px'], stealth: ['은신 시간', 's'], n: ['타수', 'i'], bind: ['속박 시간', 's'], out: ['밀어내는 반경', 'px'], slow: ['감속 시간', 's'], reach: ['대상을 찾는 거리', 'px']};
@@ -167,9 +173,9 @@ const LS = {
   'veronica.basic.R': ['타격 반경', 'px'], 'veronica.basic.next': ['다음 대상을 찾는 거리', 'px', '연쇄 형벌에도 적용'], 'veronica.Q.R1': ['휘두르는 원의 반경', 'px'], 'veronica.Q.hitR': ['감긴 몬스터 주변 타격 반경', 'px'], 'veronica.Q.m1': ['휘두르기 피해 배율', 'p'], 'veronica.Q.m2': ['떨어진 자리 피해 배율', 'p'], 'veronica.Q.throw': ['던지는 거리', 'px'], 'veronica.Q.R2': ['떨어진 자리 반경', 'px'],
   'veronica.E.taken': ['낙인 대상이 받는 피해', 'p', '130% = 받는 피해 30% 증가'], 'veronica.E.n': ['처음 찍는 대상 수', 'i'], 'veronica.E.R': ['낙인이 퍼지는 반경', 'px'], 'veronica.E.hops': ['전이 횟수', 'i0'], 'veronica.E.hopR': ['전이 거리', 'px'], 'veronica.E.hopT': ['전이될 때 더해지는 시간', 's'], 'veronica.E.slow': ['낙인 대상의 이동속도', 'p'], 'veronica.E.dur': ['낙인 지속시간', 'iv'],
   'veronica.Shift.roll': ['대상이 없을 때 구르는 거리', 'px'], 'veronica.Shift.R': ['도착 타격 반경', 'px'], 'veronica.Shift.rollKb': ['구르기 끝 넉백 반경', 'px'], 'veronica.R.reach': ['첫 대상을 찾는 거리', 'px'], 'veronica.R.n': ['한 번에 이어지는 연쇄 수', 'i'], 'veronica.R.R': ['연쇄 타격 반경', 'px'], 'veronica.R.bind': ['끝난 뒤 결박 시간', 's'],
-  'angelica.basic.R2': ['2타 반경', 'px'], 'angelica.Q.pull': ['당기는 반경', 'px'], 'angelica.Q.ring': ['당겨 놓는 원의 반경', 'px'], 'angelica.Q.outer': ['베기 바깥 반경', 'px'], 'angelica.Q.inner': ['베기 안쪽 여유', 'px', '베기 안쪽 반경 = 당겨 놓는 원 − 이 값'], 'angelica.Q.m1': ['당기기 피해 배율', 'p'], 'angelica.Q.m2': ['베기 피해 배율', 'p'], 'angelica.E.spd': ['공격속도 배율', 'x1'],
+  'angelica.basic.R2': ['2타 반경', 'px'], 'angelica.Q.pull': ['당기는 반경', 'px'], 'angelica.Q.ring': ['당겨 놓는 원의 반경', 'px'], 'angelica.Q.outer': ['베기 반경', 'px'], 'angelica.Q.inner': ['베기 안쪽 여유 (0.36.03까지)', 'px'], 'angelica.Q.m1': ['당기기 피해 배율', 'p'], 'angelica.Q.m2': ['베기 피해 배율', 'p'], 'angelica.E.spd': ['공격속도 배율', 'x1'],
   'angelica.Shift.leechT': ['흡혈 시간', 's'], 'angelica.Shift.leechCap': ['흡혈 상한 (최대 체력 비율)', 'p', '수확의 시간에도 적용'], 'angelica.Shift.leech': ['흡혈 비율 (준 피해의)', 'p', '수확의 시간에도 적용'], 'angelica.R.m1': ['지속 피해 배율', 'p'], 'angelica.R.m2': ['마무리 피해 배율', 'p'], 'angelica.R.gather': ['마무리로 모으는 정면 거리', 'px'], 'angelica.R.R2': ['마무리 반경', 'px'],
-  'rin.basic.half': ['몬스터를 찾는 각도 (±)', 'd', '바라보는 방향 기준. 백열각 조준은 공통의 근접 조준 각도를 씀'], 'rin.basic.m': ['1타·2타 피해 배율 (각각)', 'p'], 'rin.basic.R': ['타격 반경', 'px'], 'rin.basic.gap': ['1타와 2타 사이 거리', 'px'], 'rin.Q.R': ['사거리', 'px'], 'rin.R.reach': ['몬스터를 찾는 반경', 'px'], 'rin.R.R': ['타격 반경', 'px'], 'rin.E.R': ['적용 반경', 'px'], 'rin.Shift.R': ['도착 피해 반경', 'px'],
+  'rin.basic.half': ['몬스터를 찾는 각도 (±)', 'd', '바라보는 방향 기준. 백열각 조준은 공통의 근접 조준 각도를 씀'], 'rin.basic.m': ['1타·2타 피해 배율 (각각)', 'p'], 'rin.basic.R': ['타격 반경', 'px'], 'rin.basic.gap': ['1타와 2타 사이 거리', 'px'], 'rin.Q.R': ['사거리', 'px'], 'rin.R.reach': ['몬스터를 찾는 반경', 'px'], 'rin.R.R': ['타격 반경', 'px'], 'rin.R.pull': ['타격마다 끌어당기는 반경', 'px'], 'rin.R.out': ['마지막 타격이 밀어내는 반경', 'px'], 'rin.R.stun': ['맞은 몬스터 경직', 's'], 'rin.E.R': ['적용 반경', 'px'], 'rin.Shift.R': ['도착 피해 반경', 'px'],
   'akane.Q.fwd': ['나가는 거리', 'px'], 'akane.Q.back': ['돌아오는 거리', 'px'], 'akane.Q.w': ['톱날 판정 반경', 'px'], 'akane.Q.m': ['피해 배율 (가는 길·오는 길 각각)', 'p'], 'akane.Q.tFwd': ['나가는 시간', 'iv'], 'akane.Q.tBack': ['돌아오는 시간', 'iv'], 'akane.E.n': ['은신 수리검 개수', 'i2', '더미와 분신의 수리검에도 적용'], 'akane.E.fan': ['은신 수리검 부채꼴 각도', 'd'], 'akane.E.range': ['은신 수리검 사거리', 'px', '더미와 분신은 이 값의 2/3'], 'akane.E.m': ['은신 수리검 피해 배율 (개당)', 'p', '더미와 분신의 수리검에도 적용'], 'akane.E.dur': ['은신 시간', 's'], 'akane.Shift.decoyT': ['더미 지속시간', 'iv'], 'akane.Shift.lure': ['더미가 끌어들이는 반경', 'px'], 'akane.R.dur': ['분신 지속시간', 'iv'],
   'common.crit': ['기본 치명타 확률', 'pp'], 'common.critMul': ['치명타 피해 배율', 'x'], 'common.move': ['기본 이동속도', 'n1'], 'common.pickup': ['획득 반경', 'px'], 'common.hpPerLv': ['레벨마다 최대 체력', 'p'], 'common.cdrMin': ['쿨타임 감소 한도 (남는 비율)', 'p1'], 'common.meleeBase': ['근접 기본 반경 (사거리에 더함)', 'px'], 'common.bulletSpeed': ['탄 속도', 'n1'], 'common.bulletR': ['탄 굵기 (반지름)', 'px'], 'common.aimMelee': ['근접 조준 각도 (±)', 'd'], 'common.aimFar': ['원거리 조준 각도 (±)', 'd'], 'common.slow': ['감속된 몬스터의 이동속도', 'p', '수확의 시간·기합·질풍소퇴·린 교대 등장'], 'common.bandage': ['붕대 회복량 (최대 체력 비율)', 'p'], 'common.hubHeal': ['거점 회복 (초당, 최대 체력 비율)', 'p'],
   'common.ultCost': ['궁극기 필요 포인트', 'n1'], 'common.shiftDist': ['Shift 이동 거리', 'px'], 'common.shiftKb': ['구르기 도착 넉백 반경', 'px'],
@@ -194,7 +200,7 @@ function set(o, p, v){ const ks = p.split('.'), l = ks.pop(); let a = o; for (co
 // 경로 하나의 이름표: {cat, sec 묶음 제목, n 이름, t 종류, note, ci 캐릭터}
 function info(p){
   const k = p.split('.'), g = k[0], ci = CKEY.indexOf(g), L = LS[p]; let r;
-  if (ci >= 0){ const si = ['Q', 'E', 'Shift', 'R'].indexOf(k[1]), sn = SKG[k[1]] + (si >= 0 ? ' ' + SKNAME[ci][si] : ''), l = L || LG[k[2]]; r = {cat: 'char', sec: `${CH[ci]} · ${sn}`, l, ci}; if (!L && k[1] === 'base' && k[2] === 'range' && ![1, 4, 5].includes(ci)) r.l = LS['kaede.base.range']; }
+  if (ci >= 0){ const si = ['Q', 'E', 'Shift', 'R'].indexOf(k[1]), sn = SKG[k[1]] + (si >= 0 ? ' ' + skNow(ci, k[1]) : ''), l = L || LG[k[2]]; r = {cat: 'char', sec: `${CH[ci]} · ${sn}`, l, ci}; if (!L && k[1] === 'base' && k[2] === 'range' && ![1, 4, 5].includes(ci)) r.l = LS['kaede.base.range']; }
   else if (g === 'common') r = {cat: 'common', sec: k[1].startsWith('cheer') ? '응원 (교체해 나갈 때)' : /ultCost|shift/.test(k[1]) ? '스킬 공통' : '능력치 공통', l: L};
   else if (g === 'up') r = {cat: 'upg', sec: ['atk', 'spd', 'area', 'move', 'cdr', 'crit', 'def', 'pickup', 'hregen'].includes(k[1]) ? '일반 강화 (한 번 고를 때마다)' : '캐릭터 전용 강화', l: L};
   else if (g === 'weapon' || g === 'armor'){ const w = g === 'weapon' ? '무기' : '방어구'; let l = L, sec = w;
@@ -263,7 +269,7 @@ function renderNum(){
   view = allPaths().filter(p => { const i = info(p); if (!i) return false; if (only && !(p in tc)) return false; if (s) return s.split(/\s+/).every(q => `${i.sec} ${i.n} ${i.note}`.toLowerCase().includes(q)); return only || (i.cat === cat && (cat !== 'char' || chr === -2 || i.ci === chr)); });
   if (!view.length){ w.innerHTML = `<p class="none">${only ? '바꾼 수치가 없습니다.' : '찾는 수치가 없습니다.'}</p>`; return; }
   const secs = new Map(); for (const p of view){ const i = info(p); if (!secs.has(i.sec)) secs.set(i.sec, []); secs.get(i.sec).push(p); }
-  for (const [sec, ps] of secs){ const d = document.createElement('section'); d.className = 'sec'; const h = document.createElement('h3'); h.textContent = sec; d.append(h);
+  for (const [sec, ps] of secs){ const d = document.createElement('section'); d.className = 'sec'; const h = document.createElement('h3'); h.textContent = sec; d.append(h); { const k = ps[0].split('.'), ci = CKEY.indexOf(k[0]); if (hasSk() && ci >= 0 && ['Q', 'E', 'Shift', 'R'].includes(k[1])) skHead(h, d, ci, k[1]); }
     for (const p of ps){ const i = info(p), r = document.createElement('div'); r.className = 'nr'; r.dataset.p = p; r.innerHTML = `<span><span class="nm"></span><small></small></span><span class="v"><input class="num" type="number" step="any" min="0"><span class="u">${i.t === 'mix' ? '%' : UNIT[i.t] || ''}</span></span><span class="o"></span><button>되돌리기</button><span class="e"></span>`;
       const n = r.querySelector('input'), e = r.querySelector('.e'); r.querySelector('.nm').textContent = i.n; r.querySelector('small').textContent = i.note; n.value = show(cur(p), i.t); n.setAttribute('aria-label', `${sec} ${i.n}`); r.querySelector('.o').textContent = `원래 ${withU(o0(p), i.t)}`;
       n.oninput = () => put(p, n.value === '' ? NaN : unshow(+n.value, i.t), r, e); r.querySelector('button').onclick = () => { n.value = show(o0(p), i.t); put(p, o0(p), r, e); }; n.onwheel = () => n.blur(); put(p, cur(p), r, e); d.append(r); }
@@ -274,15 +280,24 @@ function renderMix(w){
   const sum = s => { const v = ms.reduce((a, m) => a + cur(`mobMix.${s}.${m}`), 0), c = d.querySelector(`tr[data-s="${s}"] .sum`); c.textContent = +v.toFixed(3) + '%'; c.classList.toggle('bad', Math.abs(v - 100) > .001); };
   d.querySelectorAll('td[data-p]').forEach(c => { const p = c.dataset.p, n = c.firstChild; n.value = cur(p); put(p, cur(p), c); n.onwheel = () => n.blur(); n.oninput = () => { put(p, n.value === '' ? NaN : +n.value, c); sum(p.split('.')[1]); }; }); st.forEach(sum);
 }
-function resetView(){ if (isT()){ if (tView.some(i => i.p in xc) || Object.keys(bad).length){ for (const i of tView) delete xc[i.p]; toast('이 화면의 글을 모두 되돌렸습니다'); } render(); return; } if (view.some(p => p in tc)){ for (const p of view) delete tc[p]; toast('이 화면의 수치를 모두 되돌렸습니다'); } render(); }
+// 기술 묶음 제목: 'Q' 뒤의 이름을 바로 고치는 칸
+function skHead(h, d, ci, k){
+  const it = tList().find(x => x.p === skP(ci, k)); if (!it) return; h.textContent = ''; h.className = 'skh'; h.innerHTML = '<span></span><input type="text" maxlength="24" spellcheck="false"><button hidden>되돌리기</button><em></em>'; h.querySelector('span').textContent = `${CH[ci]} · ${k}`;
+  const n = h.querySelector('input'), b = h.querySelector('button'), m = h.querySelector('em'), key = 'x:' + it.p; n.value = tCur(it.p); n.setAttribute('aria-label', `${CH[ci]} ${k} 기술 이름`);
+  const go = () => { const {v, e} = fromTxt(n.value, it); if (e) bad[key] = e; else { delete bad[key]; if (same(v, T0(it.p))) delete xc[it.p]; else xc[it.p] = v; } const w = e ? '' : tWarn(it, v), ch = it.p in xc || !!e; h.classList.toggle('ch', ch); h.classList.toggle('er', !!e); b.hidden = !ch; m.textContent = e || w || (ch ? `원래 ${T0(it.p)}` : ''); m.className = e ? 'bad' : '';
+    document.querySelectorAll('[data-tx]').forEach(q => q.querySelector('small').textContent = tCnt(q.dataset.tx) || ''); heads(); };
+  n.oninput = go; b.onclick = () => { n.value = T0(it.p); go(); }; go();
+}
+function resetView(){ if (isT()){ if (tView.some(i => i.p in xc) || Object.keys(bad).length){ for (const i of tView) delete xc[i.p]; toast('이 화면의 글을 모두 되돌렸습니다'); } render(); return; } const sk = [...new Set(view.map(p => p.split('.')).filter(k => CKEY.includes(k[0])).map(k => `skill.${k[0]}.${k[1]}`))].filter(p => p in xc); if (sk.length || view.some(p => p in tc)){ for (const p of view) delete tc[p]; for (const p of sk) delete xc[p]; toast('이 화면의 수치를 모두 되돌렸습니다'); } render(); }
 
 
 // ===================== 화면 글 =====================
 // 게임 파일의 <script id="texts"> (소스는 text.json). 종류: s 한 덩어리 글 · l 한 줄 = 대사 한 장(문단 하나) · d 두 사람 대화 "이름: 대사" · m 안내 문구(여러 줄)
-const TCAT = [{k: 'tOpen', n: '오프닝', d: '새로 시작할 때 나오는 오프닝입니다. 한 줄이 문단 하나입니다.'}, {k: 'tMeet', n: '첫 만남·합류', d: '동료를 처음 만날 때와 분실물을 돌려줄 때의 대사입니다. 한 줄이 대화창 한 장입니다.'}, {k: 'tSp', n: '특수 인연 대화', d: '특정 두 사람이 만났을 때 첫 만남 대사 대신 나옵니다. "이름: 대사" 형식으로 한 줄에 한 마디씩 적어 주세요.'},
+const TCAT = [{k: 'tSk', n: '기술 이름', d: '캐릭터마다 기술 이름입니다. 스킬 칸, 스킬표, 성장 트리, 도움말의 이름이 함께 바뀝니다. 캐릭터·스킬 메뉴의 제목에서도 고칠 수 있습니다.'}, {k: 'tOpen', n: '오프닝', d: '새로 시작할 때 나오는 오프닝입니다. 한 줄이 문단 하나입니다.'}, {k: 'tMeet', n: '첫 만남·합류', d: '동료를 처음 만날 때와 분실물을 돌려줄 때의 대사입니다. 한 줄이 대화창 한 장입니다.'}, {k: 'tSp', n: '특수 인연 대화', d: '특정 두 사람이 만났을 때 첫 만남 대사 대신 나옵니다. "이름: 대사" 형식으로 한 줄에 한 마디씩 적어 주세요.'},
   {k: 'tLet', n: '편지', d: '몬스터가 떨어뜨리는 편지입니다. 모든 줄이 대화창 한 장에 함께 나옵니다.'}, {k: 'tSig', n: '신호 발생기 대사', d: '부품을 처음 얻었을 때와 신호 발생기를 설치하기 전의 대사입니다. 한 줄이 대화창 한 장입니다.'}, {k: 'tCamp', n: '클리어 캠프 대사', d: '두 사람 대화와 혼자 하는 말입니다. 대화는 캠프 화면 아래 대화창에, 혼잣말은 대화가 끝난 뒤 캐릭터를 누를 때마다 말풍선으로 차례로 나옵니다.'},
   {k: 'tSolo', n: '단독 클리어 대사', d: '단독 클리어 그림을 누를 때마다 말풍선으로 차례로 나오는 대사입니다. 한 줄에 하나씩, 3줄을 적어 주세요. 그림을 보면서 고치려면 그림의 클리어·엔딩 메뉴를 쓰세요.'},
   {k: 'tProf', n: '캐릭터 설정', d: '캐릭터 시트의 배경 설명 화면입니다. 배경은 한 줄이 문단 하나입니다.'}, {k: 'tMsg', n: '안내·결과 문구', d: '시작 안내와 클리어·패배 결과창의 문구입니다. **별표 두 개**로 감싸면 굵게 나오고, {지역}처럼 중괄호로 된 자리는 게임이 채웁니다.'}];
+TCAT.push({k: 'tPatch', n: '패치 내역', d: '메인 화면과 메뉴의 버전 번호를 누르면 나오는 패치노트입니다. 한 줄이 항목 하나이고, 줄을 더하거나 지울 수 있습니다. 버전 번호와 날짜는 빌드할 때 정해집니다.'});
 const textRe = /<script type="application\/json" id="texts">([\s\S]*?)<\/script>/;
 function textsOf(text){ const m = textRe.exec(text); if (!m) return null; try { return JSON.parse(m[1]); } catch (e){ return null; } }
 const MSGN = {introStage: '스테이지모드 시작 안내', introInf: '무한모드 시작 안내', stage: '다음 스테이지 안내', clear: '스테이지 클리어 결과창', lose: '패배: 두 명 모두 쓰러짐', loseSig: '패배: 신호 발생기 파괴', giveUp: '포기하기', end: '최종 클리어'};
@@ -293,13 +308,14 @@ let xc = {};   // 바꾼 글: 경로 → 값 (저장 전)
 function tItems(T){
   const o = [], add = (cat, sec, n, p, k, c, x = {}) => { if (get(T, p) !== undefined) o.push({cat, sec, n, p, k, c, ...x}); };
   CH.forEach((h, i) => { const c = [i];
+    for (const q of ['Q', 'E', 'Shift', 'R']) add('tSk', h, q, `skill.${CKEY[i]}.${q}`, 's', c);
     add('tOpen', h, '제목', `opening.${i}.t`, 's', c); add('tOpen', h, '본문', `opening.${i}.L`, 'l', c); add('tOpen', h, '게임을 시작할 때의 첫 대사', `start.${i}`, 'l', c);
     add('tMeet', h, '첫 만남 (분실물 부탁)', `meet.${i}.meet`, 'l', c); add('tMeet', h, '아직 못 찾았을 때', `meet.${i}.wait`, 'l', c); add('tMeet', h, '돌려줄 때 (합류)', `meet.${i}.join`, 'l', c);
     add('tLet', h, '편지 내용', `letter.${i}`, 'l', c); add('tSig', h, '부품 첫 획득 (조작 중일 때)', `part.${i}`, 'l', c); add('tSig', h, '부품 첫 획득 (함께 출전했을 때 맞장구)', `partSub.${i}`, 'l', c); add('tSig', h, '설치 전 경고', `sigWarn.${i}`, 'l', c);
     for (const q of ['age', 'wp', 'per', 'bg', 'q']) add('tProf', h, PROFN[q], `profile.${i}.${q}`, q === 'bg' || q === 'q' ? 'l' : 's', c, q === 'q' ? {min: 3, max: 3} : {}); });
   for (const k of Object.keys(T.meetSp || {})){ const [a, b] = k.split('_').map(Number); add('tSp', `${CH[a]}(으)로 ${CH[b]}을(를) 만났을 때`, '대화', 'meetSp.' + k, 'd', [a, b]); }
   for (const k of Object.keys(T.camp || {})){ const [a, b] = k.split('_').map(Number); add('tCamp', `${CH[a]} × ${CH[b]}`, '대화', 'camp.' + k, 'd', [a, b]); }
-  CH.forEach((h, i) => add('tCamp', `${h} 혼잣말`, '터치할 때마다 차례로', `solo.${i}`, 'l', [i])); for (const k of Object.keys(MSGN)) add('tMsg', MSGN[k], '문구', 'msg.' + k, 'm', []);
+  CH.forEach((h, i) => add('tCamp', `${h} 혼잣말`, '터치할 때마다 차례로', `solo.${i}`, 'l', [i])); for (const k of Object.keys(MSGN)) add('tMsg', MSGN[k], '문구', 'msg.' + k, 'm', []); for (const [k, x] of Object.entries(T.patch || {})) add('tPatch', `v${k.slice(1).replace(/_/g, '.')} · ${x.d}`, '바뀐 내용', `patch.${k}.n`, 'l', []);
   if (T.clearSay) for (const x of allIt()) if (x.cat.k === 'clear' && x.ci >= 0) for (const q of ['n', 'L']) o.push({cat: 'tSolo', sec: `${itName(x)} 단독 그림`, n: q === 'n' ? '엔딩 이름 (구분용, 게임에는 안 나옴)' : '누를 때마다 나오는 대사 (3줄)', p: `clearSay.${x.id}.${q}`, k: q === 'n' ? 's' : 'l', c: [x.ci], opt: true}); return o;
 }
 const T0 = p => get(files[0].texts, p) ?? (p.startsWith('clearSay.') ? (p.endsWith('.L') ? [] : '') : undefined), tCur = p => p in xc ? xc[p] : T0(p), tList = () => files.length && files[0].texts ? tItems(files[0].texts) : [];
@@ -307,19 +323,20 @@ const toTxt = (v, k) => k === 'd' ? v.map(([c, s]) => `${CH[c]}: ${s}`).join('\n
 // 적은 글 → 값. 형식이 틀리면 {e: 이유}
 function fromTxt(s, it){
   const L = s.split('\n').map(x => x.trim()).filter(Boolean); if (!L.length) return it.opt ? {v: it.k === 'l' ? [] : ''} : {e: '글이 비어 있습니다'};
-  if (it.k === 's') return {v: L.join(' ')}; if (it.k === 'm') return {v: s.trim()};
+  if (it.cat === 'tSk' && /[<>&]/.test(s)) return {e: '< > & 는 쓸 수 없습니다'}; if (it.k === 's') return {v: L.join(' ')}; if (it.k === 'm') return {v: s.trim()};
   if (it.min && (L.length < it.min || L.length > it.max)) return {e: `${it.min}줄이어야 합니다 (지금 ${L.length}줄)`}; if (it.k === 'l') return {v: L};
   const v = []; for (const [i, x] of L.entries()){ const m = /^([^:：]+)[:：]\s*(.+)$/.exec(x), c = m ? CH.indexOf(m[1].trim()) : -1; if (!m) return {e: `${i + 1}번째 줄: "이름: 대사" 형식으로 적어 주세요`}; if (!it.c.includes(c)) return {e: `${i + 1}번째 줄: 이름은 ${it.c.map(q => CH[q]).join(', ')} 중 하나여야 합니다`}; v.push([c, m[2]]); } return {v};
 }
 function tWarn(it, v){
+  if (it.cat === 'tSk'){ const w = [...v].reduce((a, c) => a + (/[가-힣]/.test(c) ? 1 : .5), 0); return w > 8 ? '이름이 길어 게임의 스킬 칸에서 글자가 좁게 줄어듭니다. 한글 7자 안이 보기 좋습니다.' : ''; }
   if (it.k === 'm'){ const h = x => [...new Set(x.match(/\{.+?\}/g) || [])], a = h(T0(it.p)), lost = a.filter(x => !v.includes(x)), odd = h(v).filter(x => !a.includes(x)); if (odd.length) return `게임이 채우지 못하는 자리입니다: ${odd.join(' ')}`; if (lost.length) return `원래 글에 있던 자리가 빠졌습니다: ${lost.join(' ')}`; return ''; }
-  if (['tOpen', 'tProf', 'tLet'].includes(it.cat) && !it.p.startsWith('start')) return ''; const n = (it.k === 'd' ? v.map(x => x[1]) : it.k === 'l' ? v : [v]).findIndex(x => x.length > 160); return n < 0 ? '' : `${n + 1}번째 줄이 길어 대화창을 넘칠 수 있습니다. 두 줄로 나누는 것이 좋습니다.`;
+  if (['tOpen', 'tProf', 'tLet', 'tPatch'].includes(it.cat) && !it.p.startsWith('start')) return ''; const n = (it.k === 'd' ? v.map(x => x[1]) : it.k === 'l' ? v : [v]).findIndex(x => x.length > 160); return n < 0 ? '' : `${n + 1}번째 줄이 길어 대화창을 넘칠 수 있습니다. 두 줄로 나누는 것이 좋습니다.`;
 }
 const tLabel = p => { const i = tList().find(x => x.p === p); return i ? `${TCAT.find(c => c.k === i.cat).n} · ${i.sec} · ${i.n}` : p; };
 const tCnt = k => { const s = new Set(tList().filter(x => x.cat === k).map(x => x.p)); return Object.keys(xc).filter(p => s.has(p)).length; };
 function navText(nav){
   nav.insertAdjacentHTML('beforeend', '<hr><h4>화면 글</h4>'); const no = files.length > 0 && !files[0].texts;
-  for (const c of TCAT){ const b = document.createElement('button'); b.dataset.tx = c.k; b.className = c.k === cat ? 'on' : ''; b.innerHTML = `<span>${c.n}</span><small class="ch">${tCnt(c.k) || ''}</small>`; b.disabled = no; if (no) b.title = '0.36.02 버전 게임 파일부터 고칠 수 있습니다'; b.onclick = () => { cat = c.k; $('q').value = ''; $('onlyC').checked = false; render(); document.querySelector('main').scrollTop = 0; }; nav.append(b); }
+  for (const c of TCAT){ const b = document.createElement('button'); b.dataset.tx = c.k; b.className = c.k === cat ? 'on' : ''; b.innerHTML = `<span>${c.n}</span><small class="ch">${tCnt(c.k) || ''}</small>`; b.disabled = no; if (no) b.title = '0.36.02 버전 게임 파일부터 고칠 수 있습니다'; else if (c.k === 'tPatch' && files.length && !files[0].texts.patch){ b.disabled = true; b.title = '0.36.05 버전 게임 파일부터 고칠 수 있습니다'; } b.onclick = () => { cat = c.k; $('q').value = ''; $('onlyC').checked = false; render(); document.querySelector('main').scrollTop = 0; }; nav.append(b); }
 }
 const isT = () => TCAT.some(c => c.k === cat);
 function putT(it, s, r){
@@ -338,7 +355,7 @@ let tView = [];
 function renderText(){
   const w = $('nums'), s = $('q').value.trim().toLowerCase(), only = $('onlyC').checked; w.innerHTML = ''; bad = {}; $('bar').hidden = false; $('q').placeholder = '모든 화면 글에서 찾기 (예: 모닥불)'; $('hint').hidden = !!s || only; $('hint').textContent = TCAT.find(c => c.k === cat).d;
   tView = tList().filter(i => only ? i.p in xc : s ? `${i.sec} ${i.n} ${toTxt(tCur(i.p), i.k)}`.toLowerCase().includes(s) : i.cat === cat && (chr === -2 || !i.c.length || i.c.includes(chr)));
-  if (!tView.length){ w.innerHTML = `<p class="none">${only ? '바꾼 글이 없습니다.' : s ? '찾는 글이 없습니다.' : '이 캐릭터의 글이 없습니다. 왼쪽 아래에서 모두 보기를 골라 주세요.'}</p>`; return; }
+  if (!tView.length){ w.innerHTML = `<p class="none">${only ? '바꾼 글이 없습니다.' : s ? '찾는 글이 없습니다.' : '이 캐릭터의 글이 없습니다. 왼쪽 위에서 모두 보기를 골라 주세요.'}</p>`; return; }
   let sec = '', d; for (const it of tView){
     const h = (s || only ? TCAT.find(c => c.k === it.cat).n + ' · ' : '') + it.sec; if (h !== sec){ sec = h; d = document.createElement('section'); d.className = 'sec'; const t = document.createElement('h3'); t.textContent = h; d.append(t); w.append(d); }
     const r = textRow(it); d.append(r); r.init(); }
@@ -389,10 +406,10 @@ function locate(text){
 }
 async function addFiles(list){   // [{file, handle}]
   const out = [], bad = []; let missing = new Set();
-  for (const {file, handle} of list){ const text = await file.text(), r = locate(text); const tn = tuneOf(text); if (!Object.keys(r.pos).length && !tn){ bad.push(file.name); continue; } r.miss.forEach(x => missing.add(x)); out.push({name: file.name, handle, text, pos: r.pos, tune: tn, texts: textsOf(text), extra: extraOf(text), local: localOf(text), backed: false, mt: file.lastModified, ver: (/\bv\s*:\s*["'](\d+\.\d+\.\d+)["']/.exec(text) || [])[1] || ''}); }
+  for (const {file, handle} of list){ const text = await file.text(), r = locate(text); const tn = tuneOf(text); if (!Object.keys(r.pos).length && !tn){ bad.push(file.name); continue; } r.miss.forEach(x => missing.add(x)); out.push({name: file.name, handle, text, pos: r.pos, tune: tn, texts: textsOf(text), extra: extraOf(text), local: localOf(text), backed: false, mt: file.lastModified, ver: ((textsOf(text) || {}).patch ? Object.keys(textsOf(text).patch)[0].slice(1).replace(/_/g, '.') : '') || (/\bv\s*:\s*["'](\d+\.\d+\.\d+)["']/.exec(text) || [])[1] || ''}); }
   if (bad.length) toast(`게임 파일이 아닌 것 같습니다: ${bad.join(', ')}`, 'bad');
   if (!out.length) return;
-  files = out; $('intro').hidden = true; if (!files[0].tune && NCAT.some(c => c.k === cat) || !files[0].texts && isT()) cat = 'cutin'; if (files[0].texts) for (const k of Object.keys(xc)) if (same(T0(k), xc[k])) delete xc[k]; if (files[0].tune) for (const k of Object.keys(tc)) if (get(files[0].tune, k) === tc[k]) delete tc[k]; render();
+  files = out; $('intro').hidden = true; if (!files[0].tune && NCAT.some(c => c.k === cat) || !files[0].texts && isT() || cat === 'tPatch' && !files[0].texts.patch) cat = 'cutin'; if (files[0].texts) for (const k of Object.keys(xc)) if (same(T0(k), xc[k])) delete xc[k]; if (files[0].tune) for (const k of Object.keys(tc)) if (get(files[0].tune, k) === tc[k]) delete tc[k]; render();
   if (!files[0].tune) toast('이 파일은 35버전 이전 형식이라 그림만 바꿀 수 있습니다. 전투 수치는 36버전부터 됩니다.');
   if (missing.size) toast(`이 파일에서 찾지 못한 종류는 목록에서 뺐습니다: ${[...missing].join(', ')}`, 'bad');
 }
@@ -412,7 +429,7 @@ function render(){
   heads();
   const nav = $('nav'); nav.innerHTML = ''; navNum(nav); navText(nav); nav.insertAdjacentHTML('beforeend', '<hr><h4>그림</h4>');
   for (const c of CAT){ const b = document.createElement('button'), its = allIt().filter(x => x.cat === c), ch = its.filter(x => change[x.id] && !x.isNew).length + (isGal(c) ? exN(c.k) : 0) + (c.k === 'clear' ? soloN() + sayN() : 0), all = files.length ? its.filter(has).length : its.length; b.className = c.k === cat ? 'on' : ''; b.innerHTML = `<span>${c.n}</span><small class="${ch ? 'ch' : ''}">${ch ? ch + ' / ' : ''}${all}</small>`; b.dataset.ic = c.k; b.disabled = files.length > 0 && !all; b.onclick = () => { cat = c.k; render(); document.querySelector('main').scrollTop = 0; }; nav.append(b); }
-  nav.insertAdjacentHTML('beforeend', `<hr><label for="who">캐릭터</label><select id="who"><option value="-2">모두 보기</option>${CH.map((x, i) => `<option value="${i}" ${i === chr ? 'selected' : ''}>${x}</option>`).join('')}</select>`);
+  nav.insertAdjacentHTML('afterbegin', `<div id="whoB"><label for="who">캐릭터</label><select id="who"><option value="-2">모두 보기</option>${CH.map((x, i) => `<option value="${i}" ${i === chr ? 'selected' : ''}>${x}</option>`).join('')}</select></div>`);
   $('who').onchange = e => { chr = +e.target.value; render(); };
   const g = $('grid'); g.innerHTML = ''; $('nums').innerHTML = ''; $('bar').hidden = true; $('hint').hidden = true; if (!files.length) return; if (NCAT.some(x => x.k === cat) || isT()){ renderNum(); return; }
   bad = {}; const c = CAT.find(x => x.k === cat), its = ITEMS.filter(x => x.cat === c && has(x) && (chr === -2 || x.ci === chr || x.id === 'camp0' || c.list.every(q => q[1] === -1)));
@@ -440,7 +457,7 @@ async function edit(it, file){
   E = {it, cw: im.naturalWidth, ch: im.naturalHeight, src: null, bmp: null, flip: false, res: 1, q: 31.5, frame: it.cat.alpha ? 'free' : 'same', z: 1, x: 0, y: 0, w: im.naturalWidth, h: im.naturalHeight, tok: 0};
   $('edT').textContent = `${it.cat.n} · ${it.fresh ? `${CH[it.ci]} 새 그림` : itName(it)}`; $('apply').textContent = it.fresh ? '이 그림 더하기' : '이 그림으로 바꾸기'; $('softF').hidden = !(it.cat.k === 'clear' && it.ci >= 0); $('soft').checked = true; $('cur').src = im.src; $('curH').textContent = it.fresh ? '크기 기준 (지금 있는 그림)' : it.isNew ? '더한 그림 (저장 전)' : change[it.id] ? '지금 그림 (바꾼 그림, 저장 전)' : '지금 그림'; $('curM').textContent = `${E.cw}×${E.ch} · ${kb(b64len(now(it)))}`;
   $('newM').textContent = ''; $('cv').hidden = true; $('drop').hidden = false; $('again').hidden = true; $('apply').disabled = true; $('undo').hidden = !change[it.id]; $('warn').textContent = '';
-  $('bgF').hidden = !it.cat.alpha; $('key').checked = false; $('keyO').hidden = true; $("trim").checked = !!it.cat.alpha && it.cat.k !== "over"; $('tol').value = 40;
+  $('bgF').hidden = !it.cat.alpha; $('key').checked = false; $('keyO').hidden = true; $("trim").checked = !!it.cat.alpha && it.cat.k !== "over"; $('tol').value = 40; $('mark').checked = true; $('markV').textContent = '';
   setBg(it.cat.bg || 'dark'); seg('frame', 'f', E.frame); seg('res', 'r', 1); seg("ql", "q", 31.5); ctlOn(false); await campOpen(it);
   if (!$('ed').open) $('ed').showModal(); if (file) load(file);
 }
@@ -454,13 +471,31 @@ function prep(reset){
   const b = E.bmp, c = document.createElement('canvas'); let k = Math.min(1, 3000 / Math.max(b.width, b.height)); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k);
   const x = c.getContext('2d', {willReadFrequently: true}); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, c.width, c.height); let out = c; const W = c.width, H = c.height; let warn = '';
   if (isCh(E.it) && $('cMark').checked && Math.abs(W / H - 16 / 9) < .02) x.clearRect(W * .856, H * .741, W, H * .198);
+  $('markV').textContent = '';
   if (E.it.cat.alpha && !isBg(E.it)|| isBg(E.it) && $('key').checked){
     const d = x.getImageData(0, 0, W, H), a = d.data; let clear = 0; for (let i = 3; i < a.length; i += 4) if (a[i] < 20) clear++;
-    if ($('key').checked){ keyOut(a, W, H, +$('tol').value); x.putImageData(d, 0, 0); } else if (clear < W * H * .02) warn = '배경이 투명하지 않은 그림입니다. 게임에서 네모난 배경이 그대로 보입니다. 배경을 지운 PNG를 쓰거나 "단색 배경 지우기"를 켜 보세요.';
+    if ($('key').checked){ keyOut(a, W, H, +$('tol').value); } else if (clear < W * H * .02) warn = '배경이 투명하지 않은 그림입니다. 게임에서 네모난 배경이 그대로 보입니다. 배경을 지운 PNG를 쓰거나 "단색 배경 지우기"를 켜 보세요.';
+    { const on = isCh(E.it) ? $('cMark').checked : !isBg(E.it) && $('mark').checked, n = on ? wipeMark(a, W, H) : 0; if (on) $('markV').textContent = n ? '생성 표시를 찾아 지웠습니다' : '지울 표시가 없습니다'; if (n || $('key').checked) x.putImageData(d, 0, 0); }
     if ($('trim').checked){ let x0 = W, y0 = H, x1 = -1, y1 = -1; for (let q = 0; q < H; q++) for (let p = 0; p < W; p++) if (a[(q * W + p) * 4 + 3] > 16){ if (p < x0) x0 = p; if (p > x1) x1 = p; if (q < y0) y0 = q; if (q > y1) y1 = q; }
       if (x1 >= x0 && (x0 || y0 || x1 < W - 1 || y1 < H - 1)){ out = document.createElement('canvas'); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1; out.getContext('2d').drawImage(c, -x0, -y0); } }
   }
   E.src = out; E.warn = warn; if (reset || E.frame === 'free' && !isCh(E.it)) fit(); else draw();
+}
+// 오른쪽 아래 생성 표시(별 모양 워터마크) 지우기: 다른 그림과 떨어져 있는 네 갈래 별 모양 조각만 찾아 투명하게. 지운 개수를 돌려줌
+function wipeMark(a, W, H){
+  const X0 = W * .7 | 0, Y0 = H * .62 | 0, w = W - X0, h = H - Y0, seen = new Uint8Array(w * h), on = i => a[((i / w | 0) + Y0) * W * 4 + (i % w + X0) * 4 + 3] > 3; let hits = 0;
+  for (let s = 0; s < w * h; s++){
+    if (seen[s] || !on(s)) continue; const st = [s], px = []; seen[s] = 1; let x0 = w, x1 = 0, y0 = h, y1 = 0, cut = false;
+    while (st.length){ const i = st.pop(), x = i % w, y = i / w | 0; px.push(i); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (!x || !y) cut = true;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]){ const p = x + dx, q = y + dy, j = q * w + p; if (p >= 0 && q >= 0 && p < w && q < h && !seen[j] && on(j)){ seen[j] = 1; st.push(j); } } }
+    const bw = x1 - x0 + 1, bh = y1 - y0 + 1, r = bw / bh, fill = px.length / (bw * bh), M = Math.max(W, H);
+    if (cut || bw < M * .012 || bw > M * .08 || r < .85 || r > 1.18 || fill < .26 || fill > .52) continue;   // 크기·비율·채운 정도가 별 모양인 것만
+    const set = new Set(px); let same = 0; for (const i of px){ const x = i % w, y = i / w | 0, mx = x0 + x1 - x, my = y0 + y1 - y; if (set.has(y * w + mx) && set.has(my * w + x)) same++; }
+    if (same / px.length < .85) continue;   // 좌우·상하 대칭
+    for (let y = Math.max(0, y0 - 2); y <= Math.min(h - 1, y1 + 2); y++) for (let x = Math.max(0, x0 - 2); x <= Math.min(w - 1, x1 + 2); x++){ const i = y * w + x; if (set.has(i) || !on(i)) a[((y + Y0) * W + x + X0) * 4 + 3] = 0; }
+    hits++;
+  }
+  return hits;
 }
 // 네 모서리 색을 배경색으로 보고, 가장자리와 이어진 비슷한 색만 지움 (그림 안쪽의 같은 색은 남김)
 function keyOut(a, W, H, tol){
@@ -623,7 +658,7 @@ function openSave(src){
   toSrc = src; const ids = allIt().filter(i => change[i.id]), ns = Object.keys(tc), nm = files.map(f => f.name).join(', '), L = $('svL'); L.innerHTML = '';
   $('svT').textContent = src ? '소스코드에 저장' : '단순 저장'; $('svF').textContent = src ? `${nm}과 소스를 함께 고칩니다. 다음 빌드에도 그대로 유지됩니다.` : `${nm}만 고칩니다. 소스는 그대로라 다음 빌드에는 들어가지 않습니다.`;
   const li = (txt, a, b) => { const l = document.createElement('li'); l.textContent = txt; if (a !== undefined){ const e = document.createElement('em'); e.textContent = ` ${a} → ${b}`; l.append(e); } L.append(l); return l; };
-  for (const p of ns){ const t = info(p).t; li(nLabel(p), withU(o0(p), t), withU(tc[p], t)); } for (const p of Object.keys(xc)) li(`글: ${tLabel(p)}`); ids.forEach(i => li(`${i.isNew ? '새 그림' : '그림'}: ${i.cat.n} · ${itName(i)}`)); for (const x of Object.values(dels)) li(`그림 빼기: ${gLabel(x.k + ':' + x.ci)}`); for (const g of Object.keys(rc)) li(`확률: ${gLabel(g)}`, '', rc[g] ? gList(g).map(x => `${itName(x).split(' ').pop()} ${rc[g][x.id]}%`).join(', ') : '똑같이 나눔');
+  for (const p of ns){ const t = info(p).t; li(nLabel(p), withU(o0(p), t), withU(tc[p], t)); } for (const p of Object.keys(xc)) { const s = typeof xc[p] === 'string' && xc[p].length < 30 && String(T0(p)).length < 30; if (s) li(`글: ${tLabel(p)}`, T0(p) || '(없음)', xc[p] || '(없음)'); else li(`글: ${tLabel(p)}`); } ids.forEach(i => li(`${i.isNew ? '새 그림' : '그림'}: ${i.cat.n} · ${itName(i)}`)); for (const x of Object.values(dels)) li(`그림 빼기: ${gLabel(x.k + ':' + x.ci)}`); for (const g of Object.keys(rc)) li(`확률: ${gLabel(g)}`, '', rc[g] ? gList(g).map(x => `${itName(x).split(' ').pop()} ${rc[g][x.id]}%`).join(', ') : '똑같이 나눔');
   if (src) for (const x of localLeft()){ const l = document.createElement('li'), lb = document.createElement('label'), c = document.createElement('input'), k = x.slice(2); c.type = 'checkbox'; c.checked = true; c.dataset.x = x; const it = itOf(k); lb.append(c, `앞서 단순 저장함: ${x[0] === 'x' ? `글 ${tLabel(k)}` : x[0] === 'n' ? `${nLabel(k)} ${withU(o0(k), info(k).t)}` : x[0] === 'd' ? '그림 빼기' : x[0] === 'r' ? `확률 ${gLabel(k)}` : `그림 ${it.cat.n} · ${itName(it)}`}`); l.className = 'old'; l.append(lb); L.append(l); }
   const w = []; if (files.some(f => !f.handle)) w.push('이 브라우저에서는 파일을 바로 고칠 수 없어, 바뀐 게임 파일을 새로 내려받습니다.');
   for (const f of files){ const m = ids.filter(i => i.ex ? !f.extra : !f.pos[i.id]); if (m.length) w.push(`${f.name}에는 없는 그림이라 건너뜁니다: ${m.map(i => itName(i)).join(', ')}`); if (ns.length && !f.tune) w.push(`${f.name}은 전투 수치 표가 없는 이전 버전이라 수치는 건너뜁니다.`); if (Object.keys(xc).length && !f.texts) w.push(`${f.name}은 화면 글 표가 없는 이전 버전이라 글은 건너뜁니다.`); }
@@ -698,7 +733,7 @@ document.querySelectorAll('#ql button').forEach(b => b.onclick = () => { E.q = +
 $('fCover').onclick = () => fit('cover'); $('fContain').onclick = () => fit('contain'); $('fFlip').onclick = () => { E.flip = !E.flip; draw(); };
 $('soft').onchange = () => E && E.src && draw(); $('fHome').onclick = () => fit(); $('cMark').onchange = () => prep(false); for (const q of ['cTone', 'cSh', 'cGd', 'cOld']) $(q).onchange = () => draw();
 $('zoom').oninput = e => { E.z = E.min * 2 ** (e.target.value / 50); draw(); };
-$('key').onchange = () => { $('keyO').hidden = !$('key').checked; prep(true); }; $('trim').onchange = () => prep(true); $('tol').oninput = () => { $('tolV').textContent = $('tol').value; clearTimeout($('tol').t); $('tol').t = setTimeout(() => E && prep(false), 120); };
+$('key').onchange = () => { $('keyO').hidden = !$('key').checked; prep(true); }; $('trim').onchange = $('mark').onchange = () => prep(true); $('tol').oninput = () => { $('tolV').textContent = $('tol').value; clearTimeout($('tol').t); $('tol').t = setTimeout(() => E && prep(false), 120); };
 $('apply').onclick = apply; $('undo').onclick = () => { if (E.it.isNew){ const it = E.it; $('ed').close(); dropPic(it); return; } delete change[E.it.id]; $('ed').close(); render(); toast('바꾸기를 취소했습니다'); };
 $('dl').onclick = async () => down(await (await fetch(url(now(E.it)))).blob(), E.it.p.split('/').slice(1).join('_'));
 { const c = $('cv'); let p = null; const k = () => evK(c);
