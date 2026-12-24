@@ -62,6 +62,8 @@
   .sm{background:var(--pane);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:0 10px 7px;font-size:12px;color:var(--dim);min-height:25px} .sm .e{color:var(--bad)} .cw.ch .rest{color:var(--ember2)}
   .gal{max-width:none} .gal h3{display:flex;align-items:center;gap:12px;min-height:40px} .gal h3 em{font-style:normal;font-weight:400;font-size:12px;color:var(--dim)} .gal h3 em.bad{color:var(--bad)} .gal h3 .eq{padding:2px 9px;font-size:12px} .gal.ch{border-color:var(--ember)}
   .gb{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px;padding:12px 14px} .gb .card{width:100%} .sr2{display:flex;align-items:center;gap:8px;min-height:8px;padding-top:6px} .sr2 label,.sh label{display:flex;align-items:center;gap:6px;font-size:13px} .sr2 label{flex:1} .sr2 .num,.sh .num{width:72px} .sr2 .u,.sh .u{color:var(--dim)} .sr2 .rm{padding:3px 9px;font-size:12px;margin-left:auto}
+  .bcr{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:14px;padding:12px;align-items:start} @media (max-width:900px){.bcr{grid-template-columns:1fr}} .bp{position:relative;--r:1.7778;aspect-ratio:var(--r);container-type:size;border-radius:6px;overflow:hidden;background:#000} .bp img{width:100%;height:100%;display:block} .bpf{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px;color:var(--dim)}
+  .bl{margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:42cqw;text-align:center;font-weight:700;font-size:3.7cqh;line-height:1.42;letter-spacing:.01em;word-break:keep-all;text-wrap:balance;-webkit-text-stroke:.24em #1a110b;paint-order:stroke fill;stroke-linejoin:round;cursor:grab;touch-action:none;user-select:none} .bl span{display:inline-block} .bl:hover,.bl.mv{outline:1.5px dashed #fff;outline-offset:4px} .bl.mv{cursor:grabbing}
   .gb.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,470px),1fr))} .cr{display:grid;grid-template-columns:178px minmax(0,1fr);gap:12px;align-items:start} .say{border:1px solid var(--line);border-radius:8px;overflow:hidden} .say .tr{padding:7px 11px} .say .tr textarea{padding:6px 9px;line-height:1.6;font-size:14px}
   .skh{display:flex;align-items:center;gap:9px;flex-wrap:wrap} .skh input{background:#0f1216;border:1px solid #39424f;border-radius:6px;padding:4px 10px;font:inherit;color:inherit;width:220px;max-width:100%} .skh.ch input{border-color:var(--ember)} .skh.er input{border-color:var(--bad)} .skh button{padding:2px 9px;font-size:12px} .skh em{font-style:normal;font-weight:400;font-size:12px;color:var(--ember2)} .skh em.bad{color:var(--bad)}
   .plus{min-height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:2px dashed #465163;background:none;border-radius:8px;color:var(--dim);white-space:normal} .plus b{font-size:26px;line-height:1;color:var(--ember2);font-weight:400} .plus span{color:var(--ink)} .plus small{font-size:12px} .plus:hover,.plus.over{border-color:var(--ember2)}
@@ -114,6 +116,7 @@
         <div id="keyO" hidden><label class="l" for="tol" style="margin-top:6px">지우는 정도 <span id="tolV"></span></label><input type="range" id="tol" min="5" max="120" value="40"></div>
         <label class="ck"><input type="checkbox" id="trim">투명한 여백 잘라내기</label>
         <label class="ck"><input type="checkbox" id="mark" checked>오른쪽 아래 생성 표시 지우기</label><div id="markV" style="font-size:12px;color:var(--dim)"></div></fieldset>
+      <fieldset id="mkF"><legend>생성 표시</legend><label class="ck"><input type="checkbox" id="mark2" checked>오른쪽 아래 별 표시 지우기</label><div id="markV2" style="font-size:12px;color:var(--dim)"></div></fieldset>
       <div id="bgN" hidden style="font-size:12px;color:var(--dim)">종이 바깥이 흰색인 그림이면 "단색 배경 지우기"를 켜 주세요. 모닥불 위치는 지금 그림과 같아야 캐릭터가 어긋나지 않습니다.</div>
       <fieldset id="campF" hidden><legend>캠프에 맞추기</legend>
         <label class="ck"><input type="checkbox" id="cTone" checked>밤 톤과 불빛 넣기</label>
@@ -124,6 +127,8 @@
         <div style="font-size:12px;color:var(--dim);margin-top:6px">통나무가 점선과 나란하면 모닥불을 바라봅니다. 안내선은 저장되지 않습니다.</div></fieldset>
       <fieldset><legend>해상도</legend><div class="seg" id="res"><button data-r="1">지금과 같게</button><button data-r="1.5">1.5배</button><button data-r="2">2배</button></div></fieldset>
       <fieldset><legend>화질과 용량</legend><div class="seg" id="ql"><button data-q="30">용량 우선</button><button data-q="31.5">자동</button><button data-q="36">화질 우선</button></div></fieldset>
+      <fieldset id="profF" hidden><legend>캐릭터 설정 배경</legend><label class="ck"><input type="checkbox" id="pfOn" checked>이 그림에서 잘라 함께 바꾸기</label>
+        <div id="pfB"><canvas id="pfC" width="160" height="240" style="display:block;margin:8px 0;border-radius:4px;background:#000"></canvas><label class="l" for="pfX">자르는 자리 (왼쪽 ↔ 오른쪽)</label><input type="range" id="pfX" min="0" max="1000"></div></fieldset>
       <label class="ck" id="softF"><input type="checkbox" id="soft" checked>가장자리 부드럽게 (지금 그림들과 같게)</label>
       <div class="warn" id="warn"></div>
       <button id="again" hidden>다른 그림 고르기</button>
@@ -297,6 +302,7 @@ const TCAT = [{k: 'tSk', n: '기술 이름', d: '캐릭터마다 기술 이름�
   {k: 'tLet', n: '편지', d: '몬스터가 떨어뜨리는 편지입니다. 모든 줄이 대화창 한 장에 함께 나옵니다.'}, {k: 'tSig', n: '신호 발생기 대사', d: '부품을 처음 얻었을 때와 신호 발생기를 설치하기 전의 대사입니다. 한 줄이 대화창 한 장입니다.'}, {k: 'tCamp', n: '클리어 캠프 대사', d: '두 사람 대화와 혼자 하는 말입니다. 대화는 캠프 화면 아래 대화창에, 혼잣말은 대화가 끝난 뒤 캐릭터를 누를 때마다 말풍선으로 차례로 나옵니다.'},
   {k: 'tSolo', n: '단독 클리어 대사', d: '단독 클리어 그림을 누를 때마다 말풍선으로 차례로 나오는 대사입니다. 한 줄에 하나씩, 3줄을 적어 주세요. 그림을 보면서 고치려면 그림의 클리어·엔딩 메뉴를 쓰세요.'},
   {k: 'tProf', n: '캐릭터 설정', d: '캐릭터 시트의 배경 설명 화면입니다. 배경은 한 줄이 문단 하나입니다.'}, {k: 'tMsg', n: '안내·결과 문구', d: '시작 안내와 클리어·패배 결과창의 문구입니다. **별표 두 개**로 감싸면 굵게 나오고, {지역}처럼 중괄호로 된 자리는 게임이 채웁니다.'}];
+TCAT.push({k: 'tBon', n: '갤러리 특전 대사', d: '갤러리에서 특전 그림을 열면 그림 위에 글자로 나오는 대사입니다. 한 줄에 "이름: 대사"로 적고, 비우면 그림만 보입니다. 그림을 보면서 고치거나 글자 위치를 옮기려면 그림의 갤러리 특전 메뉴를 쓰세요.'});
 TCAT.push({k: 'tPatch', n: '패치 내역', d: '메인 화면과 메뉴의 버전 번호를 누르면 나오는 패치노트입니다. 한 줄이 항목 하나이고, 줄을 더하거나 지울 수 있습니다. 버전 번호와 날짜는 빌드할 때 정해집니다.'});
 const textRe = /<script type="application\/json" id="texts">([\s\S]*?)<\/script>/;
 function textsOf(text){ const m = textRe.exec(text); if (!m) return null; try { return JSON.parse(m[1]); } catch (e){ return null; } }
@@ -316,13 +322,14 @@ function tItems(T){
   for (const k of Object.keys(T.meetSp || {})){ const [a, b] = k.split('_').map(Number); add('tSp', `${CH[a]}(으)로 ${CH[b]}을(를) 만났을 때`, '대화', 'meetSp.' + k, 'd', [a, b]); }
   for (const k of Object.keys(T.camp || {})){ const [a, b] = k.split('_').map(Number); add('tCamp', `${CH[a]} × ${CH[b]}`, '대화', 'camp.' + k, 'd', [a, b]); }
   CH.forEach((h, i) => add('tCamp', `${h} 혼잣말`, '터치할 때마다 차례로', `solo.${i}`, 'l', [i])); for (const k of Object.keys(MSGN)) add('tMsg', MSGN[k], '문구', 'msg.' + k, 'm', []); for (const [k, x] of Object.entries(T.patch || {})) add('tPatch', `v${k.slice(1).replace(/_/g, '.')} · ${x.d}`, '바뀐 내용', `patch.${k}.n`, 'l', []);
+  if (T.bonusPos) for (const [i, h] of [...CH, '전체'].entries()) o.push({cat: 'tBon', sec: `${h} 특전`, n: '대화', p: 'bonusSay.bn' + (i < CH.length ? i : 'all'), k: 'd', c: CH.map((_, q) => q), who: i < CH.length ? [i] : [], opt: true}, {cat: 'tBon', sec: `${h} 특전`, n: '글자 위치', p: 'bonusPos.bn' + (i < CH.length ? i : 'all'), k: 'pos', c: [], hid: true});
   if (T.clearSay) for (const x of allIt()) if (x.cat.k === 'clear' && x.ci >= 0) for (const q of ['n', 'L']) o.push({cat: 'tSolo', sec: `${itName(x)} 단독 그림`, n: q === 'n' ? '엔딩 이름 (구분용, 게임에는 안 나옴)' : '누를 때마다 나오는 대사 (3줄)', p: `clearSay.${x.id}.${q}`, k: q === 'n' ? 's' : 'l', c: [x.ci], opt: true}); return o;
 }
 const T0 = p => get(files[0].texts, p) ?? (p.startsWith('clearSay.') ? (p.endsWith('.L') ? [] : '') : undefined), tCur = p => p in xc ? xc[p] : T0(p), tList = () => files.length && files[0].texts ? tItems(files[0].texts) : [];
 const toTxt = (v, k) => k === 'd' ? v.map(([c, s]) => `${CH[c]}: ${s}`).join('\n') : k === 'l' ? v.join('\n') : v;
 // 적은 글 → 값. 형식이 틀리면 {e: 이유}
 function fromTxt(s, it){
-  const L = s.split('\n').map(x => x.trim()).filter(Boolean); if (!L.length) return it.opt ? {v: it.k === 'l' ? [] : ''} : {e: '글이 비어 있습니다'};
+  const L = s.split('\n').map(x => x.trim()).filter(Boolean); if (!L.length) return it.opt ? {v: it.k === 's' ? '' : []} : {e: '글이 비어 있습니다'};
   if (it.cat === 'tSk' && /[<>&]/.test(s)) return {e: '< > & 는 쓸 수 없습니다'}; if (it.k === 's') return {v: L.join(' ')}; if (it.k === 'm') return {v: s.trim()};
   if (it.min && (L.length < it.min || L.length > it.max)) return {e: `${it.min}줄이어야 합니다 (지금 ${L.length}줄)`}; if (it.k === 'l') return {v: L};
   const v = []; for (const [i, x] of L.entries()){ const m = /^([^:：]+)[:：]\s*(.+)$/.exec(x), c = m ? CH.indexOf(m[1].trim()) : -1; if (!m) return {e: `${i + 1}번째 줄: "이름: 대사" 형식으로 적어 주세요`}; if (!it.c.includes(c)) return {e: `${i + 1}번째 줄: 이름은 ${it.c.map(q => CH[q]).join(', ')} 중 하나여야 합니다`}; v.push([c, m[2]]); } return {v};
@@ -336,7 +343,7 @@ const tLabel = p => { const i = tList().find(x => x.p === p); return i ? `${TCAT
 const tCnt = k => { const s = new Set(tList().filter(x => x.cat === k).map(x => x.p)); return Object.keys(xc).filter(p => s.has(p)).length; };
 function navText(nav){
   nav.insertAdjacentHTML('beforeend', '<hr><h4>화면 글</h4>'); const no = files.length > 0 && !files[0].texts;
-  for (const c of TCAT){ const b = document.createElement('button'); b.dataset.tx = c.k; b.className = c.k === cat ? 'on' : ''; b.innerHTML = `<span>${c.n}</span><small class="ch">${tCnt(c.k) || ''}</small>`; b.disabled = no; if (no) b.title = '0.36.02 버전 게임 파일부터 고칠 수 있습니다'; else if (c.k === 'tPatch' && files.length && !files[0].texts.patch){ b.disabled = true; b.title = '0.36.05 버전 게임 파일부터 고칠 수 있습니다'; } b.onclick = () => { cat = c.k; $('q').value = ''; $('onlyC').checked = false; render(); document.querySelector('main').scrollTop = 0; }; nav.append(b); }
+  for (const c of TCAT){ const b = document.createElement('button'); b.dataset.tx = c.k; b.className = c.k === cat ? 'on' : ''; b.innerHTML = `<span>${c.n}</span><small class="ch">${tCnt(c.k) || ''}</small>`; b.disabled = no; if (no) b.title = '0.36.02 버전 게임 파일부터 고칠 수 있습니다'; else if (c.k === 'tBon' && files.length && !files[0].texts.bonusPos){ b.disabled = true; b.title = '0.37.01 버전 게임 파일부터 고칠 수 있습니다'; } else if (c.k === 'tPatch' && files.length && !files[0].texts.patch){ b.disabled = true; b.title = '0.36.05 버전 게임 파일부터 고칠 수 있습니다'; } b.onclick = () => { cat = c.k; $('q').value = ''; $('onlyC').checked = false; render(); document.querySelector('main').scrollTop = 0; }; nav.append(b); }
 }
 const isT = () => TCAT.some(c => c.k === cat);
 function putT(it, s, r){
@@ -354,7 +361,7 @@ function textRow(it){   // 글 하나를 고치는 칸 (화면 글 메뉴와 클
 let tView = [];
 function renderText(){
   const w = $('nums'), s = $('q').value.trim().toLowerCase(), only = $('onlyC').checked; w.innerHTML = ''; bad = {}; $('bar').hidden = false; $('q').placeholder = '모든 화면 글에서 찾기 (예: 모닥불)'; $('hint').hidden = !!s || only; $('hint').textContent = TCAT.find(c => c.k === cat).d;
-  tView = tList().filter(i => only ? i.p in xc : s ? `${i.sec} ${i.n} ${toTxt(tCur(i.p), i.k)}`.toLowerCase().includes(s) : i.cat === cat && (chr === -2 || !i.c.length || i.c.includes(chr)));
+  tView = tList().filter(i => !i.hid && (only ? i.p in xc : s ? `${i.sec} ${i.n} ${toTxt(tCur(i.p), i.k)}`.toLowerCase().includes(s) : i.cat === cat && (chr === -2 || !i.c.length || (i.who || i.c).includes(chr))));
   if (!tView.length){ w.innerHTML = `<p class="none">${only ? '바꾼 글이 없습니다.' : s ? '찾는 글이 없습니다.' : '이 캐릭터의 글이 없습니다. 왼쪽 위에서 모두 보기를 골라 주세요.'}</p>`; return; }
   let sec = '', d; for (const it of tView){
     const h = (s || only ? TCAT.find(c => c.k === it.cat).n + ' · ' : '') + it.sec; if (h !== sec){ sec = h; d = document.createElement('section'); d.className = 'sec'; const t = document.createElement('h3'); t.textContent = h; d.append(t); w.append(d); }
@@ -373,6 +380,7 @@ const CAT = [
   {k: 'sheet', n: '캐릭터 시트', v: 'SHEET_IMG', alpha: true, bg: 'slate', list: CH.flatMap((n, i) => CELL.map((c, j) => [`${n} · ${c}`, i, `assets/sheet/${i}_${j || 'm'}.webp`]))},
   {k: 'over', n: '게임오버', v: 'GO_IMG', alpha: true, bg: 'chk', list: one('gameover', i => FN[i])},
   {k: 'clear', n: '클리어·엔딩', v: 'CLEAR_IMG', list: [...one('clear', i => i), ['최종 엔딩', -1, 'assets/clear/ending.webp']]},
+  {k: 'bonus', n: '갤러리 특전', v: 'BONUS_IMG', alpha: false, bg: 'dark', list: [...one('bonus', i => i), ['전체 100%', -1, 'assets/bonus/all.webp']]},
   {k: 'camp', n: '클리어 캠프', v: 'CAMP_IMG', alpha: true, bg: 'slate', list: [['공통 배경', -1, 'assets/camp/bg.webp'], ...one('camp', i => i)]},
   {k: 'open', n: '오프닝', v: 'OPENING_IMG', list: one('opening', i => i)},
   {k: 'prof', n: '캐릭터 설정 배경', v: 'PROFILE_BG', list: one('profilebg', i => i)},
@@ -406,7 +414,7 @@ function locate(text){
 }
 async function addFiles(list){   // [{file, handle}]
   const out = [], bad = []; let missing = new Set();
-  for (const {file, handle} of list){ const text = await file.text(), r = locate(text); const tn = tuneOf(text); if (!Object.keys(r.pos).length && !tn){ bad.push(file.name); continue; } r.miss.forEach(x => missing.add(x)); out.push({name: file.name, handle, text, pos: r.pos, tune: tn, texts: textsOf(text), extra: extraOf(text), local: localOf(text), backed: false, mt: file.lastModified, ver: ((textsOf(text) || {}).patch ? Object.keys(textsOf(text).patch)[0].slice(1).replace(/_/g, '.') : '') || (/\bv\s*:\s*["'](\d+\.\d+\.\d+)["']/.exec(text) || [])[1] || ''}); }
+  for (const {file, handle} of list){ const text = await file.text(), r = locate(text); const tn = tuneOf(text); if (!Object.keys(r.pos).length && !tn){ bad.push(file.name); continue; } r.miss.forEach(x => { if (x !== '갤러리 특전') missing.add(x); }); out.push({name: file.name, handle, text, pos: r.pos, tune: tn, texts: textsOf(text), extra: extraOf(text), local: localOf(text), backed: false, mt: file.lastModified, ver: ((textsOf(text) || {}).patch ? Object.keys(textsOf(text).patch)[0].slice(1).replace(/_/g, '.') : '') || (/\bv\s*:\s*["'](\d+\.\d+\.\d+)["']/.exec(text) || [])[1] || ''}); }
   if (bad.length) toast(`게임 파일이 아닌 것 같습니다: ${bad.join(', ')}`, 'bad');
   if (!out.length) return;
   files = out; $('intro').hidden = true; if (!files[0].tune && NCAT.some(c => c.k === cat) || !files[0].texts && isT() || cat === 'tPatch' && !files[0].texts.patch) cat = 'cutin'; if (files[0].texts) for (const k of Object.keys(xc)) if (same(T0(k), xc[k])) delete xc[k]; if (files[0].tune) for (const k of Object.keys(tc)) if (get(files[0].tune, k) === tc[k]) delete tc[k]; render();
@@ -435,7 +443,8 @@ function render(){
   bad = {}; const c = CAT.find(x => x.k === cat), its = ITEMS.filter(x => x.cat === c && has(x) && (chr === -2 || x.ci === chr || x.id === 'camp0' || c.list.every(q => q[1] === -1)));
   $('hint').hidden = false; $('hint').textContent = (c.alpha ? '투명 배경이 필요한 그림입니다. 배경을 지운 PNG를 넣어 주세요.' : '화면을 꽉 채우는 그림입니다. 틀에 맞춰 잘라서 넣습니다.') + (c.k === 'ground' ? ' 바닥은 이어 붙여 깔리므로 가장자리가 이어지는 그림이어야 합니다.' : '');
   if (c.k === 'camp') $('hint').textContent = '스테이지 클리어 캠프 화면의 배경과 캐릭터입니다. 캐릭터는 통나무까지 그려진 투명 배경 원본(1344×756, 오른쪽을 보는 자세)을 넣으면 크기, 밤 톤, 그림자를 맞춰 줍니다. 오른쪽 자리는 게임이 좌우로 뒤집어 씁니다. 원본에 모닥불이나 바닥 그림자가 있으면 먼저 지워 주세요.';
-  if (c.k === 'clear'){ const on = files[0].tune && files[0].tune.clearSolo; $('hint').textContent += on ? ' 출현 비율은 스테이지를 클리어했을 때 단독 그림이 나올 확률이고, 나머지는 캠프 화면입니다. 그림을 더하면 단독 그림이 나올 때 그림별 확률에 따라 한 장이 나옵니다. 그림마다 누를 때 나올 대사를 적을 수 있습니다. 두 명이 출전하면 클리어할 때 필드에 있던 캐릭터의 값을 씁니다.' : ' 출현 비율은 0.36.02 버전 게임 파일부터 고칠 수 있습니다.'; if (on) soloAll(); } if (isGal(c)){ if (c.k === 'cutin') $('hint').textContent += files[0].extra ? ' 새 그림을 더하면 궁극기를 쓸 때마다 확률에 따라 한 장이 나옵니다.' : ' 새 그림 더하기는 0.36.02 버전 게임 파일부터 됩니다.'; renderGal(c, g); return; }
+  if (c.k === 'clear'){ const on = files[0].tune && files[0].tune.clearSolo; $('hint').textContent += on ? ' 출현 비율은 스테이지를 클리어했을 때 단독 그림이 나올 확률이고, 나머지는 캠프 화면입니다. 그림을 더하면 단독 그림이 나올 때 그림별 확률에 따라 한 장이 나옵니다. 그림마다 누를 때 나올 대사를 적을 수 있습니다. 두 명이 출전하면 클리어할 때 필드에 있던 캐릭터의 값을 쓰고, 혼자 출전 중이면 항상 단독 그림이 나옵니다.' : ' 출현 비율은 0.36.02 버전 게임 파일부터 고칠 수 있습니다.'; if (on) soloAll(); } if (isGal(c)){ if (c.k === 'cutin') $('hint').textContent += files[0].extra ? ' 새 그림을 더하면 궁극기를 쓸 때마다 확률에 따라 한 장이 나옵니다.' : ' 새 그림 더하기는 0.36.02 버전 게임 파일부터 됩니다.'; renderGal(c, g); return; }
+  if (c.k === 'bonus'){ renderBon(c, its); return; }
   for (const it of its){
     const b = document.createElement('button'), ch = change[it.id]; b.className = 'card' + (ch ? ' ch' : '');
     b.innerHTML = `<span class="pic ${c.bg || 'dark'}"><img alt="" loading="lazy"></span><span class="t"><b></b><span></span></span>`;
@@ -457,7 +466,7 @@ async function edit(it, file){
   E = {it, cw: im.naturalWidth, ch: im.naturalHeight, src: null, bmp: null, flip: false, res: 1, q: 31.5, frame: it.cat.alpha ? 'free' : 'same', z: 1, x: 0, y: 0, w: im.naturalWidth, h: im.naturalHeight, tok: 0};
   $('edT').textContent = `${it.cat.n} · ${it.fresh ? `${CH[it.ci]} 새 그림` : itName(it)}`; $('apply').textContent = it.fresh ? '이 그림 더하기' : '이 그림으로 바꾸기'; $('softF').hidden = !(it.cat.k === 'clear' && it.ci >= 0); $('soft').checked = true; $('cur').src = im.src; $('curH').textContent = it.fresh ? '크기 기준 (지금 있는 그림)' : it.isNew ? '더한 그림 (저장 전)' : change[it.id] ? '지금 그림 (바꾼 그림, 저장 전)' : '지금 그림'; $('curM').textContent = `${E.cw}×${E.ch} · ${kb(b64len(now(it)))}`;
   $('newM').textContent = ''; $('cv').hidden = true; $('drop').hidden = false; $('again').hidden = true; $('apply').disabled = true; $('undo').hidden = !change[it.id]; $('warn').textContent = '';
-  $('bgF').hidden = !it.cat.alpha; $('key').checked = false; $('keyO').hidden = true; $("trim").checked = !!it.cat.alpha && it.cat.k !== "over"; $('tol').value = 40; $('mark').checked = true; $('markV').textContent = '';
+  $('bgF').hidden = !it.cat.alpha; $('key').checked = false; $('keyO').hidden = true; $("trim").checked = !!it.cat.alpha && it.cat.k !== "over"; $('tol').value = 40; $('mark').checked = $('mark2').checked = true; $('markV').textContent = $('markV2').textContent = ''; $('mkF').hidden = !!it.cat.alpha && !isBg(it); $('profF').hidden = !profOf(it); $('pfOn').checked = true; $('pfB').hidden = true; if (profOf(it)) $('pfX').value = PROF.CX[it.ci] * 1000;
   setBg(it.cat.bg || 'dark'); seg('frame', 'f', E.frame); seg('res', 'r', 1); seg("ql", "q", 31.5); ctlOn(false); await campOpen(it);
   if (!$('ed').open) $('ed').showModal(); if (file) load(file);
 }
@@ -471,7 +480,7 @@ function prep(reset){
   const b = E.bmp, c = document.createElement('canvas'); let k = Math.min(1, 3000 / Math.max(b.width, b.height)); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k);
   const x = c.getContext('2d', {willReadFrequently: true}); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, c.width, c.height); let out = c; const W = c.width, H = c.height; let warn = '';
   if (isCh(E.it) && $('cMark').checked && Math.abs(W / H - 16 / 9) < .02) x.clearRect(W * .856, H * .741, W, H * .198);
-  $('markV').textContent = '';
+  $('markV').textContent = ''; if (!E.it.cat.alpha || isBg(E.it)) $('markV2').textContent = !$('mark2').checked ? '' : wipeStar(x, W, H) ? '별 표시를 찾아 지웠습니다' : '지울 표시가 없습니다';
   if (E.it.cat.alpha && !isBg(E.it)|| isBg(E.it) && $('key').checked){
     const d = x.getImageData(0, 0, W, H), a = d.data; let clear = 0; for (let i = 3; i < a.length; i += 4) if (a[i] < 20) clear++;
     if ($('key').checked){ keyOut(a, W, H, +$('tol').value); } else if (clear < W * H * .02) warn = '배경이 투명하지 않은 그림입니다. 게임에서 네모난 배경이 그대로 보입니다. 배경을 지운 PNG를 쓰거나 "단색 배경 지우기"를 켜 보세요.';
@@ -482,6 +491,16 @@ function prep(reset){
   E.src = out; E.warn = warn; if (reset || E.frame === 'free' && !isCh(E.it)) fit(); else draw();
 }
 // 오른쪽 아래 생성 표시(별 모양 워터마크) 지우기: 다른 그림과 떨어져 있는 네 갈래 별 모양 조각만 찾아 투명하게. 지운 개수를 돌려줌
+// 배경이 꽉 찬 그림의 오른쪽 아래 반투명 별: 별의 투명도 표(48×48)로 덮이기 전 색을 되돌림. 자리: 별 가운데가 오른쪽·아래 끝에서 120픽셀. 찾으면 true
+const STAR = Uint8Array.from(atob('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAABDQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABNNTRQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACxNTSsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAENNTUgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE01NTU0UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAME1NTU06AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKTU1NTU1NCgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwTU1NTU1NMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApNTU1NTU1NTRQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAENNTU1NTU1NTToAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJk1NTU1NTU1NTU0iAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKTU1NTU1NTU1NTU1IDgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApDTU1NTU1NTU1NTU1NQwUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5NTU1NTU1NTU1NTU1NTToAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAME1NTU1NTU1NTU1NTU1NTU0wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwTU1NTU1NTU1NTU1NTU1NTU1NMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABTpNTU1NTU1NTU1NTU1NTU1NTU1NTT4KAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPQ01NTU1NTU1NTU1NTU1NTU1NTU1NTU1DCgAAAAAAAAAAAAAAAAAAAAAAAAAAACJITU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTScAAAAAAAAAAAAAAAAAAAAAAAAUOk1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1DCgAAAAAAAAAAAAAAAAAACjBNTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTTAKAAAAAAAAAAAAABQ6TU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NMBQAAAAAABQrSE1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1DKxQAQ01NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1DRE1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1EABMrRE1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1JKxMAAAAAABMwTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NOhMAAAAAAAAAAAAACjBNTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTTAKAAAAAAAAAAAAAAAAAAAKRE1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU06EwAAAAAAAAAAAAAAAAAAAAAAACZNTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NSSEAAAAAAAAAAAAAAAAAAAAAAAAAAAAKRE1NTU1NTU1NTU1NTU1NTU1NTU1NTU1EDwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACj9NTU1NTU1NTU1NTU1NTU1NTU1NTToFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwTU1NTU1NTU1NTU1NTU1NTU1NMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAME1NTU1NTU1NTU1NTU1NTU0wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADpNTU1NTU1NTU1NTU1NTT8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVETU1NTU1NTU1NTU1NRAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPSU1NTU1NTU1NTU1NCgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIk1NTU1NTU1NTU0nAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADpNTU1NTU1NTUQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABNNTU1NTU1NTQoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwTU1NTU1NMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKTU1NTU1NCgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOk1NTU0wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE01NTU0UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAElNTUQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACxNTSsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABNNTRQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABERAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'), c => c.charCodeAt(0));
+function wipeStar(x, W, H){
+  if (W < 300 || H < 300) return false; const N = 48, P = 5, S = N + P * 2, X = W - 144 - P, Y = H - 144 - P, d = x.getImageData(X, Y, S, S), a = d.data, at = (i, j) => i < 0 || j < 0 || i >= N || j >= N ? 0 : STAR[j * N + i], L = new Float32Array(S * S);
+  for (let i = 0; i < S * S; i++) L[i] = (a[i * 4] + a[i * 4 + 1] + a[i * 4 + 2]) / 3;
+  let best = [0, 0, 0]; for (let oy = -3; oy <= 3; oy++) for (let ox = -3; ox <= 3; ox++){ let s = 0, g = 0, p = 0; for (let j = -1; j <= N; j++) for (let i = -1; i <= N; i++){ const k = (j + P + oy) * S + i + P + ox, gx = at(i + 1, j) - at(i - 1, j), gy = at(i, j + 1) - at(i, j - 1), px = L[k + 1] - L[k - 1], py = L[k + S] - L[k - S]; s += gx * px + gy * py; g += gx * gx + gy * gy; p += px * px + py * py; } const v = s / Math.sqrt(g * p + 1e-6); if (v > best[0]) best = [v, ox, oy]; }
+  if (best[0] < .22) return false; const [, ox, oy] = best;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++){ const t = at(i, j) / 255, k = ((j + P + oy) * S + i + P + ox) * 4; if (t) for (let c = 0; c < 3; c++) a[k + c] = Math.max(0, Math.min(255, Math.round((a[k + c] - 255 * t) / (1 - t)))); }
+  x.putImageData(d, X, Y); return true;
+}
 function wipeMark(a, W, H){
   const X0 = W * .7 | 0, Y0 = H * .62 | 0, w = W - X0, h = H - Y0, seen = new Uint8Array(w * h), on = i => a[((i / w | 0) + Y0) * W * 4 + (i % w + X0) * 4 + 3] > 3; let hits = 0;
   for (let s = 0; s < w * h; s++){
@@ -519,29 +538,43 @@ function paint(c, r){ const x = c.getContext('2d', {willReadFrequently: true}); 
   while (s.width > w * 2.2 && s.width > 64){ const t = document.createElement('canvas'); t.width = Math.ceil(s.width / 2); t.height = Math.ceil(s.height / 2); const y = t.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(s, 0, 0, t.width, t.height); s = t; }
   x.save(); x.translate(E.x * r, E.y * r); if (E.flip) x.scale(-1, 1); x.drawImage(s, -w / 2, -h / 2, w, h); x.restore(); return c; }
 let et; function draw(){
-  if (isCh(E.it)) campScene(); else { paint($('cv'), Math.max(1, Math.min(2, 520 / E.h))); if (isBg(E.it)) campOver(); if (softOn(E.it)) soften($('cv')); } $('zoomV').textContent = Math.round(E.z / E.min * 100) + '%'; $('zoom').value = Math.round(Math.log2(E.z / E.min) * 50); $('tolV').textContent = $('tol').value;
+  if (isCh(E.it)) campScene(); else { paint($('cv'), Math.max(1, Math.min(2, 520 / E.h))); if (isBg(E.it)) campOver(); if (softOn(E.it)) soften($('cv')); profDraw(); } $('zoomV').textContent = Math.round(E.z / E.min * 100) + '%'; $('zoom').value = Math.round(Math.log2(E.z / E.min) * 50); $('tolV').textContent = $('tol').value;
   $('apply').disabled = true; $('newM').textContent = '용량 계산 중…'; let w = E.warn || (E.camp && E.camp.w) || ''; const s = E.src;
   if (!w && !E.it.cat.alpha){ const hw = s.width * E.z / 2, hh = s.height * E.z / 2; if (E.x - hw > .5 || E.y - hh > .5 || E.x + hw < E.w - .5 || E.y + hh < E.h - .5) w = '틀에 빈 곳이 있습니다. 빈 곳은 검게 나옵니다.'; }
   if (!w && E.z * E.res > 1.15) w = '새 그림이 틀보다 작아서 늘려 넣습니다. 흐려 보일 수 있습니다.';
   $('warn').textContent = w; clearTimeout(et); const tok = ++E.tok; et = setTimeout(() => encode(tok), 220);
 }
 const blobOf = (c, q) => new Promise(r => c.toBlob(r, 'image/webp', q));
+async function squeeze(c, goal, ok){
+  const x = c.getContext('2d', {willReadFrequently: true}), A = x.getImageData(0, 0, c.width, c.height).data, t = document.createElement('canvas'); t.width = c.width; t.height = c.height; const y = t.getContext('2d', {willReadFrequently: true}); let best = null;
+  for (const q of [.5, .6, .68, .76, .84, .9, .95]){
+    const b = await blobOf(c, q); if (!ok()) return null; if (!b || b.type !== 'image/webp'){ $('newM').textContent = ''; $('warn').textContent = '이 브라우저는 WebP 저장을 지원하지 않습니다. 크롬이나 엣지에서 열어 주세요.'; return null; }
+    const im = await createImageBitmap(b); y.clearRect(0, 0, t.width, t.height); y.drawImage(im, 0, 0); const D = y.getImageData(0, 0, t.width, t.height).data; let s = 0, n = 0;
+    for (let i = 0; i < A.length; i += 4){ if (!A[i + 3] && !D[i + 3]) continue; n++; for (let j = 0; j < 3; j++){ const v = (A[i + j] * A[i + 3] - D[i + j] * D[i + 3]) / 255; s += v * v; } }
+    const psnr = n ? 10 * Math.log10(65025 / Math.max(1e-6, s / (n * 3))) : 99; best = {b, q}; if (psnr >= goal) break;
+  }
+  return best;
+}
 // 화질: 50부터 올려 가며 원본과의 차이(PSNR)가 기준보다 작아지는 가장 낮은 화질을 고름
 async function encode(tok){
   const e = E, c = document.createElement('canvas'); paint(c, e.res); if (isCh(e.it)) campFx(c, e.res); const x = c.getContext('2d', {willReadFrequently: true});
   if (!e.it.cat.alpha){ x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = 'source-over'; } if (softOn(e.it)) soften(c);
-  const A = x.getImageData(0, 0, c.width, c.height).data, t = document.createElement('canvas'); t.width = c.width; t.height = c.height; const y = t.getContext('2d', {willReadFrequently: true}); let best = null;
-  for (const q of [.5, .6, .68, .76, .84, .9, .95]){
-    const b = await blobOf(c, q); if (tok !== e.tok || E !== e) return; if (!b || b.type !== 'image/webp'){ $('newM').textContent = ''; $('warn').textContent = '이 브라우저는 WebP 저장을 지원하지 않습니다. 크롬이나 엣지에서 열어 주세요.'; return; }
-    const im = await createImageBitmap(b); y.clearRect(0, 0, t.width, t.height); y.drawImage(im, 0, 0); const D = y.getImageData(0, 0, t.width, t.height).data; let s = 0, n = 0;
-    for (let i = 0; i < A.length; i += 4){ if (!A[i + 3] && !D[i + 3]) continue; n++; for (let j = 0; j < 3; j++){ const v = (A[i + j] * A[i + 3] - D[i + j] * D[i + 3]) / 255; s += v * v; } }
-    const psnr = n ? 10 * Math.log10(65025 / Math.max(1e-6, s / (n * 3))) : 99; best = {b, q}; if (psnr >= e.q) break;
-  }
+  const best = await squeeze(c, e.q, () => tok === e.tok && E === e); if (!best) return;
   if (tok !== e.tok || E !== e) return; e.out = {blob: best.b, w: c.width, h: c.height}; $('newM').textContent = `${isCh(e.it) ? '저장 크기 ' : ''}${c.width}×${c.height} · ${kb(best.b.size)} (화질 ${Math.round(best.q * 100)})`; $('apply').disabled = false;
 }
 const toB64 = b => new Promise((r, j) => { const f = new FileReader(); f.onload = () => r(f.result.split(',')[1]); f.onerror = j; f.readAsDataURL(b); });
-async function apply(){ const e = E, s = await toB64(e.out.blob); if (!s.startsWith('UklGR')){ toast('그림을 변환하지 못했습니다', 'bad'); return; } change[e.it.id] = {b64: s, w: e.out.w, h: e.out.h, blob: e.out.blob}; const nt = e.it.fresh ? addPic(e.it) : ''; $('ed').close(); render(); toast(`${itName(e.it)} 그림을 ${e.it.fresh ? '더했습니다.' + nt : '바꿨습니다.'} 저장 버튼을 눌러야 게임 파일에 들어갑니다.`, 'ok'); }
+async function apply(){ const e = E, s = await toB64(e.out.blob); if (!s.startsWith('UklGR')){ toast('그림을 변환하지 못했습니다', 'bad'); return; } const pf = profOf(e.it), pv = pf && $('pfOn').checked ? await profBlob() : null; change[e.it.id] = {b64: s, w: e.out.w, h: e.out.h, blob: e.out.blob}; if (pv) change[pf.id] = {...pv, from: e.it.id}; const nt = e.it.fresh ? addPic(e.it) : ''; $('ed').close(); render(); toast(`${itName(e.it)} 그림${pv ? '과 캐릭터 설정 배경' : ''}을 ${e.it.fresh ? '더했습니다.' + nt : '바꿨습니다.'} 저장 버튼을 눌러야 게임 파일에 들어갑니다.`, 'ok'); }
 function down(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+
+// ---------- 오프닝 그림을 바꿀 때 캐릭터 설정 배경(세로 2:3)도 같은 그림에서 잘라 함께 바꿈. 처음 자리는 tools/make_assets_profilebg.py의 CX와 같은 값 ----------
+const PROF = {W: 512, H: 768, CX: [.335, .38, .67, .48, .42, .52, .30, .40, .46]};
+const profOf = it => it.cat.k === 'open' ? ITEMS.find(x => x.cat.k === 'prof' && x.ci === it.ci && has(x)) : null;
+function profCut(src, c, W, H){   // src: 틀에 맞춘 오프닝 그림
+  const w = Math.min(src.width, src.height * 2 / 3), x = Math.min(Math.max(0, $('pfX').value / 1000 * src.width - w / 2), src.width - w); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.drawImage(src, x, 0, w, src.height, 0, 0, W, H);
+}
+function profDraw(){ if (!E || !E.src || $('profF').hidden) return; const on = $('pfOn').checked; $('pfB').hidden = !on; if (!on) return; profCut($('cv'), $('pfC'), 160, 240); }
+async function profBlob(){ const a = document.createElement('canvas'), c = document.createElement('canvas'); paint(a, E.res); profCut(a, c, PROF.W, PROF.H); const o = await squeeze(c, E.q, () => true); return o && {b64: await toB64(o.b), w: PROF.W, h: PROF.H, blob: o.b}; }
 
 // ---------- 클리어 캠프: 배경 1344×756 위에 캐릭터 칸(780×730px 그림)을 0.75배로 얹음. 게임의 css(#gc-l)와 tools/make_assets_camp.py와 같은 값 ----------
 const CAMP = {W: 780, H: 730, X: 9, Y: 114, K: .75, fx: 669, fy: 606, bg: 'camp0',
@@ -632,6 +665,25 @@ function renderGal(c, g){
     eq.onclick = () => { gSet(G, null); upd(); }; w.append(d); upd(); if (rows.length) box.classList.add('wide'); rows.forEach(y => y.init());
   }
   const end = ITEMS.filter(x => x.cat === c && x.ci < 0 && has(x)); if (end.length && chr === -2){ const d = document.createElement('section'); d.className = 'sec gal'; d.innerHTML = '<h3><span>최종 엔딩</span></h3><div class="gb"></div>'; for (const it of end) d.querySelector('.gb').append(card(it, c, it.n)); w.append(d); }
+}
+// 갤러리 특전: 그림 위에 글자를 게임과 같은 모양으로 올려 놓고 끌어서 옮김. 옆에서 대사를 고치면 바로 바뀜
+const CAP_COL = ['#fff3c4', '#d3ecff'], capPos = (P, i) => P[i] || [.26, Math.min(.95, .78 + .11 * i)];   // 게임(13e_gallery.js)과 같은 값
+function renderBon(c, its){
+  $('hint').textContent += ' 갤러리 수집률이 100%가 되면 열리는 그림입니다. 그림 위의 글자를 끌어서 옮길 수 있습니다. 대사는 한 줄에 "이름: 대사"로 적습니다.';
+  for (const it of its){
+    const d = document.createElement('section'), key = 'bn' + (it.ci < 0 ? 'all' : it.ci), q = tList().find(x => x.p === 'bonusSay.' + key), pp = 'bonusPos.' + key; d.className = 'sec gal';
+    d.innerHTML = '<h3><span></span><em></em><button class="eq" hidden>글자 위치 되돌리기</button></h3><div class="bcr"><div><div class="bp"><img alt=""></div><div class="bpf"><button>그림 바꾸기</button><span></span></div></div><div class="say"></div></div>';
+    const bp = d.querySelector('.bp'), im = bp.querySelector('img'), back = d.querySelector('.eq'), inf = d.querySelector('.bpf span'); d.querySelector('h3 span').textContent = it.n; im.src = url(now(it)); im.onload = () => { bp.style.setProperty('--r', im.naturalWidth / im.naturalHeight); inf.textContent = `${change[it.id] ? '바뀜 · ' : ''}${im.naturalWidth}×${im.naturalHeight} · ${kb(b64len(now(it)))}`; };
+    d.querySelector('.bpf button').onclick = () => edit(it); dropOn(bp, f => edit(it, f)); $('nums').append(d); if (!q) continue;
+    const P = () => JSON.parse(JSON.stringify(tCur(pp) || [])), mark = () => { const ch = pp in xc; back.hidden = !ch; d.classList.toggle('ch', ch || !!change[it.id]); heads(); };
+    const setP = v => { if (same(v, T0(pp))) delete xc[pp]; else xc[pp] = v; mark(); };
+    const draw = () => { bp.querySelectorAll('.bl').forEach(x => x.remove()); const L = tCur(q.p) || [], me = it.ci >= 0 ? it.ci : (L[0] || [])[0];
+      L.forEach(([w, s], i) => { const p = document.createElement('p'), a = capPos(P(), i); p.className = 'bl'; p.style.cssText = `left:${a[0] * 100}%;top:${a[1] * 100}%;color:${CAP_COL[w === me ? 0 : 1]}`; p.title = `${CH[w]}: 끌어서 옮기기`; for (const x of s.split(/(?<=[^\s.…][.?!…]+)\s+/)){ const u = document.createElement('span'); u.textContent = x; p.append(u, ' '); } bp.append(p); let g = null;
+        p.onpointerdown = e => { e.preventDefault(); const b = bp.getBoundingClientRect(), a = capPos(P(), i); g = {x: e.clientX, y: e.clientY, a, b, n: a}; p.setPointerCapture(e.pointerId); p.classList.add('mv'); };
+        p.onpointermove = e => { if (!g) return; const lim = v => Math.round(Math.max(.02, Math.min(.98, v)) * 1000) / 1000; g.n = [lim(g.a[0] + (e.clientX - g.x) / g.b.width), lim(g.a[1] + (e.clientY - g.y) / g.b.height)]; p.style.left = g.n[0] * 100 + '%'; p.style.top = g.n[1] * 100 + '%'; };
+        p.onpointerup = p.onpointercancel = () => { if (!g) return; const v = P(), n = g.n, moved = !same(n, g.a); g = null; p.classList.remove('mv'); if (!moved) return; for (let k = v.length; k < i; k++) v[k] = capPos(v, k); v[i] = n; setP(v); }; }); };
+    back.onclick = () => { delete xc[pp]; draw(); mark(); }; const y = textRow(q); d.querySelector('.say').append(y); y.init(); y.querySelector('textarea').addEventListener('input', () => { draw(); mark(); }); y.querySelector('button').addEventListener('click', draw); draw(); mark();
+  }
 }
 function card(it, c, name){
   const b = document.createElement('button'), ch = change[it.id]; b.className = 'card' + (ch ? ' ch' : ''); b.innerHTML = `<span class="pic ${c.bg || 'dark'}"><img alt="" loading="lazy"></span><span class="t"><b></b><span></span></span>`;
@@ -731,10 +783,10 @@ document.querySelectorAll('#frame button').forEach(b => b.onclick = () => { E.fr
 document.querySelectorAll('#res button').forEach(b => b.onclick = () => { E.res = +b.dataset.r; seg('res', 'r', b.dataset.r); draw(); });
 document.querySelectorAll('#ql button').forEach(b => b.onclick = () => { E.q = +b.dataset.q; seg('ql', 'q', b.dataset.q); draw(); });
 $('fCover').onclick = () => fit('cover'); $('fContain').onclick = () => fit('contain'); $('fFlip').onclick = () => { E.flip = !E.flip; draw(); };
-$('soft').onchange = () => E && E.src && draw(); $('fHome').onclick = () => fit(); $('cMark').onchange = () => prep(false); for (const q of ['cTone', 'cSh', 'cGd', 'cOld']) $(q).onchange = () => draw();
+$('pfOn').onchange = $('pfX').oninput = profDraw; $('soft').onchange = () => E && E.src && draw(); $('fHome').onclick = () => fit(); $('cMark').onchange = () => prep(false); for (const q of ['cTone', 'cSh', 'cGd', 'cOld']) $(q).onchange = () => draw();
 $('zoom').oninput = e => { E.z = E.min * 2 ** (e.target.value / 50); draw(); };
-$('key').onchange = () => { $('keyO').hidden = !$('key').checked; prep(true); }; $('trim').onchange = $('mark').onchange = () => prep(true); $('tol').oninput = () => { $('tolV').textContent = $('tol').value; clearTimeout($('tol').t); $('tol').t = setTimeout(() => E && prep(false), 120); };
-$('apply').onclick = apply; $('undo').onclick = () => { if (E.it.isNew){ const it = E.it; $('ed').close(); dropPic(it); return; } delete change[E.it.id]; $('ed').close(); render(); toast('바꾸기를 취소했습니다'); };
+$('key').onchange = () => { $('keyO').hidden = !$('key').checked; prep(true); }; $('trim').onchange = $('mark').onchange = $('mark2').onchange = () => prep(true); $('tol').oninput = () => { $('tolV').textContent = $('tol').value; clearTimeout($('tol').t); $('tol').t = setTimeout(() => E && prep(false), 120); };
+$('apply').onclick = apply; $('undo').onclick = () => { if (E.it.isNew){ const it = E.it; $('ed').close(); dropPic(it); return; } const pf = profOf(E.it), pc = pf && change[pf.id] && change[pf.id].from === E.it.id; delete change[E.it.id]; if (pc) delete change[pf.id]; $('ed').close(); render(); toast(pc ? '오프닝과 함께 바꾼 캐릭터 설정 배경도 취소했습니다' : '바꾸기를 취소했습니다'); };
 $('dl').onclick = async () => down(await (await fetch(url(now(E.it)))).blob(), E.it.p.split('/').slice(1).join('_'));
 { const c = $('cv'); let p = null; const k = () => evK(c);
   c.onpointerdown = e => { p = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); }; c.onpointermove = e => { if (!p) return; E.x += (e.clientX - p[0]) * k(); E.y += (e.clientY - p[1]) * k(); p = [e.clientX, e.clientY]; draw(); }; c.onpointerup = c.onpointercancel = () => p = null;
