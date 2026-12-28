@@ -114,7 +114,8 @@
       <div><label class="l" for="zoom">확대 <span id="zoomV"></span></label><input type="range" id="zoom" min="-100" max="100" value="0"><span style="font-size:12px;color:var(--dim)">그림을 끌어 옮기고 휠로 확대합니다</span></div>
       <fieldset id="bgF"><legend>배경</legend>
         <label class="ck"><input type="checkbox" id="key">단색 배경 지우기</label>
-        <div id="keyO" hidden><label class="l" for="tol" style="margin-top:6px">지우는 정도 <span id="tolV"></span></label><input type="range" id="tol" min="5" max="120" value="40"></div>
+        <div id="keyO" hidden><label class="l" for="tol" style="margin-top:6px">지우는 정도 <span id="tolV"></span></label><input type="range" id="tol" min="5" max="120" value="40">
+          <label class="ck"><input type="checkbox" id="keyC" checked>초록·파랑 배경은 막힌 곳까지 지우기</label><div id="keyV" style="font-size:12px;color:var(--dim)"></div></div>
         <label class="ck"><input type="checkbox" id="trim">투명한 여백 잘라내기</label>
         <label class="ck"><input type="checkbox" id="mark" checked>오른쪽 아래 생성 표시 지우기</label><div id="markV" style="font-size:12px;color:var(--dim)"></div></fieldset>
       <fieldset id="mkF"><legend>생성 표시</legend><label class="ck"><input type="checkbox" id="mark2" checked>오른쪽 아래 별 표시 지우기</label><div id="markV2" style="font-size:12px;color:var(--dim)"></div></fieldset>
@@ -384,7 +385,7 @@ const CELL = ['메인 그림 (정면·측면·후면)', '1번 칸 · 표정', '2
 // 그림 종류: v = 게임 코드 안의 배열 이름, list = 배열 안 순서대로 [이름, 캐릭터 번호(-1 공통), 소스 파일], alpha = 투명 배경 필요, bg = 미리보기 배경
 const one = (d, f) => CH.map((n, i) => [n, i, `assets/${d}/${f(i)}.webp`]);
 const CAT = [
-  {k: 'cutin', n: '궁극기 연출', v: 'CUTIN', alpha: true, bg: 'chk', list: [['카에데 A', 0, 'assets/cutin/1c_R1.webp'], ...CH.slice(1, 8).map((n, i) => [n, i + 1, `assets/cutin/${FN[i + 1]}_R.webp`]), ['아카네 A', 8, 'assets/cutin/7c_R1.webp'], ['아카네 B', 8, 'assets/cutin/7c_R2.webp'], ['카에데 B', 0, 'assets/cutin/1c_R2.webp']]},
+  {k: 'cutin', n: '궁극기 연출', v: 'CUTIN', alpha: true, bg: 'chk', list: [['카에데 A', 0, 'assets/cutin/1c_R1.webp'], ...CH.slice(1, 8).map((n, i) => [n, i + 1, `assets/cutin/${FN[i + 1]}_R.webp`]), ['아카네', 8, 'assets/cutin/7c_R1.webp'], ['카에데 B', 0, 'assets/cutin/1c_R2.webp']]},
   {k: 'sheet', n: '캐릭터 시트', v: 'SHEET_IMG', alpha: true, bg: 'slate', list: CH.flatMap((n, i) => CELL.map((c, j) => [`${n} · ${c}`, i, `assets/sheet/${i}_${j || 'm'}.webp`]))},
   {k: 'over', n: '게임오버', v: 'GO_IMG', alpha: true, bg: 'chk', list: one('gameover', i => FN[i])},
   {k: 'clear', n: '클리어·엔딩', v: 'CLEAR_IMG', list: [...one('clear', i => i), ['최종 엔딩', -1, 'assets/clear/ending.webp']]},
@@ -417,6 +418,7 @@ function locate(text){
       const r = re.exec(text); if (!r || r.index - last > 60 || text.slice(last, r.index).includes('];')){ ok = false; break; }   // 배열이 일찍 끝나거나 다른 코드가 끼어 있으면 형식이 다른 파일
       const s = r.index + 1 + r[2].length; got.push([s, s + r[3].length]); last = re.lastIndex;
     }
+    if (ok && c.k === 'cutin'){ const r = re.exec(text); if (r && r.index - last < 60 && !text.slice(last, r.index).includes(']')) ok = false; }   // 그림이 더 있으면 0.38.04 이전 파일: 순서가 달라 엉뚱한 그림이 바뀌므로 뺌
     if (ok) got.forEach((g, i) => pos[c.k + i] = g); else miss.push(c.n);
   }
   return {pos, miss};
@@ -475,7 +477,7 @@ async function edit(it, file){
   E = {it, cw: im.naturalWidth, ch: im.naturalHeight, src: null, bmp: null, flip: false, res: 1, q: 31.5, frame: it.cat.alpha ? 'free' : 'same', z: 1, x: 0, y: 0, w: im.naturalWidth, h: im.naturalHeight, tok: 0};
   $('edT').textContent = `${it.cat.n} · ${it.fresh ? `${CH[it.ci]} 새 그림` : itName(it)}`; $('apply').textContent = it.fresh ? '이 그림 더하기' : '이 그림으로 바꾸기'; $('softF').hidden = !(it.cat.k === 'clear' && it.ci >= 0); $('soft').checked = true; $('cur').src = im.src; $('curH').textContent = it.fresh ? '크기 기준 (지금 있는 그림)' : it.isNew ? '더한 그림 (저장 전)' : change[it.id] ? '지금 그림 (바꾼 그림, 저장 전)' : '지금 그림'; $('curM').textContent = `${E.cw}×${E.ch} · ${kb(b64len(now(it)))}`;
   $('newM').textContent = ''; $('cv').hidden = true; $('drop').hidden = false; $('again').hidden = true; $('again').textContent = '다른 그림 고르기'; $('cpB').hidden = true; $('apply').disabled = true; $('undo').hidden = !change[it.id]; $('warn').textContent = '';
-  $('bgF').hidden = !it.cat.alpha; $('key').checked = false; $('keyO').hidden = true; $("trim").checked = !!it.cat.alpha && it.cat.k !== "over"; $('tol').value = 40; $('mark').checked = $('mark2').checked = true; $('markV').textContent = $('markV2').textContent = ''; $('mkF').hidden = !!it.cat.alpha && !isBg(it); $('profF').hidden = !profOf(it); $('shB').hidden = ![3, 4].includes(shCell(it)); $('pfOn').checked = true; $('pfB').hidden = true; if (profOf(it)) $('pfX').value = PROF.CX[it.ci] * 1000;
+  $('bgF').hidden = !it.cat.alpha; $('key').checked = false; $('keyC').checked = true; $('keyV').textContent = ''; $('keyO').hidden = true; $("trim").checked = !!it.cat.alpha && it.cat.k !== "over"; $('tol').value = 40; $('mark').checked = $('mark2').checked = true; $('markV').textContent = $('markV2').textContent = ''; $('mkF').hidden = !!it.cat.alpha && !isBg(it); $('profF').hidden = !profOf(it); $('shB').hidden = ![3, 4].includes(shCell(it)); $('pfOn').checked = true; $('pfB').hidden = true; if (profOf(it)) $('pfX').value = PROF.CX[it.ci] * 1000;
   setBg(it.cat.bg || 'dark'); seg('frame', 'f', E.frame); seg('res', 'r', 1); seg("ql", "q", 31.5); ctlOn(false); await campOpen(it);
   if (!$('ed').open) $('ed').showModal(); if (file) load(file);
 }
@@ -492,6 +494,7 @@ function prep(reset){
   $('markV').textContent = ''; if (!E.it.cat.alpha || isBg(E.it)) $('markV2').textContent = !$('mark2').checked ? '' : wipeStar(x, W, H) ? '별 표시를 찾아 지웠습니다' : '지울 표시가 없습니다';
   if (E.it.cat.alpha && !isBg(E.it)|| isBg(E.it) && $('key').checked){
     const d = x.getImageData(0, 0, W, H), a = d.data; let clear = 0; for (let i = 3; i < a.length; i += 4) if (a[i] < 20) clear++;
+    if (E.bmp !== E.auto){ E.auto = E.bmp; if (!$('key').checked && clear < W * H * .02 && chromaOf(cornerCol(a, W, H))){ $('key').checked = true; $('keyO').hidden = false; } }   // 초록·파랑 단색 배경이면 자동으로 켬 (그림마다 한 번)
     if ($('key').checked){ keyOut(a, W, H, +$('tol').value); } else if (clear < W * H * .02) warn = '배경이 투명하지 않은 그림입니다. 게임에서 네모난 배경이 그대로 보입니다. 배경을 지운 PNG를 쓰거나 "단색 배경 지우기"를 켜 보세요.';
     { const on = isCh(E.it) ? $('cMark').checked : !isBg(E.it) && $('mark').checked, n = on ? wipeMark(a, W, H) : 0; if (on) $('markV').textContent = n ? '생성 표시를 찾아 지웠습니다' : '지울 표시가 없습니다'; if (n || $('key').checked) x.putImageData(d, 0, 0); }
     if ($('trim').checked){ let x0 = W, y0 = H, x1 = -1, y1 = -1; for (let q = 0; q < H; q++) for (let p = 0; p < W; p++) if (a[(q * W + p) * 4 + 3] > 16){ if (p < x0) x0 = p; if (p > x1) x1 = p; if (q < y0) y0 = q; if (q > y1) y1 = q; }
@@ -526,7 +529,21 @@ function wipeMark(a, W, H){
   return hits;
 }
 // 네 모서리 색을 배경색으로 보고, 가장자리와 이어진 비슷한 색만 지움 (그림 안쪽의 같은 색은 남김)
+const cornerCol = (a, W, H) => { const s = [0, W - 1, (H - 1) * W, H * W - 1].map(i => [a[i * 4], a[i * 4 + 1], a[i * 4 + 2]]); return [0, 1, 2].map(j => s.map(v => v[j]).sort((p, q) => p - q).slice(1, 3).reduce((p, q) => p + q) / 2); };
+// 초록(1)·파랑(2) 배경인지: 그 색이 다른 두 색보다 얼마나 센지. 아니면 null
+const chromaOf = c => { const d = c[1] >= c[2] ? 1 : 2, m = c[d] - Math.max(...c.filter((_, j) => j !== d)); return m >= 110 ? {d, m} : null; };
+// 초록·파랑 배경: 픽셀마다 배경색이 섞인 비율만큼 투명하게 하고 섞인 색을 빼냄. 이어져 있지 않은 곳(활 구멍, 머리카락 사이)도 지워지고 청록·흰 이펙트는 남음
+function chromaOut(a, W, H, tol, C, k){
+  const d = k.d, e = d === 1 ? 2 : 1, lo = tol / 40 * .13, hi = 1 - tol / 40 * .05;
+  for (let i = 0; i < W * H * 4; i += 4){
+    const al = Math.min(1, Math.max(0, (1 - Math.min(1, Math.max(0, (a[i + d] - Math.max(a[i], a[i + e])) / k.m)) - lo) / (hi - lo)));
+    if (al <= 0){ a[i] = a[i + 1] = a[i + 2] = a[i + 3] = 0; continue; }
+    if (al < 1) for (let j = 0; j < 3; j++) a[i + j] = Math.min(255, Math.max(0, (a[i + j] - C[j] * (1 - al)) / al));
+    a[i + d] = Math.min(a[i + d], Math.max(a[i], a[i + e])); a[i + 3] = Math.round(a[i + 3] * al);
+  }
+}
 function keyOut(a, W, H, tol){
+  { const C = cornerCol(a, W, H), k = chromaOf(C); $('keyV').textContent = !k ? '' : $('keyC').checked ? `${k.d === 1 ? '초록' : '파랑'} 배경으로 인식했습니다. 그림 안에 같은 색이 있으면 함께 지워지니, 그때는 위 칸을 꺼 주세요.` : '가장자리와 이어진 배경만 지웁니다.'; if (k && $('keyC').checked){ chromaOut(a, W, H, tol, C, k); return; } }
   const s = [0, W - 1, (H - 1) * W, H * W - 1].map(i => [a[i * 4], a[i * 4 + 1], a[i * 4 + 2]]), md = j => s.map(v => v[j]).sort((p, q) => p - q).slice(1, 3).reduce((p, q) => p + q) / 2, R = md(0), G = md(1), B = md(2);
   const dist = i => Math.hypot(a[i * 4] - R, a[i * 4 + 1] - G, a[i * 4 + 2] - B), seen = new Uint8Array(W * H), st = new Int32Array(W * H); let n = 0; const T = tol * 1.6;
   const add = i => { if (!seen[i] && dist(i) < T){ seen[i] = 1; st[n++] = i; } };
@@ -839,7 +856,7 @@ document.querySelectorAll('#ql button').forEach(b => b.onclick = () => { E.q = +
 $('fCover').onclick = () => fit('cover'); $('fContain').onclick = () => fit('contain'); $('fFlip').onclick = () => { E.flip = !E.flip; draw(); };
 $('pfOn').onchange = $('pfX').oninput = profDraw; $('shB').onclick = shCrop; $('soft').onchange = () => E && E.src && draw(); $('fHome').onclick = () => fit(); $('cpB').onclick = campCur; $('rot').oninput = e => { E.a = +e.target.value; draw(); }; $('cMark').onchange = () => prep(false); for (const q of ['cTone', 'cSh', 'cGd', 'cOld']) $(q).onchange = () => draw();
 $('zoom').oninput = e => { E.z = E.min * 2 ** (e.target.value / 50); draw(); };
-$('key').onchange = () => { $('keyO').hidden = !$('key').checked; prep(true); }; $('trim').onchange = $('mark').onchange = $('mark2').onchange = () => prep(true); $('tol').oninput = () => { $('tolV').textContent = $('tol').value; clearTimeout($('tol').t); $('tol').t = setTimeout(() => E && prep(false), 120); };
+$('key').onchange = () => { $('keyO').hidden = !$('key').checked; prep(true); }; $('trim').onchange = $('keyC').onchange = $('mark').onchange = $('mark2').onchange = () => prep(true); $('tol').oninput = () => { $('tolV').textContent = $('tol').value; clearTimeout($('tol').t); $('tol').t = setTimeout(() => E && prep(false), 120); };
 $('apply').onclick = apply; $('undo').onclick = () => { if (E.it.isNew){ const it = E.it; $('ed').close(); dropPic(it); return; } const pf = profOf(E.it), pc = pf && change[pf.id] && change[pf.id].from === E.it.id; delete change[E.it.id]; if (shCell(E.it) === 0) delete shSrc[E.it.ci]; if (pc) delete change[pf.id]; $('ed').close(); render(); toast(pc ? '오프닝과 함께 바꾼 캐릭터 설정 배경도 취소했습니다' : '바꾸기를 취소했습니다'); };
 $('dl').onclick = async () => down(await (await fetch(url(now(E.it)))).blob(), E.it.p.split('/').slice(1).join('_'));
 { const c = $('cv'); let p = null; const k = () => evK(c);
