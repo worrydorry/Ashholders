@@ -64,7 +64,7 @@
   .gb{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px;padding:12px 14px} .gb .card{width:100%} .sr2{display:flex;align-items:center;gap:8px;min-height:8px;padding-top:6px} .sr2 label,.sh label{display:flex;align-items:center;gap:6px;font-size:13px} .sr2 label{flex:1} .sr2 .num,.sh .num{width:72px} .sr2 .u,.sh .u{color:var(--dim)} .sr2 .rm{padding:3px 9px;font-size:12px;margin-left:auto}
   .bcr{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:14px;padding:12px;align-items:start} @media (max-width:900px){.bcr{grid-template-columns:1fr}} .bp{position:relative;--r:1.7778;aspect-ratio:var(--r);container-type:size;border-radius:6px;overflow:hidden;background:#000} .bp img{width:100%;height:100%;display:block} .bpf{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px;color:var(--dim)}
   .bl{margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:42cqw;text-align:center;font-weight:700;font-size:3.7cqh;line-height:1.42;letter-spacing:.01em;word-break:keep-all;text-wrap:balance;-webkit-text-stroke:.24em #1a110b;paint-order:stroke fill;stroke-linejoin:round;cursor:grab;touch-action:none;user-select:none} .bl span{display:inline-block} .bl:hover,.bl.mv{outline:1.5px dashed #fff;outline-offset:4px} .bl.mv{cursor:grabbing}
-  .edv{position:absolute;inset:0;background:rgba(0,0,0,.72);pointer-events:none} .edf{position:absolute;transform:translate(-50%,-50%);width:6.8%;aspect-ratio:1;border-radius:50%;border:2px solid #fff3c4;background:rgba(20,14,8,.35);box-shadow:0 0 0 1px #1a110b;color:#fff;font:600 clamp(8px,2.6cqh,12px)/1 system-ui,sans-serif;display:grid;place-items:center;text-shadow:0 0 3px #000,0 0 3px #000;cursor:grab;touch-action:none;user-select:none;white-space:nowrap}
+  .edb{position:absolute;border:1.5px dashed rgba(255,224,138,.9);background:rgba(255,224,138,.08);cursor:move;touch-action:none;box-sizing:border-box} .edb:hover{background:rgba(255,224,138,.2)} .edb u{position:absolute;right:-5px;bottom:-5px;width:12px;height:12px;background:#ffe08a;border:1px solid #1a110b;cursor:nwse-resize} .edv{position:absolute;inset:0;background:rgba(0,0,0,.72);pointer-events:none} .edf{position:absolute;transform:translate(-50%,-50%);z-index:1;width:5.4%;aspect-ratio:1;border-radius:50%;border:2px solid #fff3c4;background:rgba(20,14,8,.35);box-shadow:0 0 0 1px #1a110b;color:#fff;font:600 clamp(8px,2.6cqh,12px)/1 system-ui,sans-serif;display:grid;place-items:center;text-shadow:0 0 3px #000,0 0 3px #000;cursor:grab;touch-action:none;user-select:none;white-space:nowrap}
   .gb.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,470px),1fr))} .cr{display:grid;grid-template-columns:178px minmax(0,1fr);gap:12px;align-items:start} .say{border:1px solid var(--line);border-radius:8px;overflow:hidden} .say .tr{padding:7px 11px} .say .tr textarea{padding:6px 9px;line-height:1.6;font-size:14px}
   .skh{display:flex;align-items:center;gap:9px;flex-wrap:wrap} .skh input{background:#0f1216;border:1px solid #39424f;border-radius:6px;padding:4px 10px;font:inherit;color:inherit;width:220px;max-width:100%} .skh.ch input{border-color:var(--ember)} .skh.er input{border-color:var(--bad)} .skh button{padding:2px 9px;font-size:12px} .skh em{font-style:normal;font-weight:400;font-size:12px;color:var(--ember2)} .skh em.bad{color:var(--bad)}
   .plus{min-height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:2px dashed #465163;background:none;border-radius:8px;color:var(--dim);white-space:normal} .plus b{font-size:26px;line-height:1;color:var(--ember2);font-weight:400} .plus span{color:var(--ink)} .plus small{font-size:12px} .plus:hover,.plus.over{border-color:var(--ember2)}
@@ -120,6 +120,7 @@
       <fieldset id="mkF"><legend>생성 표시</legend><label class="ck"><input type="checkbox" id="mark2" checked>오른쪽 아래 별 표시 지우기</label><div id="markV2" style="font-size:12px;color:var(--dim)"></div></fieldset>
       <div id="bgN" hidden style="font-size:12px;color:var(--dim)">종이 바깥이 흰색인 그림이면 "단색 배경 지우기"를 켜 주세요. 모닥불 위치는 지금 그림과 같아야 캐릭터가 어긋나지 않습니다.</div>
       <fieldset id="campF" hidden><legend>캠프에 맞추기</legend>
+        <label class="l" for="rot">각도 <span id="rotV"></span></label><input type="range" id="rot" min="-20" max="20" step="0.1" value="0">
         <label class="ck"><input type="checkbox" id="cTone" checked>밤 톤과 불빛 넣기</label>
         <label class="ck"><input type="checkbox" id="cSh" checked>바닥 그림자 넣기</label>
         <label class="ck"><input type="checkbox" id="cMark" checked>오른쪽 아래 생성 표시 지우기</label>
@@ -130,6 +131,8 @@
       <fieldset><legend>화질과 용량</legend><div class="seg" id="ql"><button data-q="30">용량 우선</button><button data-q="31.5">자동</button><button data-q="36">화질 우선</button></div></fieldset>
       <fieldset id="profF" hidden><legend>캐릭터 설정 배경</legend><label class="ck"><input type="checkbox" id="pfOn" checked>이 그림에서 잘라 함께 바꾸기</label>
         <div id="pfB"><canvas id="pfC" width="160" height="240" style="display:block;margin:8px 0;border-radius:4px;background:#000"></canvas><label class="l" for="pfX">자르는 자리 (왼쪽 ↔ 오른쪽)</label><input type="range" id="pfX" min="0" max="1000"></div></fieldset>
+      <button id="cpB" hidden>지금 그림 다시 불러오기</button>
+      <button id="shB" hidden>메인 그림에서 잘라 쓰기</button>
       <label class="ck" id="softF"><input type="checkbox" id="soft" checked>가장자리 부드럽게 (지금 그림들과 같게)</label>
       <div class="warn" id="warn"></div>
       <button id="again" hidden>다른 그림 고르기</button>
@@ -157,8 +160,8 @@
 // 값은 게임 파일의 <script id="tune"> (소스는 tune.json). 종류: p % · pp 확률 % · s 초 · iv 간격 초(0이 될 수 없음) · px 거리 · d 각도 · x 배 · i 개수(정수) · n 숫자
 const CKEY = ['kaede', 'lucy', 'fiona', 'roxy', 'raven', 'veronica', 'angelica', 'rin', 'akane'];
 const SKNAME = [
-  ['회전 베기', '광폭화', '돌진 베기', '검의 폭풍'], ['다이너마이트', '쌍권총 난사', '구르기', '죽음의 꽃'], ['십자베기', '왕녀의 축복', '방패돌진', '강림'], ['지면 강타', '파이프 회전', '데들리 차지', '쇠파이프 난타'], ['꿰뚫는 화살', '화약 연막탄', '후퇴 사격', '화살비'],
-  ['휘감아 던지기', '고통의 낙인', '채찍 낚아채기', '연쇄 형벌'], ['낙엽쓸기', '사신의 춤', '흡혈돌진', '수확의 시간'], ['백열각', '기합', '질풍소퇴', '천수관음'], ['회전수리검', '은신', '분신술', '다중분신']];
+  ['회전 베기', '광폭화', '돌진 베기', '검의 폭풍'], ['다이너마이트', '쌍권총 난사', '구르기', '죽음의 꽃'], ['십자베기', '왕녀의 축복', '방패돌진', '강림'], ['지면 강타', '파이프 회전', '돌격', '쇠파이프 난타'], ['꿰뚫는 화살', '화약 연막탄', '후퇴 사격', '화살비'],
+  ['휘감아 던지기', '고통의 낙인', '낚아채기', '여왕의 채찍'], ['장미의 춤', '바람의 춤', '나비의 춤', '사신의 춤'], ['백열각', '기합', '질풍소퇴', '천수관음'], ['회전수리검', '은신', '분신술', '환영분신']];
 // 지금 기술 이름: 게임 파일의 화면 글(skill)에 있으면 그것, 이전 파일이면 위 이름표
 const skP = (ci, k) => `skill.${CKEY[ci]}.${k}`, hasSk = () => files.length && files[0].texts && files[0].texts.skill;
 const skNow = (ci, k) => hasSk() ? tCur(skP(ci, k)) : SKNAME[ci][['Q', 'E', 'Shift', 'R'].indexOf(k)];
@@ -176,21 +179,22 @@ const LS = {
   'fiona.R.R': ['착지·장판 반경', 'px'], 'fiona.R.m1': ['착지 피해 배율', 'p'], 'fiona.R.m2': ['장판 한 번 피해 배율', 'p'], 'fiona.R.dur': ['장판 지속시간', 'iv'], 'fiona.R.every': ['장판 타격 간격', 'iv'], 'fiona.R.healN': ['장판 회복 횟수', 'i'], 'fiona.R.heal': ['장판 회복량 (한 번, 최대 체력 비율)', 'p'], 'fiona.R.air': ['공중에 있는 시간', 's'],
   'roxy.Q.step': ['폭발 사이 거리', 'px'], 'roxy.Q.gap': ['폭발 간격', 'iv'], 'roxy.Q.n': ['폭발 횟수', 'i'], 'roxy.Q.push': ['마지막 폭발이 밀어내는 거리', 'px'], 'roxy.Shift.w': ['돌진 판정 반폭', 'px'], 'roxy.Shift.R': ['착지 반경', 'px'], 'roxy.R.n': ['연타 횟수', 'i'], 'roxy.R.m1': ['연타 피해 배율', 'p'], 'roxy.R.m2': ['마지막 일격 피해 배율', 'p'], 'roxy.R.push': ['마지막 일격이 밀어내는 거리', 'px'],
   'raven.basic.speed': ['화살 속도 배율', 'x1'], 'raven.Q.range': ['기준 사거리', 'px', '실제 사거리 = 기준 사거리 × 사거리 배율. 후퇴 사격도 같음'], 'raven.Q.rangeMul': ['사거리 배율', 'x1'], 'raven.Q.w': ['화살 반폭', 'px'], 'raven.E.slow': ['연막 안 몬스터 이동속도', 'p'], 'raven.Shift.cd': ['쿨타임', 'iv', '은신이 끝난 뒤부터'], 'raven.Shift.m': ['발당 피해 배율', 'p'], 'raven.Shift.kb': ['도착 넉백 반경', 'px'], 'raven.R.root': ['처음 맞은 몬스터 속박', 's'], 'raven.entry.m': ['발당 피해 배율', 'p'],
-  'veronica.basic.R': ['타격 반경', 'px'], 'veronica.basic.next': ['다음 대상을 찾는 거리', 'px', '연쇄 형벌에도 적용'], 'veronica.Q.R1': ['휘두르는 원의 반경', 'px'], 'veronica.Q.hitR': ['감긴 몬스터 주변 타격 반경', 'px'], 'veronica.Q.m1': ['휘두르기 피해 배율', 'p'], 'veronica.Q.m2': ['떨어진 자리 피해 배율', 'p'], 'veronica.Q.throw': ['던지는 거리', 'px'], 'veronica.Q.R2': ['떨어진 자리 반경', 'px'],
+  'veronica.basic.R': ['타격 반경', 'px'], 'veronica.basic.next': ['다음 대상을 찾는 거리', 'px', '여왕의 채찍에도 적용'], 'veronica.Q.R1': ['휘두르는 원의 반경', 'px'], 'veronica.Q.hitR': ['감긴 몬스터 주변 타격 반경', 'px'], 'veronica.Q.m1': ['휘두르기 피해 배율', 'p'], 'veronica.Q.m2': ['떨어진 자리 피해 배율', 'p'], 'veronica.Q.throw': ['던지는 거리', 'px'], 'veronica.Q.R2': ['떨어진 자리 반경', 'px'],
   'veronica.E.taken': ['낙인 대상이 받는 피해', 'p', '130% = 받는 피해 30% 증가'], 'veronica.E.n': ['처음 찍는 대상 수', 'i'], 'veronica.E.R': ['낙인이 퍼지는 반경', 'px'], 'veronica.E.hops': ['전이 횟수', 'i0'], 'veronica.E.hopR': ['전이 거리', 'px'], 'veronica.E.hopT': ['전이될 때 더해지는 시간', 's'], 'veronica.E.slow': ['낙인 대상의 이동속도', 'p'], 'veronica.E.dur': ['낙인 지속시간', 'iv'],
   'veronica.Shift.roll': ['대상이 없을 때 구르는 거리', 'px'], 'veronica.Shift.R': ['도착 타격 반경', 'px'], 'veronica.Shift.rollKb': ['구르기 끝 넉백 반경', 'px'], 'veronica.R.reach': ['첫 대상을 찾는 거리', 'px'], 'veronica.R.n': ['한 번에 이어지는 연쇄 수', 'i'], 'veronica.R.R': ['연쇄 타격 반경', 'px'], 'veronica.R.bind': ['끝난 뒤 결박 시간', 's'],
   'angelica.basic.R2': ['2타 반경', 'px'], 'angelica.Q.pull': ['당기는 반경', 'px'], 'angelica.Q.ring': ['당겨 놓는 원의 반경', 'px'], 'angelica.Q.outer': ['베기 반경', 'px'], 'angelica.Q.inner': ['베기 안쪽 여유 (0.36.03까지)', 'px'], 'angelica.Q.m1': ['당기기 피해 배율', 'p'], 'angelica.Q.m2': ['베기 피해 배율', 'p'], 'angelica.E.spd': ['공격속도 배율', 'x1'],
-  'angelica.Shift.leechT': ['흡혈 시간', 's'], 'angelica.Shift.leechCap': ['흡혈 상한 (최대 체력 비율)', 'p', '수확의 시간에도 적용'], 'angelica.Shift.leech': ['흡혈 비율 (준 피해의)', 'p', '수확의 시간에도 적용'], 'angelica.R.m1': ['지속 피해 배율', 'p'], 'angelica.R.m2': ['마무리 피해 배율', 'p'], 'angelica.R.gather': ['마무리로 모으는 정면 거리', 'px'], 'angelica.R.R2': ['마무리 반경', 'px'],
+  'angelica.Shift.leechT': ['흡혈 시간', 's'], 'angelica.Shift.leechCap': ['흡혈 상한 (최대 체력 비율)', 'p', '사신의 춤에도 적용'], 'angelica.Shift.leech': ['흡혈 비율 (준 피해의)', 'p', '사신의 춤에도 적용'], 'angelica.R.m1': ['지속 피해 배율', 'p'], 'angelica.R.m2': ['마무리 피해 배율', 'p'], 'angelica.R.gather': ['마무리로 모으는 정면 거리', 'px'], 'angelica.R.R2': ['마무리 반경', 'px'],
   'rin.basic.half': ['몬스터를 찾는 각도 (±)', 'd', '바라보는 방향 기준. 백열각 조준은 공통의 근접 조준 각도를 씀'], 'rin.basic.m': ['1타·2타 피해 배율 (각각)', 'p'], 'rin.basic.R': ['타격 반경', 'px'], 'rin.basic.gap': ['1타와 2타 사이 거리', 'px'], 'rin.Q.R': ['사거리', 'px'], 'rin.R.reach': ['몬스터를 찾는 반경', 'px'], 'rin.R.R': ['타격 반경', 'px'], 'rin.R.pull': ['타격마다 끌어당기는 반경', 'px'], 'rin.R.out': ['마지막 타격이 밀어내는 반경', 'px'], 'rin.R.stun': ['맞은 몬스터 경직', 's'], 'rin.E.R': ['적용 반경', 'px'], 'rin.Shift.R': ['도착 피해 반경', 'px'],
   'akane.Q.fwd': ['나가는 거리', 'px'], 'akane.Q.back': ['돌아오는 거리', 'px'], 'akane.Q.w': ['톱날 판정 반경', 'px'], 'akane.Q.m': ['피해 배율 (가는 길·오는 길 각각)', 'p'], 'akane.Q.tFwd': ['나가는 시간', 'iv'], 'akane.Q.tBack': ['돌아오는 시간', 'iv'], 'akane.E.n': ['은신 수리검 개수', 'i2', '더미와 분신의 수리검에도 적용'], 'akane.E.fan': ['은신 수리검 부채꼴 각도', 'd'], 'akane.E.range': ['은신 수리검 사거리', 'px', '더미와 분신은 이 값의 2/3'], 'akane.E.m': ['은신 수리검 피해 배율 (개당)', 'p', '더미와 분신의 수리검에도 적용'], 'akane.E.dur': ['은신 시간', 's'], 'akane.Shift.decoyT': ['더미 지속시간', 'iv'], 'akane.Shift.lure': ['더미가 끌어들이는 반경', 'px'], 'akane.R.dur': ['분신 지속시간', 'iv'],
-  'common.crit': ['기본 치명타 확률', 'pp'], 'common.critMul': ['치명타 피해 배율', 'x'], 'common.move': ['기본 이동속도', 'n1'], 'common.pickup': ['획득 반경', 'px'], 'common.hpPerLv': ['레벨마다 최대 체력', 'p'], 'common.cdrMin': ['쿨타임 감소 한도 (남는 비율)', 'p1'], 'common.meleeBase': ['근접 기본 반경 (사거리에 더함)', 'px'], 'common.bulletSpeed': ['탄 속도', 'n1'], 'common.bulletR': ['탄 굵기 (반지름)', 'px'], 'common.aimMelee': ['근접 조준 각도 (±)', 'd'], 'common.aimFar': ['원거리 조준 각도 (±)', 'd'], 'common.slow': ['감속된 몬스터의 이동속도', 'p', '수확의 시간·기합·질풍소퇴·린 교대 등장'], 'common.bandage': ['붕대 회복량 (최대 체력 비율)', 'p'], 'common.hubHeal': ['거점 회복 (초당, 최대 체력 비율)', 'p'],
+  'common.bandageCd': ['붕대 쿨타임', 's'], 'roxy.basic.stun': ['밀려난 뒤 경직 시간', 's'], 'rin.Q.rep': ['칸마다 차는 횟수 (전체 횟수는 4배)', 'i'],
+  'common.crit': ['기본 치명타 확률', 'pp'], 'common.critMul': ['치명타 피해 배율', 'x'], 'common.move': ['기본 이동속도', 'n1'], 'common.pickup': ['획득 반경', 'px'], 'common.hpPerLv': ['레벨마다 최대 체력', 'p'], 'common.cdrMin': ['쿨타임 감소 한도 (남는 비율)', 'p1'], 'common.meleeBase': ['근접 기본 반경 (사거리에 더함)', 'px'], 'common.bulletSpeed': ['탄 속도', 'n1'], 'common.bulletR': ['탄 굵기 (반지름)', 'px'], 'common.aimMelee': ['근접 조준 각도 (±)', 'd'], 'common.aimFar': ['원거리 조준 각도 (±)', 'd'], 'common.slow': ['감속된 몬스터의 이동속도', 'p', '사신의 춤·기합·질풍소퇴·린 교대 등장'], 'common.bandage': ['붕대 회복량 (최대 체력 비율)', 'p'], 'common.hubHeal': ['거점 회복 (초당, 최대 체력 비율)', 'p'],
   'common.ultCost': ['궁극기 필요 포인트', 'n1'], 'common.shiftDist': ['Shift 이동 거리', 'px'], 'common.shiftKb': ['구르기 도착 넉백 반경', 'px'],
   'common.cheerT': ['응원 지속시간', 's'], 'common.cheerAtk': ['카에데 응원: 공격력', 'x'], 'common.cheerSpd': ['루시 응원: 공격속도', 'x1'], 'common.cheerDef': ['피오나 응원: 방어력', 'n'], 'common.cheerCrit': ['레이븐·아카네 응원: 치명타 확률 추가', 'pp'], 'common.cheerDrain': ['베로니카 응원: 적중마다 회복', 'p'], 'common.cheerWide': ['안젤리카 응원: 기본공격 범위', 'x'], 'common.cheerMove': ['린 응원: 이동속도', 'x'],
   'up.atk': ['공격력', 'p'], 'up.spd': ['공격속도', 'p'], 'up.area': ['공격 범위', 'p'], 'up.move': ['이동속도', 'p'], 'up.cdr': ['스킬 쿨타임 감소', 'p'], 'up.crit': ['치명타 확률', 'p'], 'up.def': ['방어력', 'n'], 'up.pickup': ['획득 범위', 'p'], 'up.hregen': ['필드 체력 재생 (초당)', 'p'],
   'up.comboAtk': ['카에데 연속 베기: 공격력', 'p'], 'up.comboSpd': ['카에데 연속 베기: 공격속도', 'p'], 'up.comboP': ['카에데 연속 베기: 추가 베기 확률', 'pp'], 'up.comboM': ['카에데 연속 베기: 추가 베기 피해', 'p'], 'up.counterBase': ['피오나 반격: 기본 확률', 'pp'], 'up.counter': ['피오나 반격: 단계마다 확률', 'pp'], 'up.counterM': ['피오나 반격: 피해 배율', 'p'], 'up.counterHeal': ['피오나 반격: 단계마다 회복', 'p'], 'up.prange': ['록시 쇠파이프 범위', 'p'], 'up.multiM': ['레이븐 멀티샷: 추가 화살 피해', 'p'], 'up.lashM': ['베로니카 연쇄 타수: 앞 타 대비 피해', 'p'], 'up.lashR': ['베로니카 연쇄 타수: 앞 타 대비 범위', 'p'], 'up.reap': ['안젤리카 끌어모으기: 1타 피해', 'p'], 'up.onetwo': ['린 기본공격 강화: 피해', 'p'], 'up.njevade': ['아카네 회피반격: 단계마다 회피 확률', 'pp'], 'up.njevadeT': ['아카네 회피반격: 은신 시간', 's'],
   'weapon.matMul': ['재질 공격력 배수', 'x1', '재질이 하나 오를 때마다 이 값의 세제곱을 곱함 (1.2 → 1.728배)'], 'weapon.enhOver': ['+11부터 단계마다 공격력', 'p'], 'weapon.opt.atk': ['옵션 공격력', 'p'], 'weapon.opt.spd': ['옵션 공격속도', 'p'], 'weapon.opt.crit': ['옵션 치명타 확률', 'p'], 'weapon.opt.range': ['옵션 공격 범위', 'p'], 'weapon.opt.move': ['옵션 이동속도', 'p', '방어구에도 적용'], 'weapon.opt.pickup': ['옵션 획득 범위', 'p', '방어구에도 적용'], 'weapon.opt.pen': ['옵션 방어 관통', 'p'],
   'armor.defCap': ['방어력 상한', 'n1'], 'armor.hpPerStep': ['단계마다 기본 최대 체력', 'p', '재질이 하나 오르면 3단계'], 'armor.enhHp': ['강화 체력 계수', 'n'], 'armor.opt.hp': ['옵션 최대 체력', 'p'],
-  'mob.allHp': ['전체 체력 배율', 'x1'], 'mob.allDmg': ['전체 공격력 배율', 'x'], 'zone.mid': ['스테이지모드의 거리 기준', 'p', '지역 안 어디를 기준으로 셀지 (0% 시작 · 50% 가운데 · 100% 끝)'], 'zone.hpPow': ['지역마다 체력 배수', 'x1'], 'zone.hpDist': ['지역 끝에서 체력 증가', 'p'], 'zone.dmgPow': ['지역마다 공격력 배수', 'x1'], 'zone.dmgDist': ['지역 끝에서 공격력 증가', 'p'], 'zone.rewPow': ['지역마다 보상 배수', 'x1'], 'zone.rewDist': ['지역 끝에서 보상 증가', 'p'],
+  'mob.allHp': ['전체 체력 배율', 'x1'], 'mob.infHp': ['ENDLESS GAME 체력 배율', 'x', '스테이지모드보다 몇 배인지. 전체 체력 배율에 한 번 더 곱합니다'], 'mob.allDmg': ['전체 공격력 배율', 'x'], 'zone.mid': ['스테이지모드의 거리 기준', 'p', '지역 안 어디를 기준으로 셀지 (0% 시작 · 50% 가운데 · 100% 끝)'], 'zone.hpPow': ['지역마다 체력 배수', 'x1'], 'zone.hpDist': ['지역 끝에서 체력 증가', 'p'], 'zone.dmgPow': ['지역마다 공격력 배수', 'x1'], 'zone.dmgDist': ['지역 끝에서 공격력 증가', 'p'], 'zone.rewPow': ['지역마다 보상 배수', 'x1'], 'zone.rewDist': ['지역 끝에서 보상 증가', 'p'],
   'boss.hp': ['체력 배율', 'x1'], 'boss.dmg': ['공격력 배율', 'x'], 'boss.armor': ['방어 배율', 'x'], 'boss.armorMax': ['방어 상한', 'pp'], 'boss.p': ['기본 등장 확률 (몬스터 하나마다)', 'pp'], 'boss.after': ['확률이 오르기 시작하는 시간', 's'], 'boss.step': ['확률이 오르는 간격', 'iv'],
   'spawn.cap': ['최대 몬스터 수', 'i'], 'spawn.capHub': ['최대 몬스터 수 (거점 근처)', 'i'], 'spawn.cap1': ['최대 몬스터 수 (1지역)', 'i'], 'spawn.wave': ['한 번에 나오는 수', 'i'], 'spawn.every1': ['나오는 간격 (1지역)', 'iv'], 'spawn.every23': ['나오는 간격 (2·3지역)', 'iv'], 'spawn.every4': ['나오는 간격 (4지역부터)', 'iv'],
   'bld.upDmg': ['포탑 업그레이드: 단계마다 공격력', 'x1'], 'bld.upSpd': ['포탑 업그레이드: 단계마다 공격속도', 'x1'], 'bld.upHp': ['포탑 업그레이드: 단계마다 내구', 'p'], 'bld.coreHp': ['중앙 거점 안 내구 배율', 'x1'], 'bld.crit': ['포탑 치명타 확률', 'pp'], 'bld.wallBlock': ['방벽이 탄을 막을 확률', 'pp'],
@@ -198,7 +202,7 @@ const LS = {
 };
 const MOBN = {walker: '일반', runner: '달리는', brute: '덩치', armored: '갑옷', ranged: '원거리 일반', rbrute: '원거리 덩치'}, LM = {hp: ['체력', 'n1'], spd: ['이동속도', 'n'], dmg: ['공격력', 'n'], armor: ['방어 (받는 피해 감소)', 'pp'], shotRange: ['탄 사거리', 'px'], shotEvery: ['발사 간격', 'iv'], shotR: ['탄 반지름', 'px'], shotSpeed: ['탄 속도', 'n1']};
 const BLDN = {wall_wood: '나무 벽', wall_stone: '돌 벽', wall_iron: '철 방벽', furnace: '화로', refinery: '정제기', lumber: '벌목장', quarry: '채석장', crossbow: '자동석궁', turret: '자동포탑', turret2: '강철 포탑'}, LB = {hp: ['내구', 'n1'], range: ['사거리', 'px'], rate: ['공격 간격', 'iv'], dmg: ['공격력', 'n']};
-const MATN = ['나무', '돌', '구리', '철', '강철', '하이테크'], SIGM = ['나무', '돌', '구리 주괴', '철 주괴', '고철', '석유', '석유'];
+const MATN = ['나무', '돌', '구리', '철', '강철', '하이테크'], SIGM = ['나무', '돌', '구리 주괴', '철 주괴', '강철', '플라스틱', '플라스틱'];
 const NCAT = [{k: 'char', n: '캐릭터·스킬'}, {k: 'common', n: '공통·응원'}, {k: 'upg', n: '레벨업 강화'}, {k: 'gear', n: '무기·방어구'}, {k: 'mob', n: '몬스터·보스'}, {k: 'mix', n: '몬스터 등장 비중'}, {k: 'bld', n: '포탑·건물'}, {k: 'sig', n: '신호 발생기'}];
 const UNIT = {p: '%', pp: '%', p1: '%', s: '초', iv: '초', px: 'px', d: '도', x: '배', x1: '배', i: '', i0: '', i2: '', n: '', n1: ''};
 const get = (o, p) => p.split('.').reduce((a, k) => a == null ? undefined : a[k], o);
@@ -299,12 +303,12 @@ function resetView(){ if (isT()){ if (tView.some(i => i.p in xc) || Object.keys(
 
 // ===================== 화면 글 =====================
 // 게임 파일의 <script id="texts"> (소스는 text.json). 종류: s 한 덩어리 글 · l 한 줄 = 대사 한 장(문단 하나) · d 두 사람 대화 "이름: 대사" · m 안내 문구(여러 줄)
-const TCAT = [{k: 'tSk', n: '기술 이름', d: '캐릭터마다 기술 이름입니다. 스킬 칸, 스킬표, 성장 트리, 도움말의 이름이 함께 바뀝니다. 캐릭터·스킬 메뉴의 제목에서도 고칠 수 있습니다.'}, {k: 'tOpen', n: '오프닝', d: '새로 시작할 때 나오는 오프닝입니다. 한 줄이 문단 하나입니다.'}, {k: 'tMeet', n: '첫 만남·합류', d: '동료를 처음 만날 때와 분실물을 돌려줄 때의 대사입니다. 한 줄이 대화창 한 장입니다.'}, {k: 'tSp', n: '특수 인연 대화', d: '특정 두 사람이 만났을 때 첫 만남 대사 대신 나옵니다. "이름: 대사" 형식으로 한 줄에 한 마디씩 적어 주세요.'},
+const TCAT = [{k: 'tSk', n: '기술 이름', d: '캐릭터마다 기술 이름입니다. 스킬 칸, 스킬표, 성장 트리, 도움말의 이름이 함께 바뀝니다. 캐릭터·스킬 메뉴의 제목에서도 고칠 수 있습니다.'}, {k: 'tOpen', n: '오프닝', d: '새로 시작할 때 나오는 오프닝입니다. 한 줄이 문단 하나입니다.'}, {k: 'tMeet', n: '첫 만남·합류', d: '동료를 처음 만날 때와 분실물을 돌려줄 때의 대사입니다. 한 줄이 대화창 한 장입니다. 첫 만남에서는 자기 이름을 말하는 줄이 나올 때까지 이름이 ???로 보입니다. 그런 줄이 없으면 처음부터 이름이 보입니다.'}, {k: 'tSp', n: '특수 인연 대화', d: '특정 두 사람이 만났을 때 첫 만남 대사 대신 나옵니다. "이름: 대사" 형식으로 한 줄에 한 마디씩 적어 주세요. 영입할 동료가 자기 이름을 말하는 줄이 있으면 그때까지 이름이 ???로 보입니다.'},
   {k: 'tLet', n: '편지', d: '몬스터가 떨어뜨리는 편지입니다. 모든 줄이 대화창 한 장에 함께 나옵니다.'}, {k: 'tSig', n: '신호 발생기 대사', d: '부품을 처음 얻었을 때와 신호 발생기를 설치하기 전의 대사입니다. 한 줄이 대화창 한 장입니다.'}, {k: 'tCamp', n: '클리어 캠프 대사', d: '두 사람 대화와 혼자 하는 말입니다. 대화는 캠프 화면 아래 대화창에, 혼잣말은 대화가 끝난 뒤 캐릭터를 누를 때마다 말풍선으로 차례로 나옵니다.'},
   {k: 'tSolo', n: '단독 클리어 대사', d: '단독 클리어 그림을 누를 때마다 말풍선으로 차례로 나오는 대사입니다. 한 줄에 하나씩, 3줄을 적어 주세요. 그림을 보면서 고치려면 그림의 클리어·엔딩 메뉴를 쓰세요.'},
   {k: 'tProf', n: '캐릭터 설정', d: '캐릭터 시트의 배경 설명 화면입니다. 배경은 한 줄이 문단 하나입니다.'}, {k: 'tMsg', n: '안내·결과 문구', d: '시작 안내와 클리어·패배 결과창의 문구입니다. **별표 두 개**로 감싸면 굵게 나오고, {지역}처럼 중괄호로 된 자리는 게임이 채웁니다.'}];
 TCAT.push({k: 'tBon', n: '갤러리 특전 대사', d: '갤러리에서 특전 그림을 열면 그림 위에 글자로 나오는 대사입니다. 한 줄에 "이름: 대사"로 적고, 비우면 그림만 보입니다. 그림을 보면서 고치거나 글자 위치를 옮기려면 그림의 갤러리 특전 메뉴를 쓰세요.'});
-TCAT.push({k: 'tEnd', n: '엔딩', d: '7스테이지를 클리어한 뒤 나오는 나레이션과, 엔딩 사진에서 얼굴을 누를 때마다 차례로 나오는 말풍선 대사입니다. 나레이션은 한 줄이 문단 하나이고, 따옴표로 시작하는 줄은 노란 글자로 나옵니다. 그림을 보면서 고치거나 얼굴 자리를 옮기려면 그림의 엔딩 메뉴를 쓰세요.'});
+TCAT.push({k: 'tEnd', n: '엔딩', d: '7스테이지를 클리어한 뒤 나오는 나레이션과, 엔딩 사진에서 캐릭터를 누를 때마다 차례로 나오는 말풍선 대사입니다. 나레이션은 한 줄이 문단 하나이고, 따옴표로 시작하는 줄은 노란 글자로 나옵니다. 그림을 보면서 고치거나 누르는 자리를 옮기려면 그림의 엔딩 메뉴를 쓰세요.'});
 TCAT.push({k: 'tPatch', n: '패치 내역', d: '메인 화면과 메뉴의 버전 번호를 누르면 나오는 패치노트입니다. 한 줄이 항목 하나이고, 줄을 더하거나 지울 수 있습니다. 버전 번호와 날짜는 빌드할 때 정해집니다.'});
 const textRe = /<script type="application\/json" id="texts">([\s\S]*?)<\/script>/;
 function textsOf(text){ const m = textRe.exec(text); if (!m) return null; try { return JSON.parse(m[1]); } catch (e){ return null; } }
@@ -318,14 +322,15 @@ function tItems(T){
   CH.forEach((h, i) => { const c = [i];
     for (const q of ['Q', 'E', 'Shift', 'R']) add('tSk', h, q, `skill.${CKEY[i]}.${q}`, 's', c);
     add('tOpen', h, '제목', `opening.${i}.t`, 's', c); add('tOpen', h, '본문', `opening.${i}.L`, 'l', c); add('tOpen', h, '게임을 시작할 때의 첫 대사', `start.${i}`, 'l', c);
-    add('tMeet', h, '첫 만남 (분실물 부탁)', `meet.${i}.meet`, 'l', c); add('tMeet', h, '아직 못 찾았을 때', `meet.${i}.wait`, 'l', c); add('tMeet', h, '돌려줄 때 (합류)', `meet.${i}.join`, 'l', c);
+    add('tMeet', h, '첫 만남 (분실물 부탁)', `meet.${i}.meet`, 'l', c); add('tMeet', h, '아직 못 찾았을 때', `meet.${i}.wait`, 'l', c); add('tMeet', h, '돌려줄 때 (합류)', `meet.${i}.join`, 'l', c); add('tMeet', h, '다른 동료의 의뢰를 받은 뒤 독백 ({이름}·{물건}은 게임이 채움)', `relicHint.${i}`, 'm', c);
     add('tLet', h, '편지 내용', `letter.${i}`, 'l', c); add('tSig', h, '부품 첫 획득 (조작 중일 때)', `part.${i}`, 'l', c); add('tSig', h, '부품 첫 획득 (함께 출전했을 때 맞장구)', `partSub.${i}`, 'l', c); add('tSig', h, '설치 전 경고', `sigWarn.${i}`, 'l', c);
     for (const q of ['age', 'wp', 'per', 'bg', 'q']) add('tProf', h, PROFN[q], `profile.${i}.${q}`, q === 'bg' || q === 'q' ? 'l' : 's', c, q === 'q' ? {min: 3, max: 3} : {}); });
   for (const k of Object.keys(T.meetSp || {})){ const [a, b] = k.split('_').map(Number); add('tSp', `${CH[a]}(으)로 ${CH[b]}을(를) 만났을 때`, '대화', 'meetSp.' + k, 'd', [a, b]); }
   for (const k of Object.keys(T.camp || {})){ const [a, b] = k.split('_').map(Number); add('tCamp', `${CH[a]} × ${CH[b]}`, '대화', 'camp.' + k, 'd', [a, b]); }
   CH.forEach((h, i) => add('tCamp', `${h} 혼잣말`, '터치할 때마다 차례로', `solo.${i}`, 'l', [i])); for (const k of Object.keys(MSGN)) add('tMsg', MSGN[k], '문구', 'msg.' + k, 'm', []); for (const [k, x] of Object.entries(T.patch || {})) add('tPatch', `v${k.slice(1).replace(/_/g, '.')} · ${x.d}`, '바뀐 내용', `patch.${k}.n`, 'l', []);
-  add('tEnd', '나레이션', '제목', 'ending.t', 's', []); add('tEnd', '나레이션', '본문', 'ending.L', 'l', []); if (T.ending){ CH.forEach((h, i) => add('tEnd', '사진 속 대사', h, `ending.say.${i}`, 'l', [i])); add('tEnd', '사진 속 대사', '얼굴 자리', 'ending.pos', 'pos', [], {hid: true}); }
-  if (T.bonusPos) for (const [i, h] of [...CH, '전체'].entries()) o.push({cat: 'tBon', sec: `${h} 특전`, n: '대화', p: 'bonusSay.bn' + (i < CH.length ? i : 'all'), k: 'd', c: CH.map((_, q) => q), who: i < CH.length ? [i] : [], opt: true}, {cat: 'tBon', sec: `${h} 특전`, n: '글자 위치', p: 'bonusPos.bn' + (i < CH.length ? i : 'all'), k: 'pos', c: [], hid: true});
+  add('tEnd', '나레이션', '제목', 'ending.t', 's', []); add('tEnd', '나레이션', '본문', 'ending.L', 'l', []); if (T.ending){ CH.forEach((h, i) => add('tEnd', '사진 속 대사', h, `ending.say.${i}`, 'l', [i])); add('tEnd', '사진 속 대사', '얼굴 자리', 'ending.pos', 'pos', [], {hid: true}); add('tEnd', '사진 속 대사', '누르는 자리', 'ending.box', 'pos', [], {hid: true}); }
+  add('tBon', '전체 특전 그림 제목', '1 (왼쪽 위)', 'bonusTitle.bnall', 's', []); add('tBon', '전체 특전 그림 제목', '2 (오른쪽 위)', 'bonusTitle.bnall2', 's', []);
+  if (T.bonusPos) for (const [i, h] of [...CH, '전체 1', ...(T.bonusSay.bnall2 ? ['전체 2'] : [])].entries()) o.push({cat: 'tBon', sec: `${h} 특전`, n: '대화', p: 'bonusSay.bn' + (i < CH.length ? i : i > CH.length ? 'all2' : 'all'), k: 'd', c: CH.map((_, q) => q), who: i < CH.length ? [i] : [], opt: true}, {cat: 'tBon', sec: `${h} 특전`, n: '글자 위치', p: 'bonusPos.bn' + (i < CH.length ? i : i > CH.length ? 'all2' : 'all'), k: 'pos', c: [], hid: true});
   if (T.clearSay) for (const x of allIt()) if (x.cat.k === 'clear' && x.ci >= 0) for (const q of ['n', 'L']) o.push({cat: 'tSolo', sec: `${itName(x)} 단독 그림`, n: q === 'n' ? '엔딩 이름 (구분용, 게임에는 안 나옴)' : '누를 때마다 나오는 대사 (3줄)', p: `clearSay.${x.id}.${q}`, k: q === 'n' ? 's' : 'l', c: [x.ci], opt: true}); return o;
 }
 const T0 = p => get(files[0].texts, p) ?? (p.startsWith('clearSay.') ? (p.endsWith('.L') ? [] : '') : undefined), tCur = p => p in xc ? xc[p] : T0(p), tList = () => files.length && files[0].texts ? tItems(files[0].texts) : [];
@@ -383,7 +388,7 @@ const CAT = [
   {k: 'sheet', n: '캐릭터 시트', v: 'SHEET_IMG', alpha: true, bg: 'slate', list: CH.flatMap((n, i) => CELL.map((c, j) => [`${n} · ${c}`, i, `assets/sheet/${i}_${j || 'm'}.webp`]))},
   {k: 'over', n: '게임오버', v: 'GO_IMG', alpha: true, bg: 'chk', list: one('gameover', i => FN[i])},
   {k: 'clear', n: '클리어·엔딩', v: 'CLEAR_IMG', list: [...one('clear', i => i), ['최종 엔딩', -1, 'assets/clear/ending.webp']]},
-  {k: 'bonus', n: '갤러리 특전', v: 'BONUS_IMG', alpha: false, bg: 'dark', list: [...one('bonus', i => i), ['전체 100%', -1, 'assets/bonus/all.webp']]},
+  {k: 'bonus', n: '갤러리 특전', v: 'BONUS_IMG', alpha: false, bg: 'dark', list: [...one('bonus', i => i), ['전체 100% · 1', -1, 'assets/bonus/all.webp'], ['전체 100% · 2', -1, 'assets/bonus/all2.webp']]},
   {k: 'camp', n: '클리어 캠프', v: 'CAMP_IMG', alpha: true, bg: 'slate', list: [['공통 배경', -1, 'assets/camp/bg.webp'], ...one('camp', i => i)]},
   {k: 'open', n: '오프닝', v: 'OPENING_IMG', list: one('opening', i => i)},
   {k: 'end', n: '엔딩', v: 'END_BG', bg: 'dark', list: [['나레이션 배경', -1, 'assets/clear/ending_bg.webp']]},
@@ -446,7 +451,7 @@ function render(){
   const g = $('grid'); g.innerHTML = ''; $('nums').innerHTML = ''; $('bar').hidden = true; $('hint').hidden = true; if (!files.length) return; if (NCAT.some(x => x.k === cat) || isT()){ renderNum(); return; }
   bad = {}; const c = CAT.find(x => x.k === cat), its = ITEMS.filter(x => x.cat === c && has(x) && (chr === -2 || x.ci === chr || x.id === 'camp0' || c.list.every(q => q[1] === -1)));
   $('hint').hidden = false; $('hint').textContent = (c.alpha ? '투명 배경이 필요한 그림입니다. 배경을 지운 PNG를 넣어 주세요.' : '화면을 꽉 채우는 그림입니다. 틀에 맞춰 잘라서 넣습니다.') + (c.k === 'ground' ? ' 바닥은 이어 붙여 깔리므로 가장자리가 이어지는 그림이어야 합니다.' : '');
-  if (c.k === 'camp') $('hint').textContent = '스테이지 클리어 캠프 화면의 배경과 캐릭터입니다. 캐릭터는 통나무까지 그려진 투명 배경 원본(1344×756, 오른쪽을 보는 자세)을 넣으면 크기, 밤 톤, 그림자를 맞춰 줍니다. 오른쪽 자리는 게임이 좌우로 뒤집어 씁니다. 원본에 모닥불이나 바닥 그림자가 있으면 먼저 지워 주세요.';
+  if (c.k === 'camp') $('hint').textContent = '스테이지 클리어 캠프 화면의 배경과 캐릭터입니다. 캐릭터는 통나무까지 그려진 투명 배경 원본(1344×756, 오른쪽을 보는 자세)을 넣으면 크기, 밤 톤, 그림자를 맞춰 줍니다. 오른쪽 자리는 게임이 좌우로 뒤집어 씁니다. 원본에 모닥불이나 바닥 그림자가 있으면 먼저 지워 주세요. 캐릭터를 누르면 지금 그림이 바로 열려 새 그림 없이도 크기, 각도, 자리를 바꿀 수 있습니다.';
   if (c.k === 'clear'){ const on = files[0].tune && files[0].tune.clearSolo; $('hint').textContent += on ? ' 출현 비율은 스테이지를 클리어했을 때 단독 그림이 나올 확률이고, 나머지는 캠프 화면입니다. 그림을 더하면 단독 그림이 나올 때 그림별 확률에 따라 한 장이 나옵니다. 그림마다 누를 때 나올 대사를 적을 수 있습니다. 두 명이 출전하면 클리어할 때 필드에 있던 캐릭터의 값을 쓰고, 혼자 출전 중이면 항상 단독 그림이 나옵니다.' : ' 출현 비율은 0.36.02 버전 게임 파일부터 고칠 수 있습니다.'; if (on) soloAll(); } if (isGal(c)){ if (c.k === 'cutin') $('hint').textContent += files[0].extra ? ' 새 그림을 더하면 궁극기를 쓸 때마다 확률에 따라 한 장이 나옵니다.' : ' 새 그림 더하기는 0.36.02 버전 게임 파일부터 됩니다.'; renderGal(c, g); return; }
   if (c.k === 'bonus'){ renderBon(c, its); return; } if (c.k === 'end'){ renderEnd(c); return; }
   for (const it of its){
@@ -469,15 +474,15 @@ async function edit(it, file){
   const im = new Image(); im.src = url(now(it)); await im.decode();
   E = {it, cw: im.naturalWidth, ch: im.naturalHeight, src: null, bmp: null, flip: false, res: 1, q: 31.5, frame: it.cat.alpha ? 'free' : 'same', z: 1, x: 0, y: 0, w: im.naturalWidth, h: im.naturalHeight, tok: 0};
   $('edT').textContent = `${it.cat.n} · ${it.fresh ? `${CH[it.ci]} 새 그림` : itName(it)}`; $('apply').textContent = it.fresh ? '이 그림 더하기' : '이 그림으로 바꾸기'; $('softF').hidden = !(it.cat.k === 'clear' && it.ci >= 0); $('soft').checked = true; $('cur').src = im.src; $('curH').textContent = it.fresh ? '크기 기준 (지금 있는 그림)' : it.isNew ? '더한 그림 (저장 전)' : change[it.id] ? '지금 그림 (바꾼 그림, 저장 전)' : '지금 그림'; $('curM').textContent = `${E.cw}×${E.ch} · ${kb(b64len(now(it)))}`;
-  $('newM').textContent = ''; $('cv').hidden = true; $('drop').hidden = false; $('again').hidden = true; $('apply').disabled = true; $('undo').hidden = !change[it.id]; $('warn').textContent = '';
-  $('bgF').hidden = !it.cat.alpha; $('key').checked = false; $('keyO').hidden = true; $("trim").checked = !!it.cat.alpha && it.cat.k !== "over"; $('tol').value = 40; $('mark').checked = $('mark2').checked = true; $('markV').textContent = $('markV2').textContent = ''; $('mkF').hidden = !!it.cat.alpha && !isBg(it); $('profF').hidden = !profOf(it); $('pfOn').checked = true; $('pfB').hidden = true; if (profOf(it)) $('pfX').value = PROF.CX[it.ci] * 1000;
+  $('newM').textContent = ''; $('cv').hidden = true; $('drop').hidden = false; $('again').hidden = true; $('again').textContent = '다른 그림 고르기'; $('cpB').hidden = true; $('apply').disabled = true; $('undo').hidden = !change[it.id]; $('warn').textContent = '';
+  $('bgF').hidden = !it.cat.alpha; $('key').checked = false; $('keyO').hidden = true; $("trim").checked = !!it.cat.alpha && it.cat.k !== "over"; $('tol').value = 40; $('mark').checked = $('mark2').checked = true; $('markV').textContent = $('markV2').textContent = ''; $('mkF').hidden = !!it.cat.alpha && !isBg(it); $('profF').hidden = !profOf(it); $('shB').hidden = ![3, 4].includes(shCell(it)); $('pfOn').checked = true; $('pfB').hidden = true; if (profOf(it)) $('pfX').value = PROF.CX[it.ci] * 1000;
   setBg(it.cat.bg || 'dark'); seg('frame', 'f', E.frame); seg('res', 'r', 1); seg("ql", "q", 31.5); ctlOn(false); await campOpen(it);
   if (!$('ed').open) $('ed').showModal(); if (file) load(file);
 }
 const ctlOn = v => { for (const e of $('ctl').querySelectorAll('fieldset button,fieldset input,#zoom')) e.disabled = !v; };
 async function load(file){
   if (!E) return; let b; try { b = await createImageBitmap(file); } catch (e){ toast('열 수 없는 그림 파일입니다', 'bad'); return; }
-  E.bmp = b; E.flip = false; $('drop').hidden = true; $('cv').hidden = false; $('again').hidden = false; ctlOn(true); prep(true);
+  if (isCh(E.it)) campNew(false); E.bmp = b; E.flip = false; $('drop').hidden = true; $('cv').hidden = false; $('again').hidden = false; ctlOn(true); prep(true);
 }
 // 원본 → (배경 지우기 · 여백 자르기) → E.src 캔버스
 function prep(reset){
@@ -492,7 +497,7 @@ function prep(reset){
     if ($('trim').checked){ let x0 = W, y0 = H, x1 = -1, y1 = -1; for (let q = 0; q < H; q++) for (let p = 0; p < W; p++) if (a[(q * W + p) * 4 + 3] > 16){ if (p < x0) x0 = p; if (p > x1) x1 = p; if (q < y0) y0 = q; if (q > y1) y1 = q; }
       if (x1 >= x0 && (x0 || y0 || x1 < W - 1 || y1 < H - 1)){ out = document.createElement('canvas'); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1; out.getContext('2d').drawImage(c, -x0, -y0); } }
   }
-  E.src = out; E.warn = warn; if (reset || E.frame === 'free' && !isCh(E.it)) fit(); else draw();
+  E.src = out; E.warn = warn; if (shCell(E.it) === 0) E.keep = out; if (reset || E.frame === 'free' && !isCh(E.it)) fit(); else draw();
 }
 // 오른쪽 아래 생성 표시(별 모양 워터마크) 지우기: 다른 그림과 떨어져 있는 네 갈래 별 모양 조각만 찾아 투명하게. 지운 개수를 돌려줌
 // 배경이 꽉 찬 그림의 오른쪽 아래 반투명 별: 별의 투명도 표(48×48)로 덮이기 전 색을 되돌림. 자리: 별 가운데가 오른쪽·아래 끝에서 120픽셀. 찾으면 true
@@ -540,12 +545,13 @@ function fit(mode){
 function paint(c, r){ const x = c.getContext('2d', {willReadFrequently: true}); c.width = Math.round(E.w * r); c.height = Math.round(E.h * r); x.imageSmoothingQuality = 'high';
   let s = E.src, w = s.width * E.z * r, h = s.height * E.z * r;   // 크게 줄일 때는 절반씩 줄여 선명하게
   while (s.width > w * 2.2 && s.width > 64){ const t = document.createElement('canvas'); t.width = Math.ceil(s.width / 2); t.height = Math.ceil(s.height / 2); const y = t.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(s, 0, 0, t.width, t.height); s = t; }
-  x.save(); x.translate(E.x * r, E.y * r); if (E.flip) x.scale(-1, 1); x.drawImage(s, -w / 2, -h / 2, w, h); x.restore(); return c; }
+  x.save(); x.translate(E.x * r, E.y * r); if (E.a) x.rotate(E.a * Math.PI / 180); if (E.flip) x.scale(-1, 1); x.drawImage(s, -w / 2, -h / 2, w, h); x.restore(); return c; }
 let et; function draw(){
-  if (isCh(E.it)) campScene(); else { paint($('cv'), Math.max(1, Math.min(2, 520 / E.h))); if (isBg(E.it)) campOver(); if (softOn(E.it)) soften($('cv')); profDraw(); } $('zoomV').textContent = Math.round(E.z / E.min * 100) + '%'; $('zoom').value = Math.round(Math.log2(E.z / E.min) * 50); $('tolV').textContent = $('tol').value;
+  if (isCh(E.it)) campScene(); else { paint($('cv'), Math.max(1, Math.min(2, 520 / E.h))); if (isBg(E.it)) campOver(); if (softOn(E.it)) soften($('cv')); profDraw(); } $('zoomV').textContent = Math.round(E.z / E.min * 100) + '%'; $('zoom').value = Math.round(Math.log2(E.z / E.min) * 50); $('tolV').textContent = $('tol').value; if (isCh(E.it)){ $('rot').value = E.a || 0; $('rotV').textContent = `${(E.a || 0).toFixed(1)}°`; }
   $('apply').disabled = true; $('newM').textContent = '용량 계산 중…'; let w = E.warn || (E.camp && E.camp.w) || ''; const s = E.src;
   if (!w && !E.it.cat.alpha){ const hw = s.width * E.z / 2, hh = s.height * E.z / 2; if (E.x - hw > .5 || E.y - hh > .5 || E.x + hw < E.w - .5 || E.y + hh < E.h - .5) w = '틀에 빈 곳이 있습니다. 빈 곳은 검게 나옵니다.'; }
   if (!w && E.z * E.res > 1.15) w = '새 그림이 틀보다 작아서 늘려 넣습니다. 흐려 보일 수 있습니다.';
+  if (isCh(E.it) && campSame(E)){ $('warn').textContent = ''; clearTimeout(et); ++E.tok; $('newM').textContent = '지금 그림 그대로입니다. 끌어 옮기거나 크기와 각도를 바꿔 보세요.'; return; }
   $('warn').textContent = w; clearTimeout(et); const tok = ++E.tok; et = setTimeout(() => encode(tok), 220);
 }
 const blobOf = (c, q) => new Promise(r => c.toBlob(r, 'image/webp', q));
@@ -567,7 +573,7 @@ async function encode(tok){
   if (tok !== e.tok || E !== e) return; e.out = {blob: best.b, w: c.width, h: c.height}; $('newM').textContent = `${isCh(e.it) ? '저장 크기 ' : ''}${c.width}×${c.height} · ${kb(best.b.size)} (화질 ${Math.round(best.q * 100)})`; $('apply').disabled = false;
 }
 const toB64 = b => new Promise((r, j) => { const f = new FileReader(); f.onload = () => r(f.result.split(',')[1]); f.onerror = j; f.readAsDataURL(b); });
-async function apply(){ const e = E, s = await toB64(e.out.blob); if (!s.startsWith('UklGR')){ toast('그림을 변환하지 못했습니다', 'bad'); return; } const pf = profOf(e.it), pv = pf && $('pfOn').checked ? await profBlob() : null; change[e.it.id] = {b64: s, w: e.out.w, h: e.out.h, blob: e.out.blob}; if (pv) change[pf.id] = {...pv, from: e.it.id}; const nt = e.it.fresh ? addPic(e.it) : ''; $('ed').close(); render(); toast(`${itName(e.it)} 그림${pv ? '과 캐릭터 설정 배경' : ''}을 ${e.it.fresh ? '더했습니다.' + nt : '바꿨습니다.'} 저장 버튼을 눌러야 게임 파일에 들어갑니다.`, 'ok'); }
+async function apply(){ const e = E, s = await toB64(e.out.blob); if (!s.startsWith('UklGR')){ toast('그림을 변환하지 못했습니다', 'bad'); return; } const pf = profOf(e.it), pv = pf && $('pfOn').checked ? await profBlob() : null; change[e.it.id] = {b64: s, w: e.out.w, h: e.out.h, blob: e.out.blob}; if (e.keep) shSrc[e.it.ci] = e.keep; if (pv) change[pf.id] = {...pv, from: e.it.id}; const nt = e.it.fresh ? addPic(e.it) : ''; $('ed').close(); render(); toast(`${itName(e.it)} 그림${pv ? '과 캐릭터 설정 배경' : ''}을 ${e.it.fresh ? '더했습니다.' + nt : '바꿨습니다.'} 저장 버튼을 눌러야 게임 파일에 들어갑니다.`, 'ok'); }
 function down(blob, name){ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 
 // ---------- 오프닝 그림을 바꿀 때 캐릭터 설정 배경(세로 2:3)도 같은 그림에서 잘라 함께 바꿈. 처음 자리는 tools/make_assets_profilebg.py의 CX와 같은 값 ----------
@@ -580,9 +586,27 @@ function profCut(src, c, W, H){   // src: 틀에 맞춘 오프닝 그림
 function profDraw(){ if (!E || !E.src || $('profF').hidden) return; const on = $('pfOn').checked; $('pfB').hidden = !on; if (!on) return; profCut($('cv'), $('pfC'), 160, 240); }
 async function profBlob(){ const a = document.createElement('canvas'), c = document.createElement('canvas'); paint(a, E.res); profCut(a, c, PROF.W, PROF.H); const o = await squeeze(c, E.q, () => true); return o && {b64: await toB64(o.b), w: PROF.W, h: PROF.H, blob: o.b}; }
 
+// ---------- 캐릭터 시트 3·4번 칸: 메인 그림(정면·측면·후면)에서 잘라 쓰기. 이번에 메인 그림을 새로 넣었으면 그 원본(더 선명함)에서 자름 ----------
+const shSrc = {};   // 캐릭터 → 이번에 넣은 메인 그림 원본 (배경을 지운 상태)
+const shCell = it => it.cat.k === 'sheet' ? it.i % 7 : -1, shMain = it => ITEMS.find(x => x.cat.k === 'sheet' && x.i === it.i - it.i % 7);
+// 세 사람 사이의 빈 세로줄(가장 비어 있는 줄)로 나눠 정면(0)·후면(2) 한 사람만 떼어 냄
+function shOne(src, who){
+  const W = src.width, H = src.height, a = src.getContext('2d', {willReadFrequently: true}).getImageData(0, 0, W, H).data, n = new Uint32Array(W); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (a[(y * W + x) * 4 + 3] > 40) n[x]++;
+  const cut = (p, q) => { let b = p, m = 1e9; for (let x = p; x < q; x++){ const v = n[x] * 1000 + Math.abs(x - (p + q) / 2); if (v < m){ m = v; b = x; } } return b; }, c1 = cut(W * .22 | 0, W * .46 | 0), c2 = cut(W * .54 | 0, W * .8 | 0), X0 = who ? c2 : 0, X1 = who ? W : c1;
+  let x0 = X1, x1 = X0, y0 = H, y1 = 0; for (let y = 0; y < H; y++) for (let x = X0; x < X1; x++) if (a[(y * W + x) * 4 + 3] > 40){ if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const c = mkC(x1 - x0 + 1, y1 - y0 + 1); c.getContext('2d').drawImage(src, -x0, -y0); let s = 0, k = 0; const hh = c.height * .1 | 0, d = c.getContext('2d').getImageData(0, 0, c.width, hh).data; for (let i = 3, j = 0; i < d.length; i += 4, j++) if (d[i] > 40){ s += j % c.width; k++; }
+  return {c, hx: k ? s / k : c.width / 2};   // hx: 머리 가운데
+}
+async function shCrop(){
+  const it = E.it, k = shCell(it), m = shMain(it); let s = shSrc[it.ci]; if (!s){ const im = await imOf(m.id); s = mkC(im.naturalWidth, im.naturalHeight); s.getContext('2d').drawImage(im, 0, 0); }
+  const o = shOne(s, k === 4 ? 1 : 0), H = o.c.height, face = it.ci === 0 || it.ci === 2, R = k === 4 ? [-.01, .24] : face ? [-.01, .43] : [.12, .42];   // 자르는 높이 (키 대비): 4번 칸 머리~등 위쪽, 3번 칸 상반신
+  E.bmp = await createImageBitmap(o.c); E.flip = false; $('drop').hidden = true; $('cv').hidden = false; $('again').hidden = false; ctlOn(true); $('key').checked = $('mark').checked = $('trim').checked = false; $('keyO').hidden = true;
+  E.frame = 'same'; seg('frame', 'f', 'same'); prep(true); const z = E.h / ((R[1] - R[0]) * H); E.min = z / 1.6; E.z = z; E.x = E.w / 2 + (o.c.width / 2 - o.hx) * z; E.y = (H / 2 - R[0] * H) * z; draw();
+}
+
 // ---------- 클리어 캠프: 배경 1344×756 위에 캐릭터 칸(780×730px 그림)을 0.75배로 얹음. 게임의 css(#gc-l)와 tools/make_assets_camp.py와 같은 값 ----------
 const CAMP = {W: 780, H: 730, X: 9, Y: 114, K: .75, fx: 669, fy: 606, bg: 'camp0',
-  T: [[.77, 113.6, 61.9], [.8239, 181.7, 69], [.77, -32.6, 30.1], [.77, 199.5, -8.2], [.77, 126.4, 35.6], [.77, 106.9, 47.2], [.77, 127.7, 30.7], [.7238, 3.4, 126.8], [.77, 85.4, 51.6]]};   // 1344×756 원본을 놓는 자리: 배율 · 왼쪽 · 위
+  T: [[0.73, 144.2, 60.3], [0.8581, 145.1, 40.4], [0.7376, -15.9, 59.5], [0.7, 153.3, 80.6], [0.6889, 182.1, 85.3], [0.7888, 79.1, 44.9], [0.7084, 122.6, 93.5], [0.7238, 3.4, 77.8], [0.7496, 102.2, 62.7]]};   // 1344×756 원본을 놓는 자리: 배율 · 왼쪽 · 위
 const isCh = it => it.cat.k === 'camp' && it.ci >= 0, isBg = it => it.id === CAMP.bg;
 const mkC = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const imOf = async id => { const m = new Image(); m.src = url(now(ITEMS.find(x => x.id === id))); await m.decode(); return m; };
@@ -591,6 +615,7 @@ async function campOpen(it){   // 편집창을 캠프용으로
   for (const k of ['fCover', 'fContain']) $(k).hidden = c; $('fHome').hidden = !c; $('frame').parentNode.hidden = c || b; $('res').parentNode.hidden = c; $('trim').parentNode.hidden = c || b; $('curH').parentNode.hidden = c;
   if (b) $('trim').checked = false; if (c){ $('trim').checked = false; $('cOld').checked = false; $('cTone').checked = $('cSh').checked = $('cMark').checked = $('cGd').checked = true; }
   E.camp = c || b ? {im: c ? {bg: await imOf(CAMP.bg), old: await imOf(it.id)} : {a: await imOf('camp1'), b: await imOf('camp3')}} : null;
+  if (c) await campCur();
 }
 // 처음 자리: 같은 규격(16:9)의 원본은 지금 그림을 만든 자리 그대로, 이 툴에서 내려받은 칸 그림은 그대로, 그 밖에는 지금 그림과 발끝·높이를 맞춤
 function campHome(){
@@ -598,13 +623,17 @@ function campHome(){
   if (sw === CAMP.W && sh === CAMP.H){ E.z = E.min = 1; E.x = sw / 2; E.y = sh / 2; }
   else if (Math.abs(sw / sh - 16 / 9) < .02){ const [k, x, y] = CAMP.T[E.it.ci]; E.z = E.min = k * 1344 / sw; E.x = x + sw * E.z / 2; E.y = y + sh * E.z / 2; }
   else { const A = campBox(E.camp.im.old, CAMP.W, CAMP.H), B = campBox(s, sw, sh); E.z = E.min = (A[3] - A[1]) / Math.max(1, B[3] - B[1]); E.x = (A[0] + A[2]) / 2 + (sw / 2 - (B[0] + B[2]) / 2) * E.z; E.y = A[3] + (sh / 2 - B[3]) * E.z; }
-  E.w = CAMP.W; E.h = CAMP.H; draw();
+  E.w = CAMP.W; E.h = CAMP.H; E.a = 0; E.home = [E.z, E.x, E.y]; draw();
 }
+// 지금 그림을 그대로 불러와 조절 (밤 톤과 그림자는 이미 들어 있으므로 다시 넣지 않음)
+function campNew(cur){ E.cur = cur; $('bgF').hidden = cur; for (const q of ['cTone', 'cSh', 'cMark']){ $(q).checked = !cur; $(q).parentNode.hidden = cur; } $('cpB').hidden = cur; $('again').textContent = cur ? '새 그림으로 바꾸기' : '다른 그림 고르기'; }
+async function campCur(){ const e = E, b = await createImageBitmap(e.camp.im.old); if (E !== e) return; campNew(true); E.bmp = b; E.flip = false; $('drop').hidden = true; $('cv').hidden = false; $('again').hidden = false; ctlOn(true); prep(true); }
+const campSame = e => e.cur && !e.flip && !e.a && Math.abs(e.z / e.home[0] - 1) < .002 && Math.abs(e.x - e.home[1]) < .5 && Math.abs(e.y - e.home[2]) < .5;
 function campBox(im, w, h){ const c = mkC(w, h), x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0, w, h); const a = x.getImageData(0, 0, w, h).data; let r = [w, h, 0, 0]; for (let i = 3, n = 0; i < a.length; i += 4, n++) if (a[i] > 200){ const p = n % w, q = n / w | 0; if (p < r[0]) r[0] = p; if (p > r[2]) r[2] = p; if (q < r[1]) r[1] = q; if (q > r[3]) r[3] = q; } return r[2] ? r : [0, 0, w, h]; }
 // 놓은 그림에 밤 톤·불빛과 바닥 그림자를 넣음 → 게임에 들어가는 칸 그림
 function campFx(c, r){
   const W = c.width, H = c.height, x = c.getContext('2d', {willReadFrequently: true}), d = x.getImageData(0, 0, W, H), a = d.data; let hit = 0, cut = 0; const f = 2 * r, sh = $('cSh').checked, m = sh ? new Uint8ClampedArray(W * H * 4) : null, band = 100 * r;
-  for (let p = 0; p < W; p++){ let bot = -1; for (let q = H - 1; q >= 0; q--){ const i = (q * W + p) * 4; if (a[i + 3] < 60) continue; if (!p || !q || p === W - 1 || q === H - 1) cut++; if (bot < 0) bot = q; if (m && bot - q < band){ m[i + 3] = a[i + 3]; m[i] = 8; m[i + 1] = 6; m[i + 2] = 14; }
+  for (let p = 0; p < W; p++){ let bot = -1; for (let q = H - 1; q >= 0; q--){ const i = (q * W + p) * 4; if (a[i + 3] < (E.cur ? 200 : 60)) continue; if (!p || !q || p === W - 1 || q === H - 1) cut++; if (bot < 0) bot = q; if (m && bot - q < band){ m[i + 3] = a[i + 3]; m[i] = 8; m[i + 1] = 6; m[i + 2] = 14; }
     const ux = p / f + 230 - 670, uy = q / f + 320 - 648; if ((ux / 154) ** 2 + (uy / 57) ** 2 < 1) hit++; } }
   if ($('cTone').checked) for (let q = 0; q < H; q++) for (let p = 0; p < W; p++){ const i = (q * W + p) * 4; if (!a[i + 3]) continue; const k = Math.max(0, 1 - Math.hypot(p / f + 230 - 670, q / f + 320 - 570) / 430) ** .9; a[i] *= .72 + .56 * k; a[i + 1] *= .74 + .32 * k; a[i + 2] *= .88 - .08 * k; }
   x.putImageData(d, 0, 0);
@@ -674,25 +703,29 @@ function renderGal(c, g){
 const CAP_COL = ['#fff3c4', '#d3ecff'], capPos = (P, i) => P[i] || [.26, Math.min(.95, .78 + .11 * i)];   // 게임(13e_gallery.js)과 같은 값
 // ---------- 엔딩: 나레이션 배경 그림 + 나레이션 글 + 엔딩 사진의 얼굴 자리와 말풍선 대사 ----------
 function renderEnd(c){
-  $('hint').textContent = '7스테이지를 클리어하고 결과창을 넘기면 나레이션이 나오고, 두 번 누르면 엔딩 사진으로 넘어갑니다. 사진에서 얼굴을 누르면 말풍선이 나옵니다. 나레이션 배경에는 오프닝과 같은 진하기의 검은 음영이 덮입니다.';
-  const L = tList(), find = p => L.find(x => x.p === p), mk = (n, it) => { const d = document.createElement('section'); d.className = 'sec gal'; d.innerHTML = '<h3><span></span><em></em><button class="eq" hidden>얼굴 자리 되돌리기</button></h3><div class="bcr"><div><div class="bp"><img alt=""></div><div class="bpf"><button>그림 바꾸기</button><span></span></div></div><div class="say"></div></div>'; d.querySelector('h3 span').textContent = n;
+  $('hint').textContent = '7스테이지를 클리어하고 결과창을 넘기면 나레이션이 나오고, 두 번 누르면 엔딩 사진으로 넘어갑니다. 사진에서 캐릭터를 누르면 말풍선이 나옵니다. 나레이션 배경에는 오프닝과 같은 진하기의 검은 음영이 덮입니다.';
+  const L = tList(), find = p => L.find(x => x.p === p), mk = (n, it) => { const d = document.createElement('section'); d.className = 'sec gal'; d.innerHTML = '<h3><span></span><em></em><button class="eq" hidden>자리 되돌리기</button></h3><div class="bcr"><div><div class="bp"><img alt=""></div><div class="bpf"><button>그림 바꾸기</button><span></span></div></div><div class="say"></div></div>'; d.querySelector('h3 span').textContent = n;
     const bp = d.querySelector('.bp'), im = bp.querySelector('img'); im.src = url(now(it)); im.onload = () => { bp.style.setProperty('--r', im.naturalWidth / im.naturalHeight); d.querySelector('.bpf span').textContent = `${change[it.id] ? '바뀜 · ' : ''}${im.naturalWidth}×${im.naturalHeight} · ${kb(b64len(now(it)))}`; }; d.classList.toggle('ch', !!change[it.id]); d.querySelector('.bpf button').onclick = () => edit(it); dropOn(bp, f => edit(it, f)); $('nums').append(d); return d; };
   const rows = (d, a) => { for (const q of a) if (q){ const y = textRow(q); d.querySelector('.say').append(y); y.init(); } };
   const bg = ITEMS.find(x => x.cat === c), a = mk('나레이션 배경', bg); rows(a, [find('ending.t'), find('ending.L')]); { const v = document.createElement('div'); v.className = 'edv'; a.querySelector('.bp').append(v); }
   const ph = ITEMS.find(x => x.id === 'clear9'); if (!has(ph) || !find('ending.say.0')) return;
-  const d = mk('엔딩 사진', ph), bp = d.querySelector('.bp'), back = d.querySelector('.eq'), pp = 'ending.pos', P = () => JSON.parse(JSON.stringify(tCur(pp))); rows(d, CH.map((_, i) => find('ending.say.' + i)));
-  const note = document.createElement('div'); note.className = 'bpf'; note.textContent = '동그라미가 얼굴을 누르는 자리입니다. 사진을 바꾸면 동그라미를 끌어서 새 얼굴에 맞춰 주세요.'; d.querySelector('.bpf').after(note);
-  const mark = () => { back.hidden = !(pp in xc); d.classList.toggle('ch', pp in xc || !!change[ph.id]); heads(); };
-  const draw = () => { bp.querySelectorAll('.edf').forEach(x => x.remove()); P().forEach((q, i) => { const e = document.createElement('i'); e.className = 'edf'; e.textContent = CH[i]; e.title = `${CH[i]}: 끌어서 옮기기`; e.style.left = q[0] * 100 + '%'; e.style.top = q[1] * 100 + '%'; bp.append(e); let g = null;
+  const d = mk('엔딩 사진', ph), bp = d.querySelector('.bp'), back = d.querySelector('.eq'), pp = 'ending.pos', P = () => JSON.parse(JSON.stringify(tCur(pp))), bk = 'ending.box', X = () => JSON.parse(JSON.stringify(tCur(bk) || [])), put = (k, v) => { if (same(v, T0(k))) delete xc[k]; else xc[k] = v; draw(); mark(); }; rows(d, CH.map((_, i) => find('ending.say.' + i)));
+  const note = document.createElement('div'); note.className = 'bpf'; note.textContent = '네모가 누르는 자리(몸 전체), 동그라미가 말풍선이 붙는 얼굴입니다. 사진을 바꾸면 끌어서 옮기고, 네모는 오른쪽 아래 모서리를 끌어 크기를 맞춰 주세요.'; d.querySelector('.bpf').after(note);
+  const mark = () => { back.hidden = !(pp in xc || bk in xc); d.classList.toggle('ch', pp in xc || bk in xc || !!change[ph.id]); heads(); };
+  const lim = z => Math.round(Math.max(0, Math.min(1, z)) * 1000) / 1000;
+  const draw = () => { bp.querySelectorAll('.edf,.edb').forEach(x => x.remove()); X().forEach((q, i) => { const e = document.createElement('i'), h = document.createElement('u'); e.className = 'edb'; e.title = `${CH[i]}: 끌어서 옮기기`; e.append(h); bp.append(e); let g = null; const sty = v => { e.style.left = v[0] * 100 + '%'; e.style.top = v[1] * 100 + '%'; e.style.width = (v[2] - v[0]) * 100 + '%'; e.style.height = (v[3] - v[1]) * 100 + '%'; }; sty(q);
+    e.onpointerdown = v => { v.preventDefault(); g = {x: v.clientX, y: v.clientY, n: q, s: v.target === h, b: bp.getBoundingClientRect()}; e.setPointerCapture(v.pointerId); };
+    e.onpointermove = v => { if (!g) return; const dx = (v.clientX - g.x) / g.b.width, dy = (v.clientY - g.y) / g.b.height; g.n = g.s ? [q[0], q[1], lim(Math.max(q[0] + .02, q[2] + dx)), lim(Math.max(q[1] + .03, q[3] + dy))] : (() => { const mx = Math.max(-q[0], Math.min(1 - q[2], dx)), my = Math.max(-q[1], Math.min(1 - q[3], dy)); return [lim(q[0] + mx), lim(q[1] + my), lim(q[2] + mx), lim(q[3] + my)]; })(); sty(g.n); };
+    e.onpointerup = e.onpointercancel = () => { if (!g) return; const n = g.n; g = null; if (same(n, q)) return; const v = X(); v[i] = n; put(bk, v); }; }); P().forEach((q, i) => { const e = document.createElement('i'); e.className = 'edf'; e.textContent = CH[i]; e.title = `${CH[i]}: 끌어서 옮기기`; e.style.left = q[0] * 100 + '%'; e.style.top = q[1] * 100 + '%'; bp.append(e); let g = null;
     e.onpointerdown = v => { v.preventDefault(); g = {x: v.clientX, y: v.clientY, a: q, n: q, b: bp.getBoundingClientRect()}; e.setPointerCapture(v.pointerId); };
     e.onpointermove = v => { if (!g) return; const lim = z => Math.round(Math.max(.02, Math.min(.98, z)) * 1000) / 1000; g.n = [lim(g.a[0] + (v.clientX - g.x) / g.b.width), lim(g.a[1] + (v.clientY - g.y) / g.b.height)]; e.style.left = g.n[0] * 100 + '%'; e.style.top = g.n[1] * 100 + '%'; };
     e.onpointerup = e.onpointercancel = () => { if (!g) return; const n = g.n, moved = !same(n, g.a); g = null; if (!moved) return; const v = P(); v[i] = n; if (same(v, T0(pp))) delete xc[pp]; else xc[pp] = v; draw(); mark(); }; }); };
-  back.onclick = () => { delete xc[pp]; draw(); mark(); }; draw(); mark();
+  back.onclick = () => { delete xc[pp]; delete xc[bk]; draw(); mark(); }; draw(); mark();
 }
 function renderBon(c, its){
   $('hint').textContent += ' 갤러리 수집률이 100%가 되면 열리는 그림입니다. 그림 위의 글자를 끌어서 옮길 수 있습니다. 대사는 한 줄에 "이름: 대사"로 적습니다.';
   for (const it of its){
-    const d = document.createElement('section'), key = 'bn' + (it.ci < 0 ? 'all' : it.ci), q = tList().find(x => x.p === 'bonusSay.' + key), pp = 'bonusPos.' + key; d.className = 'sec gal';
+    const d = document.createElement('section'), key = 'bn' + (it.ci >= 0 ? it.ci : it.i > 9 ? 'all2' : 'all'), q = tList().find(x => x.p === 'bonusSay.' + key), pp = 'bonusPos.' + key; d.className = 'sec gal';
     d.innerHTML = '<h3><span></span><em></em><button class="eq" hidden>글자 위치 되돌리기</button></h3><div class="bcr"><div><div class="bp"><img alt=""></div><div class="bpf"><button>그림 바꾸기</button><span></span></div></div><div class="say"></div></div>';
     const bp = d.querySelector('.bp'), im = bp.querySelector('img'), back = d.querySelector('.eq'), inf = d.querySelector('.bpf span'); d.querySelector('h3 span').textContent = it.n; im.src = url(now(it)); im.onload = () => { bp.style.setProperty('--r', im.naturalWidth / im.naturalHeight); inf.textContent = `${change[it.id] ? '바뀜 · ' : ''}${im.naturalWidth}×${im.naturalHeight} · ${kb(b64len(now(it)))}`; };
     d.querySelector('.bpf button').onclick = () => edit(it); dropOn(bp, f => edit(it, f)); $('nums').append(d); if (!q) continue;
@@ -804,10 +837,10 @@ document.querySelectorAll('#frame button').forEach(b => b.onclick = () => { E.fr
 document.querySelectorAll('#res button').forEach(b => b.onclick = () => { E.res = +b.dataset.r; seg('res', 'r', b.dataset.r); draw(); });
 document.querySelectorAll('#ql button').forEach(b => b.onclick = () => { E.q = +b.dataset.q; seg('ql', 'q', b.dataset.q); draw(); });
 $('fCover').onclick = () => fit('cover'); $('fContain').onclick = () => fit('contain'); $('fFlip').onclick = () => { E.flip = !E.flip; draw(); };
-$('pfOn').onchange = $('pfX').oninput = profDraw; $('soft').onchange = () => E && E.src && draw(); $('fHome').onclick = () => fit(); $('cMark').onchange = () => prep(false); for (const q of ['cTone', 'cSh', 'cGd', 'cOld']) $(q).onchange = () => draw();
+$('pfOn').onchange = $('pfX').oninput = profDraw; $('shB').onclick = shCrop; $('soft').onchange = () => E && E.src && draw(); $('fHome').onclick = () => fit(); $('cpB').onclick = campCur; $('rot').oninput = e => { E.a = +e.target.value; draw(); }; $('cMark').onchange = () => prep(false); for (const q of ['cTone', 'cSh', 'cGd', 'cOld']) $(q).onchange = () => draw();
 $('zoom').oninput = e => { E.z = E.min * 2 ** (e.target.value / 50); draw(); };
 $('key').onchange = () => { $('keyO').hidden = !$('key').checked; prep(true); }; $('trim').onchange = $('mark').onchange = $('mark2').onchange = () => prep(true); $('tol').oninput = () => { $('tolV').textContent = $('tol').value; clearTimeout($('tol').t); $('tol').t = setTimeout(() => E && prep(false), 120); };
-$('apply').onclick = apply; $('undo').onclick = () => { if (E.it.isNew){ const it = E.it; $('ed').close(); dropPic(it); return; } const pf = profOf(E.it), pc = pf && change[pf.id] && change[pf.id].from === E.it.id; delete change[E.it.id]; if (pc) delete change[pf.id]; $('ed').close(); render(); toast(pc ? '오프닝과 함께 바꾼 캐릭터 설정 배경도 취소했습니다' : '바꾸기를 취소했습니다'); };
+$('apply').onclick = apply; $('undo').onclick = () => { if (E.it.isNew){ const it = E.it; $('ed').close(); dropPic(it); return; } const pf = profOf(E.it), pc = pf && change[pf.id] && change[pf.id].from === E.it.id; delete change[E.it.id]; if (shCell(E.it) === 0) delete shSrc[E.it.ci]; if (pc) delete change[pf.id]; $('ed').close(); render(); toast(pc ? '오프닝과 함께 바꾼 캐릭터 설정 배경도 취소했습니다' : '바꾸기를 취소했습니다'); };
 $('dl').onclick = async () => down(await (await fetch(url(now(E.it)))).blob(), E.it.p.split('/').slice(1).join('_'));
 { const c = $('cv'); let p = null; const k = () => evK(c);
   c.onpointerdown = e => { p = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); }; c.onpointermove = e => { if (!p) return; E.x += (e.clientX - p[0]) * k(); E.y += (e.clientY - p[1]) * k(); p = [e.clientX, e.clientY]; draw(); }; c.onpointerup = c.onpointercancel = () => p = null;
